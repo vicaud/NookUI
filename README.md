@@ -20,6 +20,10 @@ Built on the **[Vibrance](https://github.com/project-vibrance)** engine (vibranc
 | **Stopwatch** | **Shelf** |
 | <img src="docs/stopwatch.png" alt="Stopwatch"> | <img src="docs/shelf.png" alt="File shelf"> |
 
+**Liquid glass (beta)** — real refraction of what's behind the island
+
+<p align="center"><img src="docs/liquid-glass.png" width="70%" alt="Liquid glass background"></p>
+
 **Compact mode**
 
 <p align="center"><img src="docs/compact.png" width="80%" alt="Compact mode"></p>
