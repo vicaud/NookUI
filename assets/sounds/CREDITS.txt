@@ -1,0 +1,3 @@
+Sons : SoundKit par Soundza (https://github.com/soundza/soundkit) — licence CC0 1.0 (domaine public).
+connexion.wav = two-tone-hint-chime ; volume_max.wav = tick-1 ; volume_min.wav = soft-ui-tap ;
+ne_pas_deranger.wav = ui-toggle-switch-on ; notification.wav = chime-notification ; charge.wav = low-bubble-pop.

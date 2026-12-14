@@ -1,0 +1,38 @@
+# NookUI
+
+Une « Dynamic Island » pour Windows : une petite pilule noire en haut de l'écran qui s'ouvre pour afficher le lecteur multimédia, un minuteur, un chronomètre, une étagère de fichiers et des notifications.
+
+Construite sur le moteur **[Vibrance](https://github.com/project-vibrance)** (vibranceUI) de 59xa et de l'équipe project-vibrance.
+
+## Fonctions
+
+- Lecteur multimédia (Spotify, YouTube, etc.) avec pochette, visualiseur, barre de progression et commandes
+- Minuteur et chronomètre, avec durées favorites
+- Étagère : glisser-déposer de fichiers dans l'île
+- Bandeaux : volume, luminosité, batterie, presse-papiers, appareils Bluetooth, notifications Windows
+- Mode Ne pas déranger automatique en plein écran
+- Modes Classique, Compact et Veille (widgets façon StandBy : horloge, calendrier, météo, lecteur, minuteur)
+- Fonds Solide, Acrylic / Blur et Liquid glass (bêta)
+- Réglages complets : placement, taille, thème, couleur d'accent, langue, sons
+
+## Installation
+
+Télécharger le zip de la dernière version dans **Releases**, le décompresser et lancer `NookUI.exe`.
+
+Le Liquid glass (bêta) demande les droits administrateur et modifie l'affichage de Windows (DWM). Il peut gêner certains anti-triche de jeux. En cas de problème, repasser sur Acrylic / Blur.
+
+## Compilation
+
+Compilé avec LLVM-MinGW et le SDK vibranceUI :
+
+```
+cmake -S . -B build -DCMAKE_PREFIX_PATH=<chemin du SDK vibranceUI> -DCMAKE_TOOLCHAIN_FILE=<toolchain llvm-mingw>
+cmake --build build
+```
+
+## Crédits
+
+- Moteur : [Vibrance / vibranceUI](https://github.com/project-vibrance), par 59xa et l'équipe project-vibrance
+- Police : Inter (SIL Open Font License)
+- Sons : SoundKit, domaine public (CC0) — voir `assets/sounds/CREDITS.txt`
+- Météo : Open-Meteo
