@@ -9,7 +9,7 @@ Built on the **[Vibrance](https://github.com/project-vibrance)** engine (vibranc
 </p>
 
 <p align="center">
-  <img src="docs/pill.jpg" width="100%" alt="The pill: artwork, visualizer and a running timer">
+  <img src="docs/pill.png" width="100%" alt="The pill: artwork, visualizer and a running timer">
 </p>
 
 ## Screenshots
