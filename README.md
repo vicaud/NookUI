@@ -17,7 +17,7 @@ Construite sur le moteur **[Vibrance](https://github.com/project-vibrance)** (vi
 
 ## Installation
 
-Télécharger [`telechargement/NookUI-v68.zip`](telechargement/NookUI-v68.zip) (bouton « Download raw file »), le décompresser et lancer `NookUI.exe`.
+Télécharger `NookUI-v68.zip` dans les [Releases](https://github.com/vicaud/NookUI/releases/latest), le décompresser et lancer `NookUI.exe`.
 
 Le Liquid glass (bêta) demande les droits administrateur et modifie l'affichage de Windows (DWM). Il peut gêner certains anti-triche de jeux. En cas de problème, repasser sur Acrylic / Blur.
 
