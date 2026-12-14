@@ -34,9 +34,9 @@ glm::vec4 rowRects[2] {};
 glm::vec2 bodyOrigin { 0.0f }; // zones des deux choix (points logiques, depuis le coin de l'écran)
 
 constexpr double kAppear = 0.95;  // carré → île géante
-constexpr double kFly = 0.40;     // plongeon vers le haut
+constexpr double kFly = 0.50;     // plongeon vers le haut
 constexpr double kImpact = 0.18;  // écrasement à l'arrivée
-constexpr double kRipple = 0.95;  // onde
+constexpr double kRipple = 0.85;  // onde
 
 int version_number(const char* tag)
 {
@@ -264,40 +264,27 @@ void intro_build(UiWindowContext& view)
         view.block(colour, 0.0f).fill().layer(1);
     }
 
-    // L'onde : un anneau qui s'élargit depuis le point d'impact. Avec le Liquid
-    // glass, le verre déforme réellement ce qu'il y a derrière.
+    // L'onde : un anneau fin et lumineux qui s'élargit depuis le point
+    // d'impact et s'efface (le verre liquide recouvrait tout le disque).
     if (phase == Phase::eRipple)
     {
         const float u = clamp01(t / static_cast<float>(kRipple));
-        const float maxR = std::hypot(std::max(pillCentre.x, frame.monitor.x - pillCentre.x), frame.monitor.y);
-        const float r = 20.0f + ease_out(u) * maxR;
-        const float fade = 1.0f - u;
-        const entt::entity ring = view.block("#00000000", r).at(UiAlignment::eTopLeft)
-            .offset(pillCentre.x - r, pillCentre.y - r).size(r * 2.0f, r * 2.0f).layer(2).entity();
-        entt::registry& registry = view.ui.registry();
-        if (ShapeStyleComponent* st = registry.try_get<ShapeStyleComponent>(ring))
+        const float maxR = std::min(frame.monitor.x, frame.monitor.y * 1.6f) * 0.55f;
+        const float fade = (1.0f - u) * (1.0f - u);
+        for (int k = 0; k < 2; ++k) // deux anneaux, le second un peu en retard
         {
-            st->outlineColor = glm::vec4(1.0f, 1.0f, 1.0f, 0.35f * fade);
-            st->outlineWidth = 3.0f + 10.0f * fade;
-        }
-        if (app.settings.liquidGlass && app.composition)
-        {
-            SystemBackdropRegion region {};
-            region.material = GlassMaterial::eLiquid;
-            region.provider = SystemBackdropProvider::eEngine;
-            region.deriveShapeFromEntity = true;
-            region.clipRawBackdropToShape = true;
-            region.liquidBackend = LiquidGlassBackend::eWindowsCompositionShader;
-            region.blurRadius = 0.0f;
-            region.liquidRefraction = 1.0f * fade;
-            region.liquidRim = 0.8f * fade;
-            region.tint = SystemBackdropColor { 1.0f, 1.0f, 1.0f, 0.0f };
-            registry.emplace_or_replace<SystemBackdropComponent>(ring, SystemBackdropComponent { region });
-            LiquidGlassComponent liquid { GlassMaterial::eLiquid, LiquidGlassBackend::eWindowsCompositionShader };
-            liquid.refraction = region.liquidRefraction;
-            liquid.rim = region.liquidRim;
-            liquid.blur = 0.0f;
-            registry.emplace_or_replace<LiquidGlassComponent>(ring, liquid);
+            const float uk = clamp01(u * 1.15f - static_cast<float>(k) * 0.18f);
+            if (uk <= 0.0f) continue;
+            const float r = frame.pill.w * 0.5f + ease_out(uk) * maxR;
+            const glm::vec2 half { frame.pill.z * 0.5f + (r - frame.pill.w * 0.5f), r };
+            const entt::entity ring = view.block("#00000000", half.y).at(UiAlignment::eTopLeft)
+                .offset(pillCentre.x - half.x, pillCentre.y - half.y).size(half.x * 2.0f, half.y * 2.0f).layer(2).entity();
+            if (ShapeStyleComponent* st = view.ui.registry().try_get<ShapeStyleComponent>(ring))
+            {
+                st->outlineColor = glm::vec4(1.0f, 1.0f, 1.0f, (k == 0 ? 0.55f : 0.30f) * fade);
+                st->outlineWidth = 2.0f;
+            }
+            view.ui.registry().emplace_or_replace<InputTransparent2DComponent>(ring);
         }
     }
 

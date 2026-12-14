@@ -20,6 +20,7 @@ namespace
 {
 constexpr std::uint32_t kTrayOpen = 1;
 constexpr std::uint32_t kTrayQuit = 2;
+constexpr std::uint32_t kTrayIntro = 3;
 
 #if defined(_WIN32)
 void show_message_box(const std::string& utf8)
@@ -244,7 +245,8 @@ int run_app()
     trayOptions.tooltip = "Vibrance Island";
     trayOptions.fallbackText = "V";
     trayOptions.iconPath = current_executable_path().parent_path() / "assets" / "app.ico";
-    trayOptions.menu = { { kTrayOpen, tr("Ouvrir l'\xC3\xAElot") }, { kTrayQuit, tr("Quitter") } };
+    trayOptions.menu = { { kTrayOpen, tr("Ouvrir l'\xC3\xAElot") }, { kTrayIntro, tr("Rejouer l'animation d'accueil") },
+        { kTrayQuit, tr("Quitter") } };
     NativeTray tray(std::move(trayOptions));
     tray.initialise();
 
@@ -266,6 +268,11 @@ int run_app()
             if (event.kind == NativeTrayEventKind::eOpenNativeMenu) tray.show_native_menu();
             else if (event.kind == NativeTrayEventKind::eCommand && event.command == kTrayQuit) app.quitRequested = true;
             else if (event.kind == NativeTrayEventKind::eCommand && event.command == kTrayOpen) app.expandRequested = true;
+            else if (event.kind == NativeTrayEventKind::eCommand && event.command == kTrayIntro && !intro_active())
+            {
+                app.mode = IslandMode::eCompact;
+                intro_start(island_intro_enter());
+            }
             else if (event.kind == NativeTrayEventKind::eToggleCustomMenu) tray.show_native_menu();
         }
 
