@@ -35,13 +35,14 @@ std::wstring widen(const std::string& text)
 }
 
 // GET https://host/path ; renvoie le corps ou une chaîne vide.
-std::string https_get(const std::string& host, const std::string& path)
+std::string https_get_raw(const std::string& host, const std::string& path, std::size_t maxBytes)
 {
     std::string body;
     HINTERNET session = WinHttpOpen(L"NookUI/1.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
         WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!session) return body;
-    WinHttpSetTimeouts(session, 8000, 8000, 8000, 8000);
+    const int wait = maxBytes > 1024 * 1024 ? 60000 : 8000;
+    WinHttpSetTimeouts(session, wait, wait, wait, wait);
     HINTERNET connection = WinHttpConnect(session, widen(host).c_str(), INTERNET_DEFAULT_HTTPS_PORT, 0);
     HINTERNET request = connection ? WinHttpOpenRequest(connection, L"GET", widen(path).c_str(), nullptr,
         WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE) : nullptr;
@@ -60,7 +61,7 @@ std::string https_get(const std::string& host, const std::string& path)
             DWORD read = 0;
             if (!WinHttpReadData(request, chunk.data(), available, &read) || read == 0) break;
             body.append(chunk.data(), read);
-            if (body.size() > 256 * 1024) break;
+            if (body.size() > maxBytes) break;
         }
         if (status != 200) body.clear();
     }
@@ -70,7 +71,7 @@ std::string https_get(const std::string& host, const std::string& path)
     return body;
 }
 #else
-std::string https_get(const std::string&, const std::string&) { return {}; }
+std::string https_get_raw(const std::string&, const std::string&, std::size_t) { return {}; }
 #endif
 
 // Lecture JSON minimale : valeur qui suit "key": à partir de from.
@@ -231,6 +232,11 @@ void run()
     }
 }
 } // namespace
+
+std::string https_get(const std::string& host, const std::string& path, std::size_t maxBytes)
+{
+    return https_get_raw(host, path, maxBytes);
+}
 
 void weather_wanted()
 {

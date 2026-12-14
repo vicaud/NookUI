@@ -152,6 +152,7 @@ int run_app()
 {
     settings_load();
     liquid_glass_diagnostic(); // journal écrit dès le démarrage
+    update_start(); // vérifie s'il existe une version plus récente sur GitHub
     // Raccourci sur le bureau : créé au premier lancement, puis tenu à jour
     // (si le dossier de l'application a été déplacé). S'il a été supprimé
     // volontairement, on ne le recrée pas.
@@ -271,6 +272,7 @@ int run_app()
         timer_dial_update(dt);
         media_seek_update();
         settings_scroll_update();
+        update_poll();
         refresh_live_text();
         modes_update();
         devices_update();

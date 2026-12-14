@@ -24,3 +24,8 @@ void weather_wanted();       // à appeler quand un widget météo est construit
 WeatherInfo weather_info();  // dernière valeur connue
 bool weather_changed();      // vrai une fois après chaque nouvelle mesure
 void weather_shutdown();
+
+// GET https://host/path (corps renvoyé, vide si erreur) ; suit les redirections.
+#include <cstddef>
+#include <string>
+std::string https_get(const std::string& host, const std::string& path, std::size_t maxBytes = 256 * 1024);

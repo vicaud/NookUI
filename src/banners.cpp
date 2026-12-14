@@ -292,6 +292,11 @@ void banner_click()
     const App::Banner banner = app.banner;
     app.banner.kind = App::Banner::eNone;
     app.rebuildRequested = true;
+    if (banner.kind == App::Banner::eNotification && banner.activationKind == kUpdateActivation)
+    {
+        update_activate();
+        return;
+    }
     if (banner.kind == App::Banner::eNotification && notifier)
     {
         notifier->activate_notification(banner.activationTarget, banner.activationArguments,

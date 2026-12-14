@@ -48,9 +48,19 @@ Built on the **[Vibrance](https://github.com/project-vibrance)** engine (vibranc
 
 ## Install
 
-Download `NookUI-v68.zip` from [Releases](https://github.com/vicaud/NookUI/releases/latest), unzip it and run `NookUI.exe`.
+1. Download **`NookUI-Setup.exe`** from [Releases](https://github.com/vicaud/NookUI/releases/latest).
+2. Run it and click **Install** — no administrator rights needed.
+3. NookUI starts right away, and with Windows from then on.
+
+NookUI checks for updates on launch: when a new version is out, a banner appears in the island, click it to install the update.
+
+> Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
+
+Prefer a portable version? Download the `.zip` instead, unzip it and run `NookUI.exe`.
 
 The Liquid glass background (beta) requires administrator rights and modifies Windows' display compositor (DWM). It may conflict with some games' anti-cheat. If anything goes wrong, switch back to Acrylic / Blur.
+
+Uninstall from Windows Settings → Apps, like any other app.
 
 ## Platforms
 
@@ -63,6 +73,7 @@ Built with LLVM-MinGW and the vibranceUI SDK:
 ```
 cmake -S . -B build -DCMAKE_PREFIX_PATH=<path to vibranceUI SDK> -DCMAKE_TOOLCHAIN_FILE=<llvm-mingw toolchain>
 cmake --build build
+makensis -DSRC=<folder with NookUI.exe and its files> installer/nookui.nsi   # builds NookUI-Setup.exe
 ```
 
 ## Credits

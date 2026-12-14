@@ -309,7 +309,9 @@ std::filesystem::path shortcut_path()
     std::filesystem::path path;
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Desktop, 0, nullptr, &desktop)) && desktop)
     {
-        path = std::filesystem::path(desktop) / L"Vibrance Island.lnk";
+        path = std::filesystem::path(desktop) / L"NookUI.lnk";
+        std::error_code ec; // ancien nom : retiré
+        std::filesystem::remove(std::filesystem::path(desktop) / L"Vibrance Island.lnk", ec);
     }
     if (desktop) CoTaskMemFree(desktop);
     return path;

@@ -289,7 +289,12 @@ glm::vec2 island_screen_origin(); // coin haut-gauche de la forme, en pixels éc
 // Lecteur de musique (media_page.cpp)
 void media_update(double now);
 void media_seek_update(); // clic / glissement sur la barre de lecture
-void settings_scroll_update(); // glisser la barre de défilement des réglages
+void settings_scroll_update();
+// Mise à jour depuis GitHub (update.cpp).
+inline constexpr int kUpdateActivation = 9001; // activationKind de l'annonce de mise à jour
+void update_start();
+void update_poll();
+bool update_activate(); // glisser la barre de défilement des réglages
 void media_marquee_update(); // fait défiler les textes trop longs
 void media_refresh_progress(); // fait avancer la barre sans tout redessiner
 void audio_visualiser_start();
@@ -329,7 +334,7 @@ float compact_height();      // hauteur de la pilule
 bool fullscreen_app_active();
 bool standby_view();
 void liquid_glass_diagnostic();
-inline constexpr const char* kAppVersion = "v68";         // affichage veille (réglage ou veille automatique)
+inline constexpr const char* kAppVersion = "v69";         // affichage veille (réglage ou veille automatique)
 float compact_width();
 float screen_factor();       // réduction selon l'écran (si « Adapter à l'écran »)       // largeur de la pilule (selon son contenu)
 glm::vec2 classic_size();    // taille de l'îlot ouvert en affichage classique

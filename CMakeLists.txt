@@ -18,6 +18,7 @@ set(ISLAND_SOURCES
     src/bluetooth.cpp
     src/banners.cpp
     src/shelf.cpp
+    src/update.cpp
     src/app.rc)
 
 vibrance_add_application(NookUI SOURCES ${ISLAND_SOURCES} ASSETS assets)
