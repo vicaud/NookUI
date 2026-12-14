@@ -12,6 +12,7 @@ struct Settings
     int accent = 0;              // index dans la palette d'accents
     bool glass = true;           // effet verre flouté (module de composition)
     bool liquidGlass = false;
+    int introVersion = 0;          // dernière version dont l'animation d'accueil a été jouée
     float liquidRefraction = 0.7f; // Liquid : réflexion / déformation (0–1)
     float liquidBlur = 0.0f;        // Liquid : flou du fond (0–1)
     float liquidDispersion = 0.0f;  // Liquid : bords irisés (0–1)

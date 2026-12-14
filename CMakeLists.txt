@@ -19,6 +19,7 @@ set(ISLAND_SOURCES
     src/banners.cpp
     src/shelf.cpp
     src/update.cpp
+    src/intro.cpp
     src/app.rc)
 
 vibrance_add_application(NookUI SOURCES ${ISLAND_SOURCES} ASSETS assets)

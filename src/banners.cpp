@@ -592,3 +592,9 @@ void banners_shutdown()
     if (brightnessThread.joinable()) brightnessThread.join();
     notifier.reset();
 }
+
+// Son de l'animation d'accueil (intro.cpp).
+void intro_sound(const char* name)
+{
+    sfx_play(name);
+}

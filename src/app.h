@@ -293,6 +293,15 @@ void settings_scroll_update();
 // Mise à jour depuis GitHub (update.cpp).
 inline constexpr int kUpdateActivation = 9001; // activationKind de l'annonce de mise à jour
 void update_start();
+// Animation d'accueil (premier lancement et après chaque mise à jour).
+struct IntroFrame { glm::vec2 monitor { 0.0f }; glm::vec4 pill { 0.0f }; glm::vec2 origin { 0.0f }; }; // en points logiques
+IntroFrame island_intro_enter();
+void island_intro_leave();
+bool intro_needed();
+void intro_build(UiWindowContext& view); // appelée par build_scene pendant l'animation
+bool intro_active();
+void intro_start(const IntroFrame& frame);
+void intro_update(); // fin de l'animation → false
 void update_poll();
 bool update_activate(); // glisser la barre de défilement des réglages
 void media_marquee_update(); // fait défiler les textes trop longs
@@ -334,7 +343,7 @@ float compact_height();      // hauteur de la pilule
 bool fullscreen_app_active();
 bool standby_view();
 void liquid_glass_diagnostic();
-inline constexpr const char* kAppVersion = "v69";         // affichage veille (réglage ou veille automatique)
+inline constexpr const char* kAppVersion = "v70";         // affichage veille (réglage ou veille automatique)
 float compact_width();
 float screen_factor();       // réduction selon l'écran (si « Adapter à l'écran »)       // largeur de la pilule (selon son contenu)
 glm::vec2 classic_size();    // taille de l'îlot ouvert en affichage classique

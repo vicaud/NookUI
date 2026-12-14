@@ -76,6 +76,7 @@ std::vector<Field> fields(Settings& s)
         { "accent", Field::eInt, &s.accent },
         { "verre", Field::eBool, &s.glass },
         { "liquid_glass", Field::eBool, &s.liquidGlass },
+        { "intro_version", Field::eInt, &s.introVersion },
         { "liquid_reflexion", Field::eFloat, &s.liquidRefraction },
         { "liquid_reflets", Field::eFloat, &s.liquidRim },
         { "liquid_flou", Field::eFloat, &s.liquidBlur },

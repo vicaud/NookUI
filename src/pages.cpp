@@ -854,6 +854,11 @@ void build_scene(UiWindowContext& view)
     app.marquees.clear();
     app.bubbleRings.clear();
     app.layoutScale = view.ui.scale();
+    if (intro_active())
+    {
+        intro_build(view);
+        return;
+    }
 
 #if defined(ISLAND_DEBUG_BG)
     view.block("#4A6FA5FF", 0.0f).fill().layer(0);

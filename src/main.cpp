@@ -231,6 +231,8 @@ int run_app()
     }
     island_initialise();
     shelf_initialise();
+    // Premier lancement ou nouvelle version : animation d'accueil.
+    if (intro_needed()) intro_start(island_intro_enter());
 
     // Musique en cours dans Windows (Spotify, navigateur, etc.)
     GlobalMediaSession mediaSession;
@@ -267,6 +269,18 @@ int run_app()
             else if (event.kind == NativeTrayEventKind::eToggleCustomMenu) tray.show_native_menu();
         }
 
+        if (intro_active())
+        {
+            intro_update();
+            window.tick();
+            if (app.rebuildRequested)
+            {
+                app.rebuildRequested = false;
+                window.rebuild();
+                if (app.scene) app.scene->mark_dirty();
+            }
+            continue;
+        }
         media_update(frameTime);
         island_update(dt);
         timer_dial_update(dt);

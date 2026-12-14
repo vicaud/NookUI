@@ -1014,3 +1014,43 @@ bool fullscreen_app_active()
     return false;
 #endif
 }
+
+// ------------------------------------------------------ animation d'accueil ---
+// La fenêtre couvre tout l'écran le temps de l'animation (intro.cpp), puis
+// reprend sa place habituelle.
+IntroFrame island_intro_enter()
+{
+    IntroFrame frame;
+#if defined(_WIN32)
+    RECT windowRect {};
+    GetWindowRect(islandHwnd, &windowRect);
+    MONITORINFO info {};
+    info.cbSize = sizeof(info);
+    GetMonitorInfoW(chosen_monitor(), &info);
+    frame.monitor = { static_cast<float>(info.rcMonitor.right - info.rcMonitor.left) / app.scale,
+        static_cast<float>(info.rcMonitor.bottom - info.rcMonitor.top) / app.scale };
+    frame.origin = { static_cast<float>(info.rcMonitor.left), static_cast<float>(info.rcMonitor.top) };
+    const float windowLeft = static_cast<float>(windowRect.left - info.rcMonitor.left) / app.scale;
+    const float windowTop = static_cast<float>(windowRect.top - info.rcMonitor.top) / app.scale;
+    const float w = compact_width();
+    const float h = compact_height();
+    frame.pill = { windowLeft + static_cast<float>(sizes::kWindowWidth) * 0.5f - w * 0.5f, windowTop + island_top(), w, h };
+    if (shadowHwnd) ShowWindow(shadowHwnd, SW_HIDE);
+    SetWindowRgn(islandHwnd, nullptr, TRUE);
+    if (GlfwPanelWindow* panel = app.window->panel())
+        panel->set_size(info.rcMonitor.right - info.rcMonitor.left, info.rcMonitor.bottom - info.rcMonitor.top);
+    set_glfw_window_position(app.window->native_window(), info.rcMonitor.left, info.rcMonitor.top);
+    set_glfw_mouse_passthrough(app.window->native_window(), false);
+    clickThrough = false;
+    bring_to_front();
+#endif
+    return frame;
+}
+
+void island_intro_leave()
+{
+#if defined(_WIN32)
+    lastRegion[0] = lastRegion[1] = lastRegion[2] = lastRegion[3] = -1;
+#endif
+    island_reposition();
+}
