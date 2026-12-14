@@ -4,6 +4,11 @@ Une « Dynamic Island » pour Windows : une petite pilule noire en haut de l'éc
 
 Construite sur le moteur **[Vibrance](https://github.com/project-vibrance)** (vibranceUI) de 59xa et de l'équipe project-vibrance.
 
+<p align="center">
+  <img src="docs/liquid-glass.png" width="48%" alt="NookUI ouverte avec le fond Liquid glass">
+  <img src="docs/reglages-apparence.png" width="48%" alt="Réglages d'apparence de NookUI">
+</p>
+
 ## Fonctions
 
 - Lecteur multimédia (Spotify, YouTube, etc.) avec pochette, visualiseur, barre de progression et commandes
@@ -20,6 +25,10 @@ Construite sur le moteur **[Vibrance](https://github.com/project-vibrance)** (vi
 Télécharger `NookUI-v68.zip` dans les [Releases](https://github.com/vicaud/NookUI/releases/latest), le décompresser et lancer `NookUI.exe`.
 
 Le Liquid glass (bêta) demande les droits administrateur et modifie l'affichage de Windows (DWM). Il peut gêner certains anti-triche de jeux. En cas de problème, repasser sur Acrylic / Blur.
+
+## Plateformes
+
+Windows 10 (22H2) et Windows 11 uniquement pour l'instant.
 
 ## Compilation
 
