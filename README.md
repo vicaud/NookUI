@@ -5,9 +5,20 @@ Une « Dynamic Island » pour Windows : une petite pilule noire en haut de l'éc
 Construite sur le moteur **[Vibrance](https://github.com/project-vibrance)** (vibranceUI) de 59xa et de l'équipe project-vibrance.
 
 <p align="center">
-  <img src="docs/liquid-glass.png" width="48%" alt="NookUI ouverte avec le fond Liquid glass">
-  <img src="docs/reglages-apparence.png" width="48%" alt="Réglages d'apparence de NookUI">
+  <img src="docs/apercu-bureau.jpg" width="100%" alt="NookUI en pilule en haut d'un écran ultra-large">
 </p>
+
+<p align="center">
+  <img src="docs/pilule.png" width="70%" alt="La pilule : pochette et visualiseur">
+</p>
+
+| Lecteur | Minuteur |
+|:---:|:---:|
+| <img src="docs/lecteur.png" alt="Lecteur multimédia"> | <img src="docs/minuteur.png" alt="Minuteur"> |
+| **Chronomètre** | **Étagère** |
+| <img src="docs/chronometre.png" alt="Chronomètre"> | <img src="docs/etagere.png" alt="Étagère de fichiers"> |
+| **Liquid glass (bêta)** | **Réglages** |
+| <img src="docs/liquid-glass.png" alt="Fond Liquid glass"> | <img src="docs/reglages-apparence.png" alt="Réglages d'apparence"> |
 
 ## Fonctions
 
