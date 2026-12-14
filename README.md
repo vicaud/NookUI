@@ -1,58 +1,73 @@
 # NookUI
 
-Une « Dynamic Island » pour Windows : une petite pilule noire en haut de l'écran qui s'ouvre pour afficher le lecteur multimédia, un minuteur, un chronomètre, une étagère de fichiers et des notifications.
+A Dynamic Island for Windows: a small black pill at the top of your screen that expands into a media player, timer, stopwatch, file shelf and notification center.
 
-Construite sur le moteur **[Vibrance](https://github.com/project-vibrance)** (vibranceUI) de 59xa et de l'équipe project-vibrance.
+Built on the **[Vibrance](https://github.com/project-vibrance)** engine (vibranceUI) by 59xa and the project-vibrance team.
 
 <p align="center">
-  <img src="docs/apercu-bureau.jpg" width="100%" alt="NookUI en pilule en haut d'un écran ultra-large">
+  <img src="docs/desktop.jpg" width="100%" alt="NookUI expanded on an ultrawide desktop">
 </p>
 
 <p align="center">
-  <img src="docs/pilule.png" width="70%" alt="La pilule : pochette et visualiseur">
+  <img src="docs/pill.png" width="60%" alt="The pill: artwork, visualizer and a running timer">
 </p>
 
-| Lecteur | Minuteur |
+## Screenshots
+
+| Player | Timer |
 |:---:|:---:|
-| <img src="docs/lecteur.png" alt="Lecteur multimédia"> | <img src="docs/minuteur.png" alt="Minuteur"> |
-| **Chronomètre** | **Étagère** |
-| <img src="docs/chronometre.png" alt="Chronomètre"> | <img src="docs/etagere.png" alt="Étagère de fichiers"> |
-| **Liquid glass (bêta)** | **Réglages** |
-| <img src="docs/liquid-glass.png" alt="Fond Liquid glass"> | <img src="docs/reglages-apparence.png" alt="Réglages d'apparence"> |
+| <img src="docs/player.png" alt="Media player"> | <img src="docs/timer.png" alt="Timer"> |
+| **Stopwatch** | **Shelf** |
+| <img src="docs/stopwatch.png" alt="Stopwatch"> | <img src="docs/shelf.png" alt="File shelf"> |
 
-## Fonctions
+**Compact mode**
 
-- Lecteur multimédia (Spotify, YouTube, etc.) avec pochette, visualiseur, barre de progression et commandes
-- Minuteur et chronomètre, avec durées favorites
-- Étagère : glisser-déposer de fichiers dans l'île
-- Bandeaux : volume, luminosité, batterie, presse-papiers, appareils Bluetooth, notifications Windows
-- Mode Ne pas déranger automatique en plein écran
-- Modes Classique, Compact et Veille (widgets façon StandBy : horloge, calendrier, météo, lecteur, minuteur)
-- Fonds Solide, Acrylic / Blur et Liquid glass (bêta)
-- Réglages complets : placement, taille, thème, couleur d'accent, langue, sons
+<p align="center"><img src="docs/compact.png" width="80%" alt="Compact mode"></p>
 
-## Installation
+**StandBy mode** — widgets on both sides, scroll to switch
 
-Télécharger `NookUI-v68.zip` dans les [Releases](https://github.com/vicaud/NookUI/releases/latest), le décompresser et lancer `NookUI.exe`.
+| | |
+|:---:|:---:|
+| <img src="docs/standby-media-calendar.png" alt="StandBy: player and calendar"> | <img src="docs/standby-timer-weather.png" alt="StandBy: timer and weather"> |
+| <img src="docs/standby-stopwatch-calendar.png" alt="StandBy: stopwatch and calendar"> | |
 
-Le Liquid glass (bêta) demande les droits administrateur et modifie l'affichage de Windows (DWM). Il peut gêner certains anti-triche de jeux. En cas de problème, repasser sur Acrylic / Blur.
+## Features
 
-## Plateformes
+- Media player (Spotify, YouTube, any app using Windows media controls) with artwork, visualizer, seek bar and controls
+- Timer and stopwatch, with favorite durations
+- Shelf: drag and drop files into the island to keep them at hand
+- Banners: volume, brightness, battery, clipboard, Bluetooth devices (with 3D renders), Windows notifications
+- Automatic Do Not Disturb when an app is fullscreen
+- Classic, Compact and StandBy modes (StandBy widgets: clock, calendar, weather, player, timer, stopwatch)
+- Solid, Acrylic / Blur and Liquid glass (beta) backgrounds
+- Full settings: placement, size, theme, accent color, language, sound effects, open-island size adapted to your screen
 
-Windows 10 (22H2) et Windows 11 uniquement pour l'instant.
+## Install
 
-## Compilation
+Download `NookUI-v68.zip` from [Releases](https://github.com/vicaud/NookUI/releases/latest), unzip it and run `NookUI.exe`.
 
-Compilé avec LLVM-MinGW et le SDK vibranceUI :
+The Liquid glass background (beta) requires administrator rights and modifies Windows' display compositor (DWM). It may conflict with some games' anti-cheat. If anything goes wrong, switch back to Acrylic / Blur.
+
+## Platforms
+
+Windows 10 (22H2) and Windows 11 only for now.
+
+## Build
+
+Built with LLVM-MinGW and the vibranceUI SDK:
 
 ```
-cmake -S . -B build -DCMAKE_PREFIX_PATH=<chemin du SDK vibranceUI> -DCMAKE_TOOLCHAIN_FILE=<toolchain llvm-mingw>
+cmake -S . -B build -DCMAKE_PREFIX_PATH=<path to vibranceUI SDK> -DCMAKE_TOOLCHAIN_FILE=<llvm-mingw toolchain>
 cmake --build build
 ```
 
-## Crédits
+## Credits
 
-- Moteur : [Vibrance / vibranceUI](https://github.com/project-vibrance), par 59xa et l'équipe project-vibrance
-- Police : Inter (SIL Open Font License)
-- Sons : SoundKit, domaine public (CC0) — voir `assets/sounds/CREDITS.txt`
-- Météo : Open-Meteo
+- Engine: [Vibrance / vibranceUI](https://github.com/project-vibrance) by 59xa and the project-vibrance team
+- Font: Inter (SIL Open Font License)
+- Sounds: SoundKit, public domain (CC0) — see `assets/sounds/CREDITS.txt`
+- Weather: Open-Meteo
+
+## License
+
+MIT — see [LICENSE](LICENSE).
