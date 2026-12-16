@@ -8,9 +8,12 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include <cstdio>
 
 #if defined(_WIN32)
 #include <windows.h>
+#else
+#include "linux_compat.h"
 #endif
 
 namespace
@@ -465,14 +468,12 @@ float island_corner_radius()
 
 glm::vec2 island_screen_origin()
 {
-#if defined(_WIN32)
+    {
     RECT window {};
     GetWindowRect(islandHwnd, &window);
     const RECT shape = shape_rect();
     return { static_cast<float>(window.left + shape.left), static_cast<float>(window.top + shape.top) };
-#else
-    return glm::vec2(0.0f);
-#endif
+    }
 }
 
 #if defined(_WIN32)
@@ -508,7 +509,7 @@ int island_monitor_count()
 #if defined(_WIN32)
     return static_cast<int>(monitors().size());
 #else
-    return 1;
+    return linux_monitor_count();
 #endif
 }
 
@@ -547,6 +548,21 @@ void island_reposition()
     x = std::clamp(x, areaLeft - windowWidth / 2 + px(130.0f), std::max(areaLeft - windowWidth / 2 + px(130.0f),
         areaRight - windowWidth / 2 - px(130.0f)));
     y = app.appliedDock ? info.rcMonitor.top : info.rcWork.top;
+#else
+    const LinuxMonitor info = linux_monitor(app.settings.screen);
+    app.scale = info.scale;
+    const int windowWidth = px(static_cast<float>(sizes::kWindowWidth));
+    app.appliedTop = app.settings.topGap;
+    app.monitorSize = { static_cast<float>(info.full.z - info.full.x) / app.scale,
+        static_cast<float>(info.full.w - info.full.y) / app.scale };
+    app.appliedDock = app.settings.dock;
+    app.placementDirty = false;
+    const int areaLeft = app.appliedDock ? info.full.x : info.work.x;
+    const int areaRight = app.appliedDock ? info.full.z : info.work.z;
+    x = areaLeft + ((areaRight - areaLeft) - windowWidth) / 2 + px(app.settings.offsetX);
+    x = std::clamp(x, areaLeft - windowWidth / 2 + px(130.0f), std::max(areaLeft - windowWidth / 2 + px(130.0f),
+        areaRight - windowWidth / 2 - px(130.0f)));
+    y = app.appliedDock ? info.full.y : info.work.y;
 #endif
     const int width = px(static_cast<float>(sizes::kWindowWidth));
     const int height = px(static_cast<float>(sizes::kWindowHeight));
@@ -567,6 +583,10 @@ void island_initialise()
 {
     GLFWwindow* window = app.window->native_window();
     islandHwnd = static_cast<HWND>(glfw_native_window_handle(window));
+#if !defined(_WIN32)
+    linux_compat_set_window(window);
+    if (!islandHwnd) islandHwnd = window; // simple marqueur « fenêtre prête » sous Linux
+#endif
     app.scale = std::max(glfw_content_scale(window).x, 1.0f);
     const glm::vec2 target = island_target_size();
     app.shapeWidth = target.x;
@@ -575,7 +595,6 @@ void island_initialise()
 }
 
 
-#if defined(_WIN32)
 // Sur quelle bulle (à côté de la pilule) est le curseur ? -1 : aucune.
 int cursor_bubble(POINT cursor, const RECT& window)
 {
@@ -598,9 +617,7 @@ bool cursor_on_bubble(POINT cursor, const RECT& window)
 {
     return cursor_bubble(cursor, window) >= 0;
 }
-#endif
 
-#if defined(_WIN32)
 // Les clics traversent la fenêtre partout sauf sur l'îlot lui-même (la
 // fenêtre est plus grande que l'îlot pour l'ombre et l'animation).
 bool clickThrough = false;
@@ -634,6 +651,7 @@ void update_click_through(POINT cursor, const RECT& window)
     }
 }
 
+#if defined(_WIN32)
 // Fond « acrylique » : une photo de l'écran sous la fenêtre, prise quand
 // l'îlot commence à s'ouvrir, que le moteur floute lui-même sous la forme.
 // Tout est donc dessiné dans la même image que l'îlot : le fond ne change
@@ -828,10 +846,12 @@ void island_capture_backdrop()
 
 void island_update(double dt)
 {
-#if defined(_WIN32)
+    {
     if (!islandHwnd) return;
     const double now = now_seconds();
+#if defined(_WIN32)
     if (update_fullscreen_hiding(now)) return;
+#endif
 
     // Nouveau placement (écart avec le haut, décalage, dock) : appliqué une
     // fois l'îlot replié, pour ne pas le déplacer sous la souris.
@@ -849,7 +869,7 @@ void island_update(double dt)
         holdOpenUntil = now + 6.0;
         if (app.mode != IslandMode::eExpanded)
         {
-            sample_backdrop();
+            island_capture_backdrop();
             app.mode = IslandMode::eExpanded;
             app.rebuildRequested = true;
             bring_to_front();
@@ -949,7 +969,7 @@ void island_update(double dt)
             {
                 app.tab = bubblesNow[static_cast<std::size_t>(bubbleIndex)] == Bubble::eTimer ? Tab::eTimer : Tab::eStopwatch;
             }
-            sample_backdrop();
+            island_capture_backdrop();
             app.mode = IslandMode::eExpanded;
             app.rebuildRequested = true;
             bring_to_front();
@@ -966,7 +986,7 @@ void island_update(double dt)
             app.rebuildRequested = true;
         }
     }
-#endif
+    }
 
     // Ressort vers la taille visée, en petits pas pour rester stable.
     const glm::vec2 target = island_target_size();
@@ -1043,6 +1063,23 @@ IntroFrame island_intro_enter()
     set_glfw_mouse_passthrough(app.window->native_window(), false);
     clickThrough = false;
     bring_to_front();
+#else
+    RECT windowRect {};
+    GetWindowRect(islandHwnd, &windowRect);
+    const LinuxMonitor info = linux_monitor(app.settings.screen);
+    frame.origin = { static_cast<float>(info.full.x), static_cast<float>(info.full.y) };
+    frame.monitor = { static_cast<float>(info.full.z - info.full.x) / app.scale,
+        static_cast<float>(info.full.w - info.full.y) / app.scale };
+    const float windowLeft = static_cast<float>(windowRect.left - info.full.x) / app.scale;
+    const float windowTop = static_cast<float>(windowRect.top - info.full.y) / app.scale;
+    const float w = compact_width();
+    const float h = compact_height();
+    frame.pill = { windowLeft + static_cast<float>(sizes::kWindowWidth) * 0.5f - w * 0.5f, windowTop + island_top(), w, h };
+    if (GlfwPanelWindow* panel = app.window->panel())
+        panel->set_size(info.full.z - info.full.x, info.full.w - info.full.y);
+    set_glfw_window_position(app.window->native_window(), info.full.x, info.full.y);
+    set_glfw_mouse_passthrough(app.window->native_window(), false);
+    clickThrough = false;
 #endif
     return frame;
 }

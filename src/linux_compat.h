@@ -1,0 +1,21 @@
+// Équivalents Linux des quelques fonctions Windows utilisées par l'îlot
+// (position du curseur, bouton de la souris, rectangle de la fenêtre).
+#pragma once
+#if !defined(_WIN32)
+#include <glm/vec4.hpp>
+
+struct GLFWwindow;
+using HWND = void*;
+struct RECT { long left = 0; long top = 0; long right = 0; long bottom = 0; };
+struct POINT { long x = 0; long y = 0; };
+inline constexpr int VK_LBUTTON = 1;
+
+void linux_compat_set_window(GLFWwindow* window);
+bool GetCursorPos(POINT* point);
+short GetAsyncKeyState(int key);
+bool GetWindowRect(HWND window, RECT* rect);
+// Écran choisi (index des réglages, 0 = principal) : zone complète et zone utile, en pixels, et échelle.
+struct LinuxMonitor { glm::ivec4 full { 0 }; glm::ivec4 work { 0 }; float scale = 1.0f; };
+LinuxMonitor linux_monitor(int index);
+int linux_monitor_count();
+#endif

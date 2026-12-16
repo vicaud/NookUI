@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.28)
-project(NookUI VERSION 0.2.0 LANGUAGES CXX RC)
+project(NookUI VERSION 0.2.0 LANGUAGES CXX)
+if(WIN32)
+    enable_language(RC)
+endif()
 find_package(vibrance_engine 0.1 CONFIG REQUIRED)
 
 set(ISLAND_SOURCES
@@ -19,8 +22,10 @@ set(ISLAND_SOURCES
     src/banners.cpp
     src/shelf.cpp
     src/update.cpp
-    src/intro.cpp
-    src/app.rc)
+    src/intro.cpp)
+if(WIN32)
+    list(APPEND ISLAND_SOURCES src/app.rc)
+endif()
 
 vibrance_add_application(NookUI SOURCES ${ISLAND_SOURCES} ASSETS assets)
 vibrance_add_application(NookUI-diagnostic SOURCES ${ISLAND_SOURCES} ASSETS assets)
@@ -31,4 +36,14 @@ endif()
 if(WIN32)
     target_link_libraries(NookUI PRIVATE gdi32 winmm ole32 winhttp setupapi wbemuuid oleaut32 shell32 uuid)
     target_link_libraries(NookUI-diagnostic PRIVATE gdi32 winmm ole32 winhttp setupapi wbemuuid oleaut32 shell32 uuid)
+endif()
+if(UNIX AND NOT APPLE)
+    find_package(CURL REQUIRED)
+    find_package(X11 REQUIRED)
+    target_sources(NookUI PRIVATE src/linux_compat.cpp)
+    target_sources(NookUI-diagnostic PRIVATE src/linux_compat.cpp)
+    target_link_libraries(NookUI PRIVATE X11::X11)
+    target_link_libraries(NookUI-diagnostic PRIVATE X11::X11)
+    target_link_libraries(NookUI PRIVATE CURL::libcurl)
+    target_link_libraries(NookUI-diagnostic PRIVATE CURL::libcurl)
 endif()

@@ -83,7 +83,8 @@ void open_url(const std::string& url)
 #if defined(_WIN32)
     ShellExecuteA(nullptr, "open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 #else
-    (void)url;
+    const std::string command = "xdg-open '" + url + "' >/dev/null 2>&1 &";
+    if (std::system(command.c_str()) != 0) {}
 #endif
 }
 
@@ -151,6 +152,9 @@ bool update_activate()
         std::lock_guard lock(mutex);
         url = installerUrl;
     }
+#if !defined(_WIN32)
+    url.clear(); // Linux : on ouvre la page de la version (pas d'installeur)
+#endif
     if (url.empty())
     {
         open_url(kReleasesUrl);

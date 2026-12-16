@@ -1,6 +1,10 @@
 #include "weather.h"
 
 #include <atomic>
+#if !defined(_WIN32)
+#include <curl/curl.h>
+#include <utility>
+#endif
 #include <chrono>
 #include <condition_variable>
 #include <cstdio>
@@ -71,7 +75,34 @@ std::string https_get_raw(const std::string& host, const std::string& path, std:
     return body;
 }
 #else
-std::string https_get_raw(const std::string&, const std::string&, std::size_t) { return {}; }
+// Linux : libcurl.
+std::size_t curl_append(char* data, std::size_t size, std::size_t count, void* user)
+{
+    auto* body = static_cast<std::pair<std::string*, std::size_t>*>(user);
+    body->first->append(data, size * count);
+    return body->first->size() > body->second ? 0 : size * count;
+}
+
+std::string https_get_raw(const std::string& host, const std::string& path, std::size_t maxBytes)
+{
+    std::string body;
+    CURL* curl = curl_easy_init();
+    if (!curl) return body;
+    const std::string url = "https://" + host + path;
+    std::pair<std::string*, std::size_t> sink { &body, maxBytes };
+    curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
+    curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(curl, CURLOPT_USERAGENT, "NookUI/1.0");
+    curl_easy_setopt(curl, CURLOPT_TIMEOUT, maxBytes > 1024 * 1024 ? 120L : 10L);
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, curl_append);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &sink);
+    long status = 0;
+    if (curl_easy_perform(curl) != CURLE_OK) body.clear();
+    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
+    if (status != 200) body.clear();
+    curl_easy_cleanup(curl);
+    return body;
+}
 #endif
 
 // Lecture JSON minimale : valeur qui suit "key": à partir de from.

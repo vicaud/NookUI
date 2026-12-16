@@ -343,7 +343,7 @@ float compact_height();      // hauteur de la pilule
 bool fullscreen_app_active();
 bool standby_view();
 void liquid_glass_diagnostic();
-inline constexpr const char* kAppVersion = "v71";         // affichage veille (réglage ou veille automatique)
+inline constexpr const char* kAppVersion = "v72";         // affichage veille (réglage ou veille automatique)
 float compact_width();
 float screen_factor();       // réduction selon l'écran (si « Adapter à l'écran »)       // largeur de la pilule (selon son contenu)
 glm::vec2 classic_size();    // taille de l'îlot ouvert en affichage classique

@@ -13,6 +13,8 @@
 #include <ole2.h>
 #include <shlobj.h>
 #include <shellapi.h>
+#else
+#include "linux_compat.h"
 #endif
 
 namespace

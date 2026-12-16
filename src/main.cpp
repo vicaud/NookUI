@@ -175,13 +175,18 @@ int run_app()
         const auto folder = current_executable_path().parent_path();
         // Si l'application a planté avec ce module, on ne le réutilise plus
         // (supprimer logs/composition_desactivee pour réessayer).
+#if defined(_WIN32)
         app.composition =
             std::filesystem::exists(folder / "vibrance_win32_composition.dll", ignored) &&
             !std::filesystem::exists(folder / "logs" / "composition_desactivee", ignored);
+#else
+        // Linux : transparence par pixel (X11 / XWayland / Wayland) gérée par le moteur.
+        app.composition = !std::filesystem::exists(folder / "logs" / "composition_desactivee", ignored);
+#endif
     }
 
     UiWindowOptions options {};
-    options.title = "Vibrance Island";
+    options.title = "NookUI";
     options.size = { sizes::kWindowWidth, sizes::kWindowHeight };
     options.minSize = { 60, 24 };
     options.contentMargin = { 0.0f, 0.0f, 0.0f, 0.0f };
@@ -201,12 +206,26 @@ int run_app()
     {
         options.presentationBackend = PresentationBackend::eNative;
     }
+#if defined(_WIN32)
     options.fontPath = "C:/Windows/Fonts/segoeui.ttf";
     options.fallbackFontPaths = {
         // Chiffres et textes « façon Apple » des widgets (zone privée d'Unicode).
         current_executable_path().parent_path() / "assets" / "fonts" / "VibranceDigits.ttf",
         "C:/Windows/Fonts/seguisym.ttf",
         "C:/Windows/Fonts/arial.ttf" };
+#else
+    // Linux : Inter (fournie avec l'app), puis les polices du système pour les symboles.
+    const std::filesystem::path fonts = current_executable_path().parent_path() / "assets" / "fonts";
+    options.fontPath = fonts / "inter" / "Inter-Regular.otf";
+    options.fallbackFontPaths = {
+        fonts / "inter" / "Inter-Medium.otf",
+        fonts / "inter" / "Inter-SemiBold.otf",
+        fonts / "inter" / "Inter-Bold.otf",
+        fonts / "VibranceDigits.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+        "/usr/share/fonts/noto/NotoSans-Regular.ttf" };
+#endif
     options.configurePanel = [](GlfwPanelWindowTemplateOptions& panel) {
         panel.panelStyle = make_solid_style("#00000000");
         panel.panelShadow = std::nullopt;

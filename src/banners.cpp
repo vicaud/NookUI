@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cmath>
+#include <cstdlib>
 #include <map>
 #include <mutex>
 #include <set>
@@ -53,7 +54,10 @@ void sfx_play(const char* name)
     if (!volumeSet) { volumeSet = true; waveOutSetVolume(nullptr, 0xA600A600); }
     PlaySoundW(file.wstring().c_str(), nullptr, SND_FILENAME | SND_ASYNC | SND_NODEFAULT);
 #else
-    (void)name;
+    // Linux : paplay (PulseAudio / PipeWire) en arrière-plan, à 65 % du volume.
+    const auto file = current_executable_path().parent_path() / "assets" / "sounds" / (std::string(name) + ".wav");
+    const std::string command = "paplay --volume=42600 '" + file.string() + "' >/dev/null 2>&1 &";
+    if (std::system(command.c_str()) != 0) {}
 #endif
 }
 
@@ -428,7 +432,7 @@ void banners_update()
     static double dndSince = 0.0;
     static bool dndRaw = false;
     static double lastFocusBanner = -1e9;
-    const bool raw = s.doNotDisturb && fullscreen_app_active();
+    const bool raw = false; // mode « Ne pas déranger » retiré
     if (raw != dndRaw) { dndRaw = raw; dndSince = now; }
     const bool dnd = (raw != app.doNotDisturb && now - dndSince >= 3.0) ? raw : app.doNotDisturb;
     if (dnd != app.doNotDisturb)

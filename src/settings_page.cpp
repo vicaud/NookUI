@@ -31,7 +31,7 @@ int page_rows(int page)
     case eAppearance: return app.settings.liquidGlass && app.composition ? 14 : 6;
     case eDisplay: return app.settings.displayMode == 2 ? 4 : 3;
     case ePlacement: return 8;
-    case eAlerts: return app.settings.autoStandby ? 9 : 8;
+    case eAlerts: return app.settings.autoStandby ? 8 : 7;
     case eOpenSize: return 8;
     case eBehaviour: return 8;
     case eTimerPage: return 4;
@@ -804,14 +804,13 @@ void build_alerts(UiWindowContext& view)
     switch_row(view, 2, "Charge et batterie", s.batteryAlerts, [](bool v) { app.settings.batteryAlerts = v; redraw_soon(); });
     switch_row(view, 3, "Volume et luminosit\xC3\xA9", s.levelHud, [](bool v) { app.settings.levelHud = v; redraw_soon(); });
     switch_row(view, 4, "Aper\xC3\xA7u du copier", s.clipboardPreview, [](bool v) { app.settings.clipboardPreview = v; redraw_soon(); });
-    switch_row(view, 5, "Ne pas d\xC3\xA9ranger", s.doNotDisturb, [](bool v) { app.settings.doNotDisturb = v; redraw_soon(); },
-        true, "en plein \xC3\xA9" "cran");
-    switch_row(view, 6, "Effets sonores", s.soundEffects, [](bool v) { app.settings.soundEffects = v; redraw_soon(); });
-    switch_row(view, 7, "Veille automatique", s.autoStandby, [](bool v) { app.settings.autoStandby = v; save_and_redraw(); app.rebuildRequested = true; },
+    // (« Ne pas déranger » retiré)
+    switch_row(view, 5, "Effets sonores", s.soundEffects, [](bool v) { app.settings.soundEffects = v; redraw_soon(); });
+    switch_row(view, 6, "Veille automatique", s.autoStandby, [](bool v) { app.settings.autoStandby = v; save_and_redraw(); app.rebuildRequested = true; },
         true, "branch\xC3\xA9 et inactif");
     if (s.autoStandby)
     {
-        segmented_row(view, 8, "Apr\xC3\xA8s", { "1 min", "5 min", "10 min" }, s.autoStandbyDelay, [](int v) {
+        segmented_row(view, 7, "Apr\xC3\xA8s", { "1 min", "5 min", "10 min" }, s.autoStandbyDelay, [](int v) {
             app.settings.autoStandbyDelay = v;
             save_and_redraw();
             app.rebuildRequested = true;

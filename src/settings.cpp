@@ -36,6 +36,17 @@ std::filesystem::path settings_path()
         }
         return file;
     }
+#else
+    // Linux : ~/.config/NookUI/reglages.ini
+    std::filesystem::path base;
+    if (const char* xdg = std::getenv("XDG_CONFIG_HOME"); xdg && *xdg) base = xdg;
+    else if (const char* home = std::getenv("HOME"); home && *home) base = std::filesystem::path(home) / ".config";
+    if (!base.empty())
+    {
+        std::error_code ec;
+        std::filesystem::create_directories(base / "NookUI", ec);
+        return base / "NookUI" / "reglages.ini";
+    }
 #endif
     return current_executable_path().parent_path() / "reglages.ini";
 }

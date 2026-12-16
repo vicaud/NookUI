@@ -41,7 +41,6 @@ Built on the **[Vibrance](https://github.com/project-vibrance)** engine (vibranc
 - Timer and stopwatch, with favorite durations
 - Shelf: drag and drop files into the island to keep them at hand
 - Banners: volume, brightness, battery, clipboard, Bluetooth devices (with 3D renders), Windows notifications
-- Automatic Do Not Disturb when an app is fullscreen
 - Classic, Compact and StandBy modes (StandBy widgets: clock, calendar, weather, player, timer, stopwatch)
 - Solid, Acrylic / Blur and Liquid glass (beta) backgrounds
 - Full settings: placement, size, theme, accent color, language, sound effects, open-island size adapted to your screen
@@ -62,9 +61,24 @@ The Liquid glass background (beta) requires administrator rights and modifies Wi
 
 Uninstall from Windows Settings → Apps, like any other app.
 
+## Linux (first version)
+
+Download `NookUI-linux-x86_64.tar.gz` from [Releases](https://github.com/vicaud/NookUI/releases/latest), then:
+
+```
+tar xzf NookUI-linux-x86_64.tar.gz
+cd NookUI-linux
+./install.sh
+```
+
+No sudo needed: NookUI is installed in `~/.local/share/NookUI`, added to your app menu and started with your session. Uninstall with `~/.local/share/NookUI/uninstall.sh`.
+
+Requires a desktop with a compositor (GNOME, KDE Plasma...), Vulkan drivers and a recent distribution (built on Ubuntu 24.04). Works best on X11 / XWayland. Not available on Linux yet: Liquid glass, system notifications, Bluetooth battery and shelf drag & drop.
+
 ## Platforms
 
-Windows 10 (22H2) and Windows 11 only for now.
+- Windows 10 (22H2) and Windows 11
+- Linux x86_64 (first version)
 
 ## Build
 
@@ -72,7 +86,7 @@ Built with LLVM-MinGW and the vibranceUI SDK:
 
 ```
 cmake -S . -B build -DCMAKE_PREFIX_PATH=<path to vibranceUI SDK> -DCMAKE_TOOLCHAIN_FILE=<llvm-mingw toolchain>
-cmake --build build
+cmake --build build            # Windows (LLVM-MinGW) or Linux (GCC) with the matching SDK
 makensis -DSRC=<folder with NookUI.exe and its files> installer/nookui.nsi   # builds NookUI-Setup.exe
 ```
 
