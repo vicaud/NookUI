@@ -1,0 +1,26 @@
+# Publie une release à partir d'une branche « release/vNN » contenant les
+# fichiers à joindre dans le dossier release/ (et release/notes.md), puis
+# supprime la branche.
+name: Publish release
+on:
+  push:
+    branches: ["release/**"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME#release/}"
+          gh release create "$TAG" release/*.exe release/*.zip release/*.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "NookUI $TAG" --notes-file release/notes.md --latest
+      - name: Delete release branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: git push origin --delete "$GITHUB_REF_NAME"
