@@ -17,9 +17,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME#release/}"
-          gh release create "$TAG" release/*.exe release/*.zip release/*.tar.gz \
+          ls -la release
+          if ! gh release create "$TAG" release/*.exe release/*.zip release/*.tar.gz \
             --repo "$GITHUB_REPOSITORY" --target main \
-            --title "NookUI $TAG" --notes-file release/notes.md --latest
+            --title "NookUI $TAG" --notes-file release/notes.md --latest > out.txt 2>&1; then
+            echo "::error::$(tr '\n' ' ' < out.txt)"
+            exit 1
+          fi
       - name: Delete release branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
