@@ -207,7 +207,8 @@ struct App
     std::int64_t seekTargetMs = -1;
     // Éléments de la barre de lecture, mis à jour sur place (sans tout redessiner)
     entt::entity progressFill = entt::null;
-    entt::entity progressCap = entt::null; // bout droit de la partie remplie
+    entt::entity progressCap = entt::null;
+    Media2DHandle linuxBackdrop {}; // Linux : photo floutée de l'écran sous l'îlot // bout droit de la partie remplie
     entt::entity elapsedText = entt::null;
     entt::entity remainingText = entt::null;
     float progressThickness = 6.0f;
@@ -297,6 +298,7 @@ void update_start();
 struct IntroFrame { glm::vec2 monitor { 0.0f }; glm::vec4 pill { 0.0f }; glm::vec2 origin { 0.0f }; }; // en points logiques
 IntroFrame island_intro_enter();
 void island_intro_leave();
+void shelf_attach_drop(entt::registry& registry, entt::entity body);
 bool intro_needed();
 void intro_build(UiWindowContext& view); // appelée par build_scene pendant l'animation
 bool intro_active();
@@ -343,7 +345,7 @@ float compact_height();      // hauteur de la pilule
 bool fullscreen_app_active();
 bool standby_view();
 void liquid_glass_diagnostic();
-inline constexpr const char* kAppVersion = "v72";         // affichage veille (réglage ou veille automatique)
+inline constexpr const char* kAppVersion = "v73";         // affichage veille (réglage ou veille automatique)
 float compact_width();
 float screen_factor();       // réduction selon l'écran (si « Adapter à l'écran »)       // largeur de la pilule (selon son contenu)
 glm::vec2 classic_size();    // taille de l'îlot ouvert en affichage classique

@@ -14,6 +14,9 @@
 #include <windows.h>
 #else
 #include "linux_compat.h"
+#include <unistd.h>
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "third_party/stb_image_write.h"
 #endif
 
 namespace
@@ -651,6 +654,133 @@ void update_click_through(POINT cursor, const RECT& window)
     }
 }
 
+// Floute la photo de l'écran (0x00RRGGBB, w x h) et la confie au moteur.
+void process_backdrop(std::uint32_t* pixels, int w, int h)
+{
+    Engine* engine = app.window ? app.window->engine() : nullptr;
+    if (!engine) return;
+    // La pilule (et son ombre) est sur la photo : on la remplace par la
+    // ligne juste en dessous, sous la partie opaque du haut de l'îlot.
+    const int clean = std::min(h - 1, static_cast<int>(std::lround((island_top() +
+        compact_height() + sizes::kShadowBlur + 4.0f) *
+        static_cast<float>(h) / static_cast<float>(std::max(px(static_cast<float>(sizes::kWindowHeight)), 1)))));
+    for (int y = 0; y < clean; ++y)
+    {
+        std::copy(pixels + clean * w, pixels + clean * w + w, pixels + y * w);
+    }
+#if defined(ISLAND_TEST_BACKDROP)
+    // Test : un fond coloré à rayures à la place de l'écran.
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < w; ++x)
+            pixels[y * w + x] = ((x / 40 + y / 40) % 2) ? 0x00D02040u : 0x00F0B020u;
+#endif
+    // Flou fort et bon marché : on réduit fortement la photo (moyenne de
+    // chaque bloc), puis on l'agrandit en interpolant ; le moteur lisse
+    // ensuite le résultat.
+    const int factor = std::max(1, static_cast<int>(std::lround(24.0f * app.scale)));
+    const int sw = std::max(2, w / factor);
+    const int sh = std::max(2, h / factor);
+    std::vector<float> small(static_cast<std::size_t>(sw) * static_cast<std::size_t>(sh) * 3u, 0.0f);
+    std::vector<int> counts(static_cast<std::size_t>(sw) * static_cast<std::size_t>(sh), 0);
+    for (int y = 0; y < h; ++y)
+    {
+        const int sy = std::min(sh - 1, y * sh / h);
+        for (int x = 0; x < w; ++x)
+        {
+            const int sx = std::min(sw - 1, x * sw / w);
+            const std::uint32_t p = pixels[y * w + x];
+            const std::size_t k = static_cast<std::size_t>(sy * sw + sx);
+            small[k * 3u + 0u] += static_cast<float>((p >> 16) & 0xFFu);
+            small[k * 3u + 1u] += static_cast<float>((p >> 8) & 0xFFu);
+            small[k * 3u + 2u] += static_cast<float>(p & 0xFFu);
+            ++counts[k];
+        }
+    }
+    for (std::size_t k = 0; k < counts.size(); ++k)
+    {
+        const float n = static_cast<float>(std::max(counts[k], 1));
+        small[k * 3u + 0u] /= n;
+        small[k * 3u + 1u] /= n;
+        small[k * 3u + 2u] /= n;
+    }
+    for (int y = 0; y < h; ++y)
+    {
+        const float fy = std::clamp((static_cast<float>(y) + 0.5f) * static_cast<float>(sh) / static_cast<float>(h) - 0.5f,
+            0.0f, static_cast<float>(sh - 1));
+        const int y0 = static_cast<int>(fy);
+        const int y1 = std::min(y0 + 1, sh - 1);
+        const float ty = fy - static_cast<float>(y0);
+        for (int x = 0; x < w; ++x)
+        {
+            const float fx = std::clamp((static_cast<float>(x) + 0.5f) * static_cast<float>(sw) / static_cast<float>(w) - 0.5f,
+                0.0f, static_cast<float>(sw - 1));
+            const int x0 = static_cast<int>(fx);
+            const int x1 = std::min(x0 + 1, sw - 1);
+            const float tx = fx - static_cast<float>(x0);
+            std::uint32_t out = 0;
+            for (int c = 0; c < 3; ++c)
+            {
+                const auto at = [&](int xx, int yy) { return small[static_cast<std::size_t>(yy * sw + xx) * 3u + static_cast<std::size_t>(c)]; };
+                const float top = at(x0, y0) + (at(x1, y0) - at(x0, y0)) * tx;
+                const float bottom = at(x0, y1) + (at(x1, y1) - at(x0, y1)) * tx;
+                const float v = std::clamp(top + (bottom - top) * ty, 0.0f, 255.0f);
+                out |= static_cast<std::uint32_t>(std::lround(v)) << (16 - 8 * c);
+            }
+            pixels[y * w + x] = out;
+        }
+    }
+    std::vector<unsigned char> rgba(static_cast<std::size_t>(w) * static_cast<std::size_t>(h) * 4u);
+    double r = 0.0, g = 0.0, b = 0.0;
+    for (int i = 0; i < w * h; ++i)
+    {
+        const std::uint32_t p = pixels[i];
+        rgba[static_cast<std::size_t>(i) * 4u + 0u] = static_cast<unsigned char>((p >> 16) & 0xFFu);
+        rgba[static_cast<std::size_t>(i) * 4u + 1u] = static_cast<unsigned char>((p >> 8) & 0xFFu);
+        rgba[static_cast<std::size_t>(i) * 4u + 2u] = static_cast<unsigned char>(p & 0xFFu);
+        rgba[static_cast<std::size_t>(i) * 4u + 3u] = 255u;
+        r += (p >> 16) & 0xFFu;
+        g += (p >> 8) & 0xFFu;
+        b += p & 0xFFu;
+    }
+    const double n = 255.0 * w * h;
+    app.backdropColour = { static_cast<float>(r / n), static_cast<float>(g / n), static_cast<float>(b / n) };
+#if defined(_WIN32)
+    app.backdropReady = engine->set_external_backdrop_rgba(static_cast<std::uint32_t>(w),
+        static_cast<std::uint32_t>(h), rgba.data(), rgba.size());
+#else
+    // Linux : même fondu noir que l'îlot (noir en haut, verre en bas), cuit
+    // dans l'image, qui est ensuite dessinée sous l'îlot (voir build_scene).
+    {
+        const float top = island_top();
+        const float height = std::max(island_target_size().y, 1.0f);
+        const float bottomAlpha = glass_bottom_alpha();
+        const float toLogical = static_cast<float>(sizes::kWindowHeight) / static_cast<float>(h);
+        for (int y = 0; y < h; ++y)
+        {
+            const float t = std::clamp((static_cast<float>(y) * toLogical - top) / height, 0.0f, 1.0f);
+            const float keep = 1.0f - (1.0f + (bottomAlpha - 1.0f) * t);
+            for (int x = 0; x < w; ++x)
+            {
+                unsigned char* px4 = rgba.data() + (static_cast<std::size_t>(y) * static_cast<std::size_t>(w) + static_cast<std::size_t>(x)) * 4u;
+                for (int c = 0; c < 3; ++c) px4[c] = static_cast<unsigned char>(static_cast<float>(px4[c]) * keep);
+            }
+        }
+    }
+    static int serial = 0;
+    const std::filesystem::path file = std::filesystem::temp_directory_path() /
+        ("nookui-backdrop-" + std::to_string(::getpid()) + "-" + std::to_string(serial++ % 2) + ".png");
+    std::error_code ec;
+    std::filesystem::remove(file, ec);
+    if (stbi_write_png(file.string().c_str(), w, h, 4, rgba.data(), w * 4))
+    {
+        Media2DLoadOptions options {};
+        app.linuxBackdrop = engine->load_media_2d(file, options);
+        app.backdropReady = app.linuxBackdrop.valid();
+        app.rebuildRequested = true;
+    }
+#endif
+}
+
 #if defined(_WIN32)
 // Fond « acrylique » : une photo de l'écran sous la fenêtre, prise quand
 // l'îlot commence à s'ouvrir, que le moteur floute lui-même sous la forme.
@@ -697,93 +827,7 @@ void sample_backdrop()
         }
         GdiFlush();
         std::uint32_t* pixels = static_cast<std::uint32_t*>(bits);
-        // La pilule (et son ombre) est sur la photo : on la remplace par la
-        // ligne juste en dessous, sous la partie opaque du haut de l'îlot.
-        const int clean = std::min(h - 1, static_cast<int>(std::lround((island_top() +
-            compact_height() + sizes::kShadowBlur + 4.0f) *
-            static_cast<float>(h) / static_cast<float>(std::max(px(static_cast<float>(sizes::kWindowHeight)), 1)))));
-        for (int y = 0; y < clean; ++y)
-        {
-            std::copy(pixels + clean * w, pixels + clean * w + w, pixels + y * w);
-        }
-#if defined(ISLAND_TEST_BACKDROP)
-        // Test : un fond coloré à rayures à la place de l'écran.
-        for (int y = 0; y < h; ++y)
-            for (int x = 0; x < w; ++x)
-                pixels[y * w + x] = ((x / 40 + y / 40) % 2) ? 0x00D02040u : 0x00F0B020u;
-#endif
-        // Flou fort et bon marché : on réduit fortement la photo (moyenne de
-        // chaque bloc), puis on l'agrandit en interpolant ; le moteur lisse
-        // ensuite le résultat.
-        const int factor = std::max(1, static_cast<int>(std::lround(24.0f * app.scale)));
-        const int sw = std::max(2, w / factor);
-        const int sh = std::max(2, h / factor);
-        std::vector<float> small(static_cast<std::size_t>(sw) * static_cast<std::size_t>(sh) * 3u, 0.0f);
-        std::vector<int> counts(static_cast<std::size_t>(sw) * static_cast<std::size_t>(sh), 0);
-        for (int y = 0; y < h; ++y)
-        {
-            const int sy = std::min(sh - 1, y * sh / h);
-            for (int x = 0; x < w; ++x)
-            {
-                const int sx = std::min(sw - 1, x * sw / w);
-                const std::uint32_t p = pixels[y * w + x];
-                const std::size_t k = static_cast<std::size_t>(sy * sw + sx);
-                small[k * 3u + 0u] += static_cast<float>((p >> 16) & 0xFFu);
-                small[k * 3u + 1u] += static_cast<float>((p >> 8) & 0xFFu);
-                small[k * 3u + 2u] += static_cast<float>(p & 0xFFu);
-                ++counts[k];
-            }
-        }
-        for (std::size_t k = 0; k < counts.size(); ++k)
-        {
-            const float n = static_cast<float>(std::max(counts[k], 1));
-            small[k * 3u + 0u] /= n;
-            small[k * 3u + 1u] /= n;
-            small[k * 3u + 2u] /= n;
-        }
-        for (int y = 0; y < h; ++y)
-        {
-            const float fy = std::clamp((static_cast<float>(y) + 0.5f) * static_cast<float>(sh) / static_cast<float>(h) - 0.5f,
-                0.0f, static_cast<float>(sh - 1));
-            const int y0 = static_cast<int>(fy);
-            const int y1 = std::min(y0 + 1, sh - 1);
-            const float ty = fy - static_cast<float>(y0);
-            for (int x = 0; x < w; ++x)
-            {
-                const float fx = std::clamp((static_cast<float>(x) + 0.5f) * static_cast<float>(sw) / static_cast<float>(w) - 0.5f,
-                    0.0f, static_cast<float>(sw - 1));
-                const int x0 = static_cast<int>(fx);
-                const int x1 = std::min(x0 + 1, sw - 1);
-                const float tx = fx - static_cast<float>(x0);
-                std::uint32_t out = 0;
-                for (int c = 0; c < 3; ++c)
-                {
-                    const auto at = [&](int xx, int yy) { return small[static_cast<std::size_t>(yy * sw + xx) * 3u + static_cast<std::size_t>(c)]; };
-                    const float top = at(x0, y0) + (at(x1, y0) - at(x0, y0)) * tx;
-                    const float bottom = at(x0, y1) + (at(x1, y1) - at(x0, y1)) * tx;
-                    const float v = std::clamp(top + (bottom - top) * ty, 0.0f, 255.0f);
-                    out |= static_cast<std::uint32_t>(std::lround(v)) << (16 - 8 * c);
-                }
-                pixels[y * w + x] = out;
-            }
-        }
-        std::vector<unsigned char> rgba(static_cast<std::size_t>(w) * static_cast<std::size_t>(h) * 4u);
-        double r = 0.0, g = 0.0, b = 0.0;
-        for (int i = 0; i < w * h; ++i)
-        {
-            const std::uint32_t p = pixels[i];
-            rgba[static_cast<std::size_t>(i) * 4u + 0u] = static_cast<unsigned char>((p >> 16) & 0xFFu);
-            rgba[static_cast<std::size_t>(i) * 4u + 1u] = static_cast<unsigned char>((p >> 8) & 0xFFu);
-            rgba[static_cast<std::size_t>(i) * 4u + 2u] = static_cast<unsigned char>(p & 0xFFu);
-            rgba[static_cast<std::size_t>(i) * 4u + 3u] = 255u;
-            r += (p >> 16) & 0xFFu;
-            g += (p >> 8) & 0xFFu;
-            b += p & 0xFFu;
-        }
-        const double n = 255.0 * w * h;
-        app.backdropColour = { static_cast<float>(r / n), static_cast<float>(g / n), static_cast<float>(b / n) };
-        app.backdropReady = engine->set_external_backdrop_rgba(static_cast<std::uint32_t>(w),
-            static_cast<std::uint32_t>(h), rgba.data(), rgba.size());
+        process_backdrop(pixels, w, h);
         SelectObject(memory, old);
     }
     if (bitmap) DeleteObject(bitmap);
@@ -841,6 +885,20 @@ void island_capture_backdrop()
 {
 #if defined(_WIN32)
     sample_backdrop();
+#else
+    // Linux (X11) : photo de l'écran sous la fenêtre, floutée par le moteur.
+    if (!app.settings.glass || !app.window || !app.window->engine()) return;
+    Engine* engine = app.window->engine();
+    const int w = static_cast<int>(engine->render_width());
+    const int h = static_cast<int>(engine->render_height());
+    if (w <= 0 || h <= 0) return;
+    RECT window {};
+    GetWindowRect(islandHwnd, &window);
+    std::vector<std::uint32_t> pixels;
+    if (!linux_capture_screen(static_cast<int>(window.left), static_cast<int>(window.top),
+            static_cast<int>(window.right - window.left), static_cast<int>(window.bottom - window.top), w, h, pixels))
+        return;
+    process_backdrop(pixels.data(), w, h);
 #endif
 }
 
@@ -869,8 +927,8 @@ void island_update(double dt)
         holdOpenUntil = now + 6.0;
         if (app.mode != IslandMode::eExpanded)
         {
-            island_capture_backdrop();
             app.mode = IslandMode::eExpanded;
+            island_capture_backdrop(); // après le changement de mode : hauteur de l'îlot ouvert
             app.rebuildRequested = true;
             bring_to_front();
         }
@@ -969,8 +1027,8 @@ void island_update(double dt)
             {
                 app.tab = bubblesNow[static_cast<std::size_t>(bubbleIndex)] == Bubble::eTimer ? Tab::eTimer : Tab::eStopwatch;
             }
-            island_capture_backdrop();
             app.mode = IslandMode::eExpanded;
+            island_capture_backdrop(); // après le changement de mode : hauteur de l'îlot ouvert
             app.rebuildRequested = true;
             bring_to_front();
         }

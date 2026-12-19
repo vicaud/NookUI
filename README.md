@@ -73,7 +73,7 @@ cd NookUI-linux
 
 No sudo needed: NookUI is installed in `~/.local/share/NookUI`, added to your app menu and started with your session. Uninstall with `~/.local/share/NookUI/uninstall.sh`.
 
-Requires a desktop with a compositor (GNOME, KDE Plasma...), Vulkan drivers and a recent distribution (built on Ubuntu 24.04). Works best on X11 / XWayland. Not available on Linux yet: Liquid glass, system notifications, Bluetooth battery and shelf drag & drop.
+Requires a desktop with a compositor (GNOME, KDE Plasma...), Vulkan drivers and a recent distribution (built on Ubuntu 24.04). Works best on X11 / XWayland. Not available on Linux yet: Liquid glass, system notifications and Bluetooth battery. The blurred background and file drag & drop need X11 / XWayland.
 
 ## Platforms
 

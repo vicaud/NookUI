@@ -5,6 +5,7 @@
 #include "widgets.h"
 
 #include <algorithm>
+#include <cstdlib>
 #include <cmath>
 #include <string>
 
@@ -225,6 +226,24 @@ void open_item(int index)
     const App::ShelfItem& item = app.shelf[static_cast<std::size_t>(index)];
     if (!item.text) ShellExecuteW(nullptr, L"open", widen(item.path).c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }
+#else
+// Linux : ouverture avec l'application par défaut (xdg-open).
+void open_item(int index)
+{
+    if (index < 0 || index >= static_cast<int>(app.shelf.size())) return;
+    const App::ShelfItem& item = app.shelf[static_cast<std::size_t>(index)];
+    if (item.text) return;
+    std::string quoted = "'";
+    for (char c : item.path) quoted += c == '\'' ? std::string("'\\''") : std::string(1, c);
+    quoted += "'";
+    const std::string command = "xdg-open " + quoted + " >/dev/null 2>&1 &";
+    if (std::system(command.c_str()) != 0) {}
+}
+
+// Glisser-déposer : le glissement est deviné (bouton appuyé hors de l'îlot,
+// puis curseur sur l'îlot) ; le dépôt arrive par le moteur (XDND).
+bool pressStartedOutside = false;
+bool wasDown = false;
 #endif
 
 bool is_image(const std::string& name)
@@ -249,6 +268,32 @@ std::string extension(const std::string& name)
 }
 } // namespace
 
+void shelf_attach_drop(entt::registry& registry, entt::entity body)
+{
+#if defined(_WIN32)
+    (void)registry;
+    (void)body;
+#else
+    DropTargetComponent drop {};
+    drop.onDrop = [](const FileDropInputEvent& event) {
+        for (const std::filesystem::path& path : event.paths)
+        {
+            App::ShelfItem item;
+            item.path = path.string();
+            item.name = path.filename().string();
+            const bool known = std::any_of(app.shelf.begin(), app.shelf.end(),
+                [&](const App::ShelfItem& existing) { return !existing.text && existing.path == item.path; });
+            if (!known && !item.name.empty()) app.shelf.push_back(item);
+        }
+        app.shelfDragOver = false;
+        app.tab = Tab::eShelf;
+        app.expandRequested = true;
+        app.rebuildRequested = true;
+    };
+    registry.emplace_or_replace<DropTargetComponent>(body, std::move(drop));
+#endif
+}
+
 void shelf_initialise()
 {
 #if defined(_WIN32)
@@ -267,6 +312,34 @@ void shelf_shutdown()
 // Glisser un élément hors de l'étagère : démarre dès que la souris bouge.
 void shelf_update()
 {
+#if !defined(_WIN32)
+    const bool down = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
+    POINT cursor {};
+    GetCursorPos(&cursor);
+    const glm::vec2 origin = island_screen_origin();
+    const float factor = std::max(app.scale, 0.1f);
+    const float lx = (static_cast<float>(cursor.x) - origin.x) / factor;
+    const float ly = (static_cast<float>(cursor.y) - origin.y) / factor;
+    const glm::vec2 size = island_target_size();
+    const bool overIsland = lx >= -10.0f && ly >= -10.0f && lx <= size.x + 10.0f && ly <= size.y + 10.0f;
+    if (down && !wasDown) pressStartedOutside = !overIsland;
+    // Un fichier glissé depuis une autre fenêtre arrive sur l'îlot : on ouvre l'étagère.
+    if (down && pressStartedOutside && overIsland && !app.shelfDragOver)
+    {
+        app.shelfDragOver = true;
+        app.tab = Tab::eShelf;
+        app.expandRequested = true;
+        app.rebuildRequested = true;
+    }
+    if (!down && wasDown)
+    {
+        if (app.shelfDragOver) { app.shelfDragOver = false; app.rebuildRequested = true; }
+        // Simple clic sur un élément : l'ouvrir.
+        if (pressedItem >= 0) open_item(pressedItem);
+        pressedItem = -1;
+    }
+    wasDown = down;
+#endif
 #if defined(_WIN32)
     if (pressedItem < 0) return;
     if (!(GetAsyncKeyState(VK_LBUTTON) & 0x8000))
@@ -337,8 +410,8 @@ void build_shelf(UiWindowContext& view)
         if (ButtonInputComponent* input = view.ui.registry().try_get<ButtonInputComponent>(button.root))
         {
             input->onPress = [index](const PointerInputEvent&) {
-#if defined(_WIN32)
                 pressedItem = index;
+#if defined(_WIN32)
                 GetCursorPos(&pressedAt);
 #endif
             };

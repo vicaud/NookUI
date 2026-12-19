@@ -370,6 +370,7 @@ void build_island_shape(UiWindowContext& view)
         apply_island_primitive(*shape);
     }
     app.islandBody = body;
+    shelf_attach_drop(registry, body); // Linux : dépôt de fichiers
     if (dock_active()) dock_ears(view);
     island_refresh_style();
 }
@@ -862,6 +863,24 @@ void build_scene(UiWindowContext& view)
 
 #if defined(ISLAND_DEBUG_BG)
     view.block("#4A6FA5FF", 0.0f).fill().layer(0);
+#endif
+#if !defined(_WIN32)
+    // Linux : fond flouté = photo floutée de l'écran, découpée à la forme de
+    // l'îlot et dessinée sous lui (le fondu noir de l'îlot passe par-dessus).
+    if (app.settings.glass && !app.settings.liquidGlass && app.linuxBackdrop.valid() && island_progress() > 0.01f)
+    {
+        const IslandCorner c = island_corner(true);
+        const float e = dock_overflow();
+        const entt::entity backClip = view.block("#00000000", c.radius)
+            .at(UiAlignment::eTopCenter).offset(0.0f, island_top() - e)
+            .size(app.shapeWidth, app.shapeHeight + e).layer(-2).entity();
+        if (ShapeComponent* shape = view.ui.registry().try_get<ShapeComponent>(backClip)) apply_island_primitive(*shape);
+        view.ui.scene().enable_mask(backClip, false);
+        const entt::entity image = view.ui.media(app.linuxBackdrop,
+            { static_cast<float>(sizes::kWindowWidth), static_cast<float>(sizes::kWindowHeight) });
+        view.ui.place(image).inside(backClip).at(UiAlignment::eTopCenter).offset(0.0f, -(island_top() - e))
+            .size(static_cast<float>(sizes::kWindowWidth), static_cast<float>(sizes::kWindowHeight)).layer(-1);
+    }
 #endif
     build_island_shape(view);
 

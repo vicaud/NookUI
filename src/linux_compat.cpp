@@ -3,6 +3,7 @@
 
 #include <GLFW/glfw3.h>
 #include <X11/Xlib.h>
+#include <X11/Xutil.h>
 
 #include <algorithm>
 
@@ -80,6 +81,39 @@ bool GetWindowRect(HWND, RECT* rect)
     rect->top = y;
     rect->right = x + std::max(fw, w);
     rect->bottom = y + std::max(fh, h);
+    return true;
+}
+
+bool linux_capture_screen(int x, int y, int w, int h, int outW, int outH, std::vector<std::uint32_t>& out)
+{
+    Display* d = x11();
+    if (!d || w <= 0 || h <= 0 || outW <= 0 || outH <= 0) return false;
+    // Rogner à l'écran.
+    const int sw = DisplayWidth(d, DefaultScreen(d));
+    const int sh = DisplayHeight(d, DefaultScreen(d));
+    const int x0 = std::max(0, x), y0 = std::max(0, y);
+    const int x1 = std::min(sw, x + w), y1 = std::min(sh, y + h);
+    if (x1 <= x0 || y1 <= y0) return false;
+    XImage* image = XGetImage(d, DefaultRootWindow(d), x0, y0, static_cast<unsigned>(x1 - x0),
+        static_cast<unsigned>(y1 - y0), AllPlanes, ZPixmap);
+    if (!image) return false;
+    out.assign(static_cast<std::size_t>(outW) * static_cast<std::size_t>(outH), 0u);
+    const bool fast = image->bits_per_pixel == 32;
+    for (int oy = 0; oy < outH; ++oy)
+    {
+        const int sy = std::clamp(y + oy * h / outH - y0, 0, y1 - y0 - 1);
+        for (int ox = 0; ox < outW; ++ox)
+        {
+            const int sx = std::clamp(x + ox * w / outW - x0, 0, x1 - x0 - 1);
+            unsigned long p = 0;
+            if (fast)
+                p = reinterpret_cast<const std::uint32_t*>(image->data + static_cast<std::size_t>(sy) * static_cast<std::size_t>(image->bytes_per_line))[sx];
+            else
+                p = XGetPixel(image, sx, sy);
+            out[static_cast<std::size_t>(oy * outW + ox)] = static_cast<std::uint32_t>(p & 0x00FFFFFFu);
+        }
+    }
+    XDestroyImage(image);
     return true;
 }
 
