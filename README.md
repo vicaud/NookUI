@@ -73,7 +73,7 @@ curl -fsSL https://raw.githubusercontent.com/vicaud/NookUI/main/linux/get.sh | b
 
 Uninstall with `~/.local/share/NookUI/uninstall.sh`. Updates install in one click from the island, for both versions.
 
-Needs Vulkan drivers, a desktop with compositing, and glibc 2.35 or newer: Ubuntu 22.04, Linux Mint 21, Debian 12, Fedora 36, Arch and anything more recent.
+Needs Vulkan drivers, a desktop with compositing, and glibc 2.35 or newer. Recommended: Ubuntu 24.04, Linux Mint 22, a current Fedora or Arch, or newer. On Ubuntu 22.04, Linux Mint 21 and Debian 12 the app starts, but the island stayed invisible in our tests (software rendering); feedback from real machines is welcome.
 
 X11 and Wayland sessions both work. Two limits come from Wayland itself: apps can't read other windows, so Liquid glass and blur show your wallpaper rather than the windows behind (KDE Plasma uses its own live blur), and on Sway / Hyprland dragging files in and out of the shelf is limited.
 
