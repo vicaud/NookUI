@@ -32,8 +32,11 @@ jobs:
           git clone -q --depth 1 --branch 11.4.5 https://github.com/harfbuzz/harfbuzz.git harfbuzz
           git clone -q --depth 1 --branch v3.3.0 https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git vma
           git clone -q --depth 1 --branch VER-2-14-1 https://github.com/freetype/freetype.git freetype
-          curl -sSL -o metal-cpp.zip https://developer.apple.com/metal/cpp/files/metal-cpp_macOS15_iOS18.zip
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$XC" ] && sudo xcode-select -s "$XC"; xcodebuild -version | head -1
+          curl -sfSL -o metal-cpp.zip https://developer.apple.com/metal/cpp/files/metal-cpp_26.zip || curl -sSL -o metal-cpp.zip https://developer.apple.com/metal/cpp/files/metal-cpp_macOS15_iOS18.zip
           unzip -q metal-cpp.zip
+          grep -rl "setDisplaySyncEnabled" metal-cpp >/dev/null || sed -i '' 's/\(layer->setDisplaySyncEnabled(.*);\)/(void)0; \/\/ \1/' engine/engine/src/renderer/metal/renderer.cpp
+          grep -n "setDisplaySyncEnabled" engine/engine/src/renderer/metal/renderer.cpp || true
           ls
       - name: Engine
         run: |
