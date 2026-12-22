@@ -61,19 +61,21 @@ The Liquid glass background (beta) requires administrator rights and modifies Wi
 
 Uninstall from Windows Settings → Apps, like any other app.
 
-## Linux (first version)
+## Linux
 
-Open a terminal and paste:
+**Easiest:** download `NookUI-x86_64.AppImage` from [Releases](https://github.com/vicaud/NookUI/releases/latest), allow it to run (right-click → Properties → Executable), then double-click it. On ARM computers, take `NookUI-aarch64.AppImage`.
+
+**Or install it** (app menu entry, starts with your session, no sudo) by pasting this in a terminal:
 
 ```
 curl -fsSL https://raw.githubusercontent.com/vicaud/NookUI/main/linux/get.sh | bash
 ```
 
-Or download `NookUI-linux-x86_64.tar.gz` from [Releases](https://github.com/vicaud/NookUI/releases/latest), extract it and run `./install.sh`.
+Uninstall with `~/.local/share/NookUI/uninstall.sh`. Updates install in one click from the island, for both versions.
 
-No sudo needed: NookUI is installed in `~/.local/share/NookUI`, added to your app menu and started with your session. Uninstall with `~/.local/share/NookUI/uninstall.sh`.
+Needs Vulkan drivers, a desktop with compositing, and glibc 2.35 or newer: Ubuntu 22.04, Linux Mint 21, Debian 12, Fedora 36, Arch and anything more recent.
 
-Requires a desktop with a compositor (GNOME, KDE Plasma...), Vulkan drivers and a recent distribution (built on Ubuntu 24.04). Works best on X11 / XWayland. Not available on Linux yet: Liquid glass, system notifications and Bluetooth battery. The blurred background and file drag & drop need X11 / XWayland.
+X11 and Wayland sessions both work. Two limits come from Wayland itself: apps can't read other windows, so Liquid glass and blur show your wallpaper rather than the windows behind (KDE Plasma uses its own live blur), and on Sway / Hyprland dragging files in and out of the shelf is limited.
 
 ## macOS (first version)
 
@@ -93,7 +95,7 @@ Download `NookUI-macos.zip` from [Releases](https://github.com/vicaud/NookUI/rel
 ## Platforms
 
 - Windows 10 (22H2) and Windows 11
-- Linux x86_64 (first version)
+- Linux x86_64 and ARM64 (glibc 2.35+, X11 or Wayland)
 - macOS 13+ (first version, Apple Silicon and Intel)
 
 ## Build

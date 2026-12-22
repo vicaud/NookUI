@@ -22,8 +22,9 @@ jobs:
       - name: Dependencies
         run: |
           set -e
-          sudo apt-get update -q >/dev/null
-          sudo apt-get install -y -q g++-12 ninja-build patchelf imagemagick pkg-config libvulkan-dev libharfbuzz-dev libfreetype-dev libcurl4-openssl-dev \
+          # GCC 13 (<format>) ; sa bibliothèque est liée en statique pour rester compatible.
+          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test >/dev/null 2>&1; sudo apt-get update -q >/dev/null
+          sudo apt-get install -y -q g++-13 ninja-build patchelf imagemagick pkg-config libvulkan-dev libharfbuzz-dev libfreetype-dev libcurl4-openssl-dev \
             libpulse-dev libsecret-1-dev libglib2.0-dev libx11-dev libx11-xcb-dev libxext-dev libxrender-dev libxfixes-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
             libxkbcommon-dev libwayland-dev wayland-protocols libdbus-1-dev libxcb1-dev >/dev/null
           pip3 install -q "cmake>=3.28,<4" pillow || true
@@ -58,11 +59,13 @@ jobs:
               echo "set(${kv%%=*} \"$D/${kv#*=}\")"; done
             echo 'set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)'
           } > .env.cmake
-          CC=gcc-12 CXX=g++-12 ./unixBuild.sh Release --no-kwin-glass > ~/engine.log 2>&1 || { grep -E "error|Error" ~/engine.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -20 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+          export LDFLAGS="-static-libstdc++ -static-libgcc -Wl,--exclude-libs,libstdc++.a"
+          CC=gcc-13 CXX=g++-13 ./unixBuild.sh Release --no-kwin-glass > ~/engine.log 2>&1 || { grep -E "error|Error" ~/engine.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -20 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
           ls install
       - name: App
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-12 -DCMAKE_PREFIX_PATH=$HOME/dev/engine/install/linux-${{ matrix.arch }} > ~/app.log 2>&1 && cmake --build build --target NookUI >> ~/app.log 2>&1 || { grep -E "error" ~/app.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -20 ~/app.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+          export LDFLAGS="-static-libstdc++ -static-libgcc -Wl,--exclude-libs,libstdc++.a"
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-13 -DCMAKE_PREFIX_PATH=$HOME/dev/engine/install/linux-${{ matrix.arch }} > ~/app.log 2>&1 && cmake --build build --target NookUI >> ~/app.log 2>&1 || { grep -E "error" ~/app.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -20 ~/app.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
       - name: Package
         run: |
           linux/package.sh build ~/dev/engine/install/linux-${{ matrix.arch }} ${{ matrix.arch }} out > ~/package.log 2>&1 || { tail -40 ~/package.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
