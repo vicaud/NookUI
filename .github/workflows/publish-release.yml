@@ -18,6 +18,12 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME#release/}"
           ls -la release
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Version existante : on ajoute (ou remplace) seulement les fichiers.
+            gh release upload "$TAG" release/*.zip release/*.exe release/*.tar.gz --repo "$GITHUB_REPOSITORY" --clobber 2>/dev/null \
+              || gh release upload "$TAG" $(ls release/* | grep -v notes.md) --repo "$GITHUB_REPOSITORY" --clobber
+            exit 0
+          fi
           if ! gh release create "$TAG" release/*.exe release/*.zip release/*.tar.gz \
             --repo "$GITHUB_REPOSITORY" --target main \
             --title "NookUI $TAG" --notes-file release/notes.md --latest > out.txt 2>&1; then

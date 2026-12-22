@@ -75,10 +75,17 @@ No sudo needed: NookUI is installed in `~/.local/share/NookUI`, added to your ap
 
 Requires a desktop with a compositor (GNOME, KDE Plasma...), Vulkan drivers and a recent distribution (built on Ubuntu 24.04). Works best on X11 / XWayland. Not available on Linux yet: Liquid glass, system notifications and Bluetooth battery. The blurred background and file drag & drop need X11 / XWayland.
 
+## macOS (first version)
+
+Download `NookUI-macos.zip` from [Releases](https://github.com/vicaud/NookUI/releases/latest), unzip it and move **NookUI.app** to your Applications folder. Universal app (Apple Silicon and Intel), macOS 13 or later.
+
+The app isn't notarized yet, so the first time macOS may refuse to open it: right-click NookUI.app → **Open**, then confirm. If macOS says the app is damaged, run `xattr -cr /Applications/NookUI.app` in Terminal.
+
 ## Platforms
 
 - Windows 10 (22H2) and Windows 11
 - Linux x86_64 (first version)
+- macOS 13+ (first version, Apple Silicon and Intel)
 
 ## Build
 
