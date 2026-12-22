@@ -28,6 +28,7 @@ jobs:
           git clone -q https://github.com/memononen/nanosvg.git nanosvg
           git clone -q --depth 1 --branch v4.2.4 https://github.com/simdjson/simdjson.git simdjson
           git clone -q --depth 1 --branch v0.9.0 https://github.com/spnda/fastgltf.git fastgltf
+          git clone -q --depth 1 https://github.com/ungive/mediaremote-adapter.git mediaremote-adapter
           git clone -q --depth 1 --branch 11.4.5 https://github.com/harfbuzz/harfbuzz.git harfbuzz
           git clone -q --depth 1 --branch v3.3.0 https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git vma
           git clone -q --depth 1 --branch VER-2-14-1 https://github.com/freetype/freetype.git freetype
@@ -50,6 +51,7 @@ jobs:
             echo "set(FREETYPE_PATH \"$D/freetype\")"
             echo "set(HARFBUZZ_PATH \"$D/harfbuzz\")"
             echo "set(VMA_PATH \"$D/vma\")"
+            echo "set(MEDIAREMOTE_ADAPTER_ROOT \"$D/mediaremote-adapter\")"
             echo "set(METAL_CPP_PATH \"$D/metal-cpp\")"
             echo 'set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)'
           } > .env.cmake
@@ -74,6 +76,15 @@ jobs:
           for LIB in $(cd $HOME/dev/engine/install/macos-silicon/lib && ls *.dylib); do
             if [ -L $HOME/dev/engine/install/macos-silicon/lib/$LIB ]; then cp -P $HOME/dev/engine/install/macos-silicon/lib/$LIB $APP/MacOS/;
             else lipo -create $HOME/dev/engine/install/macos-silicon/lib/$LIB $HOME/dev/engine/install/macos-intel/lib/$LIB -output $APP/MacOS/$LIB; fi
+          done
+          L=$HOME/dev/engine/install/macos-silicon/lib
+          cp $L/*.pl $APP/MacOS/ 2>/dev/null || true
+          for FW in $(cd $L && ls -d *.framework 2>/dev/null); do
+            cp -R $L/$FW $APP/MacOS/
+            B=$(basename $FW .framework)
+            if [ -f $HOME/dev/engine/install/macos-intel/lib/$FW/Versions/A/$B ]; then
+              lipo -create $L/$FW/Versions/A/$B $HOME/dev/engine/install/macos-intel/lib/$FW/Versions/A/$B -output $APP/MacOS/$FW/Versions/A/$B
+            fi
           done
           ls -la $APP/MacOS
           cp -R assets $APP/MacOS/
