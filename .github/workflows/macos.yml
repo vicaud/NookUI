@@ -18,8 +18,8 @@ jobs:
           set -e
           brew install ninja >/dev/null || true
           mkdir -p ~/dev && cd ~/dev
-          git clone -q --depth 1 https://github.com/project-vibrance/engine.git engine
-          git -C engine fetch -q --depth 1 origin 3978307f67e00609f000791f2581943e11613305 && git -C engine checkout -q 3978307f67e00609f000791f2581943e11613305 || true
+          git clone -q https://github.com/project-vibrance/engine.git engine
+          git -C engine checkout -q 3978307f67e00609f000791f2581943e11613305
           git clone -q --depth 1 --branch 3.4 https://github.com/glfw/glfw.git glfw-3.4
           git clone -q --depth 1 --branch 1.0.1 https://github.com/g-truc/glm.git glm
           git clone -q --depth 1 --branch 12.1.0 https://github.com/fmtlib/fmt.git fmt
@@ -35,20 +35,22 @@ jobs:
       - name: Engine
         run: |
           cd ~/dev/engine
-          cat > .env.cmake <<EOT
-          set(GLFW_PATH "$HOME/dev/glfw-3.4")
-          set(GLM_PATH "$HOME/dev/glm")
-          set(FMT_PATH "$HOME/dev/fmt")
-          set(ENTT_PATH "$HOME/dev/entt")
-          set(STB_PATH "$HOME/dev/stb")
-          set(NANOSVG_PATH "$HOME/dev/nanosvg")
-          set(SIMDJSON_PATH "$HOME/dev/simdjson/singleheader")
-          set(GLTF_PATH "$HOME/dev/fastgltf")
-          set(FREETYPE_PATH "$HOME/dev/freetype")
-          set(METAL_CPP_PATH "$HOME/dev/metal-cpp")
-          set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)
-          EOT
-          sed -i '' 's/^ *//' .env.cmake
+          D=$HOME/dev
+          {
+            echo "set(GLFW_PATH \"$D/glfw-3.4\")"
+            echo "set(GLM_PATH \"$D/glm\")"
+            echo "set(FMT_PATH \"$D/fmt\")"
+            echo "set(ENTT_PATH \"$D/entt\")"
+            echo "set(STB_PATH \"$D/stb\")"
+            echo "set(NANOSVG_PATH \"$D/nanosvg\")"
+            echo "set(SIMDJSON_PATH \"$D/simdjson/singleheader\")"
+            echo "set(GLTF_PATH \"$D/fastgltf\")"
+            echo "set(FREETYPE_PATH \"$D/freetype\")"
+            echo "set(METAL_CPP_PATH \"$D/metal-cpp\")"
+            echo 'set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)'
+          } > .env.cmake
+          cat .env.cmake
+          ls $D/stb | head -3
           ./unixBuild.sh Release '' silicon > ~/engine.log 2>&1 || { tail -60 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
           ls install
       - name: App
