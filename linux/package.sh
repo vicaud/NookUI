@@ -26,9 +26,9 @@ Image.open(sys.argv[1]).convert("RGBA").resize((256, 256)).save(sys.argv[2])
 PY
 curl -fsSL -o "$WORK/linuxdeploy" "https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-$ARCH.AppImage"
 chmod +x "$WORK/linuxdeploy"
-# GLib, Wayland et PulseAudio viennent toujours du système : ils doivent
+# GLib, Wayland et Vulkan viennent toujours du système : ils doivent
 # correspondre au bureau et à ses greffons.
-EX=(); for l in 'libglib-2.0*' 'libgobject-2.0*' 'libgio-2.0*' 'libgmodule-2.0*' 'libwayland-client*' 'libffi*' 'libpcre*' 'libmount*' 'libblkid*' 'libselinux*' 'libsystemd*' 'libdbus-1*'; do EX+=(--exclude-library "$l"); done
+EX=(); for l in 'libglib-2.0*' 'libgobject-2.0*' 'libgio-2.0*' 'libgmodule-2.0*' 'libwayland-client*' 'libffi*' 'libpcre*' 'libmount*' 'libblkid*' 'libselinux*' 'libsystemd*' 'libdbus-1*' 'libvulkan*'; do EX+=(--exclude-library "$l"); done
 "$WORK/linuxdeploy" --appdir "$APP" -e "$APP/usr/bin/NookUI" -d "$WORK/nookui.desktop" -i "$WORK/nookui.png" "${EX[@]}"
 (cd "$WORK" && LDAI_OUTPUT="NookUI-$ARCH.AppImage" OUTPUT="NookUI-$ARCH.AppImage" ./linuxdeploy --appdir "$APP" "${EX[@]}" --output appimage)
 mv "$WORK/NookUI-$ARCH.AppImage" "$OUT/"

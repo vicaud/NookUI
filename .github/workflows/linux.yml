@@ -76,9 +76,9 @@ jobs:
           mkdir -p shots; cat > try.sh <<'T'
           set +e; cd /w
           case "$1" in
-            apt) export DEBIAN_FRONTEND=noninteractive; apt-get update -q; apt-get install -y -q xvfb x11-apps imagemagick xdotool mesa-vulkan-drivers libpulse0 libglib2.0-0 libwayland-client0 libgdk-pixbuf-2.0-0 libfreetype6 libharfbuzz0b libx11-6 libfontconfig1 dbus xcompmgr;;
-            dnf) dnf install -y -q xorg-x11-server-Xvfb ImageMagick xdotool mesa-vulkan-drivers pulseaudio-libs glib2 libwayland-client gdk-pixbuf2 freetype harfbuzz libX11 fontconfig dbus-daemon procps-ng tar findutils;;
-            pacman) pacman -Sy --noconfirm --needed xorg-server-xvfb imagemagick xdotool vulkan-swrast libpulse glib2 wayland gdk-pixbuf2 freetype2 harfbuzz libx11 fontconfig dbus xcompmgr;;
+            apt) export DEBIAN_FRONTEND=noninteractive; apt-get update -q; apt-get install -y -q xvfb x11-apps imagemagick xdotool mesa-vulkan-drivers libpulse0 libglib2.0-0 libwayland-client0 libgdk-pixbuf-2.0-0 libfreetype6 libharfbuzz0b libx11-6 libfontconfig1 dbus xcompmgr procps libvulkan1;;
+            dnf) dnf install -y -q xorg-x11-server-Xvfb ImageMagick xdotool mesa-vulkan-drivers vulkan-loader pulseaudio-libs glib2 libwayland-client gdk-pixbuf2 freetype harfbuzz libX11 fontconfig dbus-daemon procps-ng tar findutils;;
+            pacman) pacman -Sy --noconfirm --needed xorg-server-xvfb imagemagick xdotool vulkan-swrast libpulse glib2 wayland gdk-pixbuf2 freetype2 harfbuzz libx11 fontconfig dbus xcompmgr procps libvulkan1;;
             zypper) zypper -n install xorg-x11-server-Xvfb ImageMagick xdotool Mesa-vulkan-drivers libvulkan_lvp libpulse0 glib2-tools libwayland-client0 libgdk_pixbuf-2_0-0 libfreetype6 libharfbuzz0 libX11-6 fontconfig dbus-1 tar gzip procps;;
           esac > /tmp/i.log 2>&1
           mkdir -p /t /run/x; tar xzf out/NookUI-linux-*.tar.gz -C /t
@@ -87,7 +87,7 @@ jobs:
           printf 'verre=1\nliquid_glass=1\nintro_version=9999\nlangue=1\n' > /root/.config/NookUI/reglages.ini
           Xvfb :7 -screen 0 1280x720x24 >/dev/null 2>&1 & sleep 2; (xcompmgr >/dev/null 2>&1 &)
           eval "$(dbus-launch --sh-syntax 2>/dev/null)"
-          (cd /t && APPIMAGE_EXTRACT_AND_RUN=1 /w/out/NookUI-*.AppImage > /tmp/run.log 2>&1 &) ; sleep 14
+          export PATH=$PATH; (cd /t && APPIMAGE_EXTRACT_AND_RUN=1 /w/out/NookUI-*.AppImage > /tmp/run.log 2>&1 &) ; sleep 14
           xdotool mousemove 640 30; sleep 1; xdotool mousemove 641 40; sleep 8
           import -window root shots/$2.png 2>/dev/null || magick import -window root shots/$2.png
           if pgrep NookUI >/dev/null; then echo "== $2: RUNNING"; else echo "== $2: STOPPED"; tail -15 /tmp/run.log; fi
