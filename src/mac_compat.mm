@@ -54,11 +54,6 @@ bool GetWindowRect(HWND, RECT* rect)
     return true;
 }
 
-bool linux_capture_screen(int, int, int, int, int, int, std::vector<std::uint32_t>&)
-{
-    return false; // macOS : flou natif du système
-}
-
 float platform_volume()
 {
     AudioObjectPropertyAddress address { kAudioHardwarePropertyDefaultOutputDevice,

@@ -1,12 +1,15 @@
-NookUI for Linux — x86_64
+NookUI for Linux
 
 Install:   ./install.sh      (no sudo; adds NookUI to your app menu and starts it with your session)
 Run without installing:   ./NookUI
 Uninstall: ~/.local/share/NookUI/uninstall.sh
+Updates:   NookUI tells you when a new version is out; one click installs it.
 
-Requirements: a desktop with a compositor (GNOME, KDE Plasma, XFCE with compositing...), Vulkan drivers,
-and a recent distribution (built on Ubuntu 24.04: glibc 2.38+, FFmpeg 6 libraries, libcurl, PulseAudio/PipeWire).
-Works best on X11 / XWayland (the blurred background and file drag & drop need X11 / XWayland).
+Requirements: glibc 2.35 or newer (Ubuntu 22.04, Linux Mint 21, Debian 12, Fedora 36, Arch... or later),
+Vulkan drivers, and a desktop with compositing.
 
-Not available on Linux yet: Liquid glass, system notifications, Bluetooth battery.
+X11 and Wayland sessions both work (on Wayland, NookUI runs through XWayland).
+On Wayland, apps cannot read other windows: Liquid glass and blur show your wallpaper, not the windows behind.
+On Sway / Hyprland, dragging files to and from the shelf is limited by the compositor.
+
 Settings: ~/.config/NookUI/reglages.ini

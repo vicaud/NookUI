@@ -9,6 +9,9 @@
 #include <vector>
 #include <algorithm>
 
+#if defined(__linux__)
+#include "linux_desktop.h"
+#endif
 #if defined(_WIN32)
 #include <windows.h>
 #include <mmsystem.h>
@@ -211,6 +214,9 @@ void settings_load()
 #endif
     s.startWithWindows = start_with_windows_registered();
     if (s.startWithWindows) settings_apply_start_with_windows(true); // chemin à jour si l'app a bougé
+#elif defined(__linux__)
+    s.startWithWindows = desktop_autostart_enabled();
+    if (s.startWithWindows) desktop_autostart_set(true); // chemin à jour si l'app a bougé
 #endif
 }
 
@@ -251,6 +257,8 @@ bool settings_apply_start_with_windows(bool enabled)
     }
     RegCloseKey(key);
     return ok;
+#elif defined(__linux__)
+    return desktop_autostart_set(enabled);
 #else
     (void)enabled;
     return false;

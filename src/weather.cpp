@@ -3,6 +3,7 @@
 #include <atomic>
 #if !defined(_WIN32)
 #include <curl/curl.h>
+#include <unistd.h>
 #include <utility>
 #endif
 #include <chrono>
@@ -92,6 +93,12 @@ std::string https_get_raw(const std::string& host, const std::string& path, std:
     std::pair<std::string*, std::size_t> sink { &body, maxBytes };
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+#if defined(__linux__)
+    // Chaque distribution range ses certificats à sa façon.
+    for (const char* bundle : { "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt", "/etc/ssl/ca-bundle.pem",
+             "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem", "/etc/ssl/cert.pem" })
+        if (::access(bundle, R_OK) == 0) { curl_easy_setopt(curl, CURLOPT_CAINFO, bundle); break; }
+#endif
     curl_easy_setopt(curl, CURLOPT_USERAGENT, "NookUI/1.0");
     curl_easy_setopt(curl, CURLOPT_TIMEOUT, maxBytes > 1024 * 1024 ? 120L : 10L);
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, curl_append);

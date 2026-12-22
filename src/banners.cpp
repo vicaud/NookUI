@@ -29,6 +29,9 @@
 #else
 #include "linux_compat.h"
 #endif
+#if defined(__linux__)
+#include "linux_desktop.h"
+#endif
 
 namespace
 {
@@ -56,14 +59,15 @@ void sfx_play(const char* name)
     if (!volumeSet) { volumeSet = true; waveOutSetVolume(nullptr, 0xA600A600); }
     PlaySoundW(file.wstring().c_str(), nullptr, SND_FILENAME | SND_ASYNC | SND_NODEFAULT);
 #else
-    // Linux : paplay (PulseAudio / PipeWire) en arrière-plan, à 65 % du volume.
+    // Mêmes sons, à 65 % du volume.
+    if (!app.settings.soundEffects) return;
     const auto file = current_executable_path().parent_path() / "assets" / "sounds" / (std::string(name) + ".wav");
 #if defined(__APPLE__)
     const std::string command = "afplay -v 0.65 '" + file.string() + "' >/dev/null 2>&1 &";
-#else
-    const std::string command = "paplay --volume=42600 '" + file.string() + "' >/dev/null 2>&1 &";
-#endif
     if (std::system(command.c_str()) != 0) {}
+#else
+    desktop_play_sound(file);
+#endif
 #endif
 }
 
@@ -492,11 +496,21 @@ void banners_update()
             if (volume >= 0.995f && lastVolume < 0.995f) sfx_play("volume_max");
             else if (volume <= 0.005f && lastVolume > 0.005f) sfx_play("volume_min");
         }
-        lastVolume = volume;
+        if (volume >= 0.0f) lastVolume = volume;
 #if defined(_WIN32)
         // Luminosité (fil WMI).
         if (!brightnessThread.joinable()) brightnessThread = std::thread(brightness_loop);
         const int level = brightness.load();
+        if (level >= 0 && lastBrightness >= 0 && level != lastBrightness)
+        {
+            App::Banner b;
+            b.kind = App::Banner::eBrightness;
+            b.value = level;
+            banner_show(b);
+        }
+        if (level >= 0) lastBrightness = level;
+#elif defined(__linux__)
+        const int level = desktop_brightness();
         if (level >= 0 && lastBrightness >= 0 && level != lastBrightness)
         {
             App::Banner b;
@@ -555,6 +569,30 @@ void banners_update()
             }
         }
         lastClipboard = sequence;
+    }
+#endif
+
+#if defined(__linux__)
+    {
+        std::string preview;
+        if (desktop_take_clipboard(preview) && s.clipboardPreview)
+        {
+            App::Banner b;
+            b.kind = App::Banner::eClipboard;
+            b.text = preview;
+            banner_show(b);
+        }
+        DesktopNotification n;
+        if (desktop_take_notification(n) && s.notifications)
+        {
+            App::Banner b;
+            b.kind = App::Banner::eNotification;
+            b.text = n.app;
+            b.title = n.title;
+            b.iconPath = n.icon;
+            app.notificationMessage = n.body;
+            banner_show(b);
+        }
     }
 #endif
 

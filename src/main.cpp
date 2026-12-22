@@ -11,6 +11,10 @@
 #include <string>
 #include <utility>
 
+#if defined(__linux__)
+#include "linux_compat.h"
+#include "linux_desktop.h"
+#endif
 #if defined(_WIN32)
 #include <windows.h>
 #include <ole2.h>
@@ -124,6 +128,8 @@ void refresh_live_text()
                 // Fin du minuteur : son + ouverture de l'îlot sur le minuteur.
 #if defined(_WIN32)
                 timer_sound_play(app.settings.timerSound);
+#elif defined(__linux__)
+                desktop_play_sound(current_executable_path().parent_path() / "assets" / "sounds" / "notification.wav");
 #endif
                 if (app.settings.openOnTimerEnd)
                 {
@@ -151,6 +157,9 @@ void refresh_live_text()
 
 int run_app()
 {
+#if defined(__linux__)
+    desktop_prepare();
+#endif
     settings_load();
     liquid_glass_diagnostic(); // journal écrit dès le démarrage
     update_start(); // vérifie s'il existe une version plus récente sur GitHub
@@ -163,7 +172,11 @@ int run_app()
 #endif
     {
         LoggerOutputOptions logOptions {};
+#if defined(__linux__)
+        logOptions.directory = desktop_cache_dir() / "logs"; // le dossier de l'app peut être en lecture seule (AppImage)
+#else
         logOptions.directory = current_executable_path().parent_path() / "logs";
+#endif
         logOptions.filePrefix = "island_log";
         Logger::configure_output(std::move(logOptions));
     }
@@ -263,8 +276,8 @@ int run_app()
 
     // Icône dans la zone de notification : c'est par là qu'on quitte.
     NativeTrayOptions trayOptions {};
-    trayOptions.tooltip = "Vibrance Island";
-    trayOptions.fallbackText = "V";
+    trayOptions.tooltip = "NookUI";
+    trayOptions.fallbackText = "N";
     trayOptions.iconPath = current_executable_path().parent_path() / "assets" / "app.ico";
     trayOptions.menu = { { kTrayOpen, tr("Ouvrir l'\xC3\xAElot") }, { kTrayIntro, tr("Rejouer l'animation d'accueil") },
         { kTrayQuit, tr("Quitter") } };
@@ -331,7 +344,7 @@ int run_app()
         window.tick();
 
         bool mouseDown = false;
-#if defined(_WIN32)
+#if defined(_WIN32) || defined(__linux__)
         mouseDown = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
 #endif
         const GlfwPanelWindow* panel = window.panel();

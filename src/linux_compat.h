@@ -18,7 +18,6 @@ bool GetWindowRect(HWND window, RECT* rect);
 struct LinuxMonitor { glm::ivec4 full { 0 }; glm::ivec4 work { 0 }; float scale = 1.0f; };
 LinuxMonitor linux_monitor(int index);
 int linux_monitor_count();
-// Photo d'une zone de l'écran (X11), mise à la taille outW x outH, en 0x00RRGGBB.
 #include <cstdint>
 #include <vector>
 // Volume (0–1, -1 si inconnu), batterie, inactivité (secondes, -1 si inconnue).
@@ -26,5 +25,4 @@ float platform_volume();
 bool platform_volume_cheap();
 bool platform_power(int& percent, bool& ac);
 double platform_idle_seconds();
-bool linux_capture_screen(int x, int y, int w, int h, int outW, int outH, std::vector<std::uint32_t>& out);
 #endif

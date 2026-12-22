@@ -13,6 +13,8 @@
 
 #if defined(_WIN32)
 #include <windows.h>
+#elif defined(__linux__)
+#include "linux_compat.h"
 #endif
 
 namespace
@@ -29,7 +31,7 @@ int page_rows(int page)
     switch (page)
     {
     case eAppearance:
-#if defined(_WIN32)
+#if defined(_WIN32) || defined(__linux__)
         return app.settings.liquidGlass && app.composition ? 14 : 6;
 #else
         return app.settings.liquidGlass && app.composition ? 7 : 6;
@@ -627,7 +629,7 @@ void build_home(UiWindowContext& view)
     const char* modes[] = { "Classique", "Compact", "Veille" };
     language_row(view, 0);
     page_link(view, 1, "Apparence", std::string(tr(s.lightTheme ? "Clair" : "Sombre")) + ", " +
-        tr(accents[std::clamp(s.accent, 0, 5)]) + (s.glass && app.composition ? ", Acrylic" : ""), eAppearance);
+        tr(accents[std::clamp(s.accent, 0, 5)]) + (s.glass && app.composition ? (s.liquidGlass ? ", Liquid" : ", Acrylic") : ""), eAppearance);
     page_link(view, 2, "Affichage", std::string(tr(modes[std::clamp(s.displayMode, 0, 2)])) +
         (s.dock ? std::string(", ") + tr("Dock") : std::string()), eDisplay);
     page_link(view, 3, "Position et taille", std::string(tr("Taille")) + " " +
@@ -658,10 +660,10 @@ void build_appearance(UiWindowContext& view)
         app.rebuildRequested = true;
     });
     const int background = !app.composition ? 0 : (s.liquidGlass ? 2 : (s.glass ? 1 : 0));
-#if defined(_WIN32) || defined(__APPLE__)
-    const std::vector<std::string> backgrounds { "Solide", "Acrylic / Blur", "Liquid (b\xC3\xAAta)" };
+#if defined(__linux__)
+    const std::vector<std::string> backgrounds { "Solide", "Flou", "Liquid (b\xC3\xAAta)" };
 #else
-    const std::vector<std::string> backgrounds { "Solide", "Flou" }; // Linux : pas de verre liquide
+    const std::vector<std::string> backgrounds { "Solide", "Acrylic / Blur", "Liquid (b\xC3\xAAta)" };
 #endif
     segmented_row(view, 3, "Fond", backgrounds, background, [](int value) {
         app.settings.glass = value >= 1;
@@ -683,6 +685,11 @@ void build_appearance(UiWindowContext& view)
             10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top + 9.5f).layer(2);
         itext(view, tr("Les r\xC3\xA9glages fins du verre sont g\xC3\xA9r\xC3\xA9s par macOS."),
             10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top + 21.0f).layer(2);
+#elif defined(__linux__)
+        itext(view, tr("B\xC3\xAAta : verre calcul\xC3\xA9 en direct, il demande plus de travail \xC3\xA0 la carte graphique."),
+            10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top - 2.0f).layer(2);
+        itext(view, tr("Sous Wayland, il d\xC3\xA9" "forme le fond d'\xC3\xA9" "cran : les fen\xC3\xAAtres n'y apparaissent pas."),
+            10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top + 9.5f).layer(2);
 #else
         itext(view, tr("B\xC3\xAAta : demande les droits administrateur et modifie l'affichage de Windows (DWM)."),
             10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top - 2.0f).layer(2);
@@ -702,7 +709,7 @@ void build_appearance(UiWindowContext& view)
         island_refresh_style();
         redraw_soon();
     });
-#if defined(_WIN32)
+#if defined(_WIN32) || defined(__linux__)
     if (background == 2)
 #else
     if (false) // macOS : réglages fins gérés par le système
@@ -992,7 +999,7 @@ void build_settings(UiWindowContext& view)
 // Glisser la petite barre de défilement à la souris.
 void settings_scroll_update()
 {
-#if defined(_WIN32)
+#if defined(_WIN32) || defined(__linux__)
     static bool wasDown = false;
     static bool dragging = false;
     const bool down = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;

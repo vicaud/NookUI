@@ -17,6 +17,9 @@
 #include <string>
 #include <thread>
 
+#if defined(__linux__)
+#include "linux_desktop.h"
+#endif
 #if defined(_WIN32)
 #include <windows.h>
 #include <initguid.h>
@@ -170,6 +173,19 @@ void devices_update()
     {
         started = true;
         worker = std::thread(run);
+    }
+#endif
+#if defined(__linux__)
+    {
+        std::string name;
+        int battery = -1;
+        if (desktop_take_device(name, battery))
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            pending = true;
+            pendingName = name;
+            pendingBattery = battery;
+        }
     }
 #endif
     bool show = false;

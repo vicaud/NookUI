@@ -1,0 +1,115 @@
+# Compile NookUI pour Linux sur une base ancienne (Ubuntu 22.04), en fait une
+# AppImage et une archive, les lance dans plusieurs distributions, puis les
+# joint à la release et pousse les journaux sur la branche « linux-out-* ».
+name: Linux build
+on:
+  push:
+    branches: ["linux-build"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, arch: x86_64 }
+          - { os: ubuntu-22.04-arm, arch: aarch64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          set -e
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -y -q g++-12 ninja-build patchelf imagemagick pkg-config libvulkan-dev libharfbuzz-dev libfreetype-dev libcurl4-openssl-dev \
+            libpulse-dev libsecret-1-dev libglib2.0-dev libx11-dev libx11-xcb-dev libxext-dev libxrender-dev libxfixes-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
+            libxkbcommon-dev libwayland-dev wayland-protocols libdbus-1-dev libxcb1-dev >/dev/null
+          pip3 install -q "cmake>=3.28,<4" pillow || true
+          mkdir -p ~/dev && cd ~/dev
+          git clone -q https://github.com/project-vibrance/engine.git engine
+          git -C engine checkout -q 3978307f67e00609f000791f2581943e11613305
+          c() { git clone -q --depth 1 --branch "$2" "https://github.com/$1.git" "$3"; }
+          c glfw/glfw 3.4 glfw-3.4; c g-truc/glm 1.0.1 glm; c fmtlib/fmt 12.1.0 fmt; c skypjack/entt v3.15.0 entt
+          c simdjson/simdjson v4.2.4 simdjson; c spnda/fastgltf v0.9.0 fastgltf
+          c GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator v3.3.0 vma; c charles-lunarg/vk-bootstrap v1.4.341 vkb; c KhronosGroup/Vulkan-Headers v1.4.341 vkh
+          git clone -q https://github.com/nothings/stb.git stb && git -C stb checkout -q 21866938dc8288aec83f31bb02e655a0d3847cd7 && cp stb/deprecated/stb_image_resize2.h stb/ 2>/dev/null || true
+          git clone -q https://github.com/memononen/nanosvg.git nanosvg
+          # glslc : absent d'Ubuntu 22.04, exécuté dans un conteneur 24.04.
+          mkdir -p sdk/bin sdk/lib; ln -s ~/dev/vkh/include sdk/include
+          L=/usr/lib/${{ matrix.arch }}-linux-gnu; ln -s $L/libvulkan.so sdk/lib/; ln -s $L/libvulkan.so.1 sdk/lib/
+      - name: Engine cache
+        id: enginecache
+        uses: actions/cache@v4
+        with:
+          path: ~/dev/engine/install
+          key: vibrance-engine-3978307-jammy-${{ matrix.arch }}-v1
+      - name: Engine
+        if: steps.enginecache.outputs.cache-hit != 'true'
+        run: |
+          docker run -d --name gl -v /home:/home -v /tmp:/tmp ubuntu:24.04 sleep infinity >/dev/null
+          docker exec gl sh -c "apt-get update -q && apt-get install -y -q glslc" >/dev/null 2>&1
+          printf '#!/bin/sh\nexec docker exec -u %s -w "$PWD" gl glslc "$@"\n' "$(id -u):$(id -g)" > ~/dev/sdk/bin/glslc; chmod +x ~/dev/sdk/bin/glslc
+          ~/dev/sdk/bin/glslc --version | head -1
+          cd ~/dev/engine; D=$HOME/dev
+          {
+            for kv in GLFW_PATH=glfw-3.4 GLM_PATH=glm VMA_PATH=vma FMT_PATH=fmt VKB_PATH=vkb ENTT_PATH=entt STB_PATH=stb NANOSVG_PATH=nanosvg SIMDJSON_PATH=simdjson/singleheader GLTF_PATH=fastgltf VULKAN_SDK_PATH=sdk; do
+              echo "set(${kv%%=*} \"$D/${kv#*=}\")"; done
+            echo 'set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)'
+          } > .env.cmake
+          CC=gcc-12 CXX=g++-12 ./unixBuild.sh Release --no-kwin-glass > ~/engine.log 2>&1 || { grep -E "error|Error" ~/engine.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -20 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+          ls install
+      - name: App
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-12 -DCMAKE_PREFIX_PATH=$HOME/dev/engine/install/linux-${{ matrix.arch }} > ~/app.log 2>&1 && cmake --build build --target NookUI >> ~/app.log 2>&1 || { grep -E "error" ~/app.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -20 ~/app.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+      - name: Package
+        run: |
+          linux/package.sh build ~/dev/engine/install/linux-${{ matrix.arch }} ${{ matrix.arch }} out > ~/package.log 2>&1 || { tail -40 ~/package.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+          tail -40 ~/package.log
+      - name: Try it on several distributions
+        continue-on-error: true
+        run: |
+          mkdir -p shots; cat > try.sh <<'T'
+          set +e; cd /w
+          case "$1" in
+            apt) export DEBIAN_FRONTEND=noninteractive; apt-get update -q; apt-get install -y -q xvfb x11-apps imagemagick xdotool mesa-vulkan-drivers libpulse0 libglib2.0-0 libwayland-client0 libgdk-pixbuf-2.0-0 libfreetype6 libharfbuzz0b libx11-6 libfontconfig1 dbus xcompmgr;;
+            dnf) dnf install -y -q xorg-x11-server-Xvfb ImageMagick xdotool mesa-vulkan-drivers pulseaudio-libs glib2 libwayland-client gdk-pixbuf2 freetype harfbuzz libX11 fontconfig dbus-daemon procps-ng tar findutils;;
+            pacman) pacman -Sy --noconfirm --needed xorg-server-xvfb imagemagick xdotool vulkan-swrast libpulse glib2 wayland gdk-pixbuf2 freetype2 harfbuzz libx11 fontconfig dbus xcompmgr;;
+            zypper) zypper -n install xorg-x11-server-Xvfb ImageMagick xdotool Mesa-vulkan-drivers libvulkan_lvp libpulse0 glib2-tools libwayland-client0 libgdk_pixbuf-2_0-0 libfreetype6 libharfbuzz0 libX11-6 fontconfig dbus-1 tar gzip procps;;
+          esac > /tmp/i.log 2>&1
+          mkdir -p /t /run/x; tar xzf out/NookUI-linux-*.tar.gz -C /t
+          echo "== $2: missing: $(ldd /t/NookUI-linux/NookUI /t/NookUI-linux/libvibrance_engine.so.0 2>&1 | grep -E 'not found' | sort -u | tr '\n' ' ')"
+          export XDG_RUNTIME_DIR=/run/x HOME=/root DISPLAY=:7; mkdir -p /root/.config/NookUI
+          printf 'verre=1\nliquid_glass=1\nintro_version=9999\nlangue=1\n' > /root/.config/NookUI/reglages.ini
+          Xvfb :7 -screen 0 1280x720x24 >/dev/null 2>&1 & sleep 2; (xcompmgr >/dev/null 2>&1 &)
+          eval "$(dbus-launch --sh-syntax 2>/dev/null)"
+          (cd /t && APPIMAGE_EXTRACT_AND_RUN=1 /w/out/NookUI-*.AppImage > /tmp/run.log 2>&1 &) ; sleep 14
+          xdotool mousemove 640 30; sleep 1; xdotool mousemove 641 40; sleep 8
+          import -window root shots/$2.png 2>/dev/null || magick import -window root shots/$2.png
+          if pgrep NookUI >/dev/null; then echo "== $2: RUNNING"; else echo "== $2: STOPPED"; tail -15 /tmp/run.log; fi
+          T
+          chmod +x out/*.AppImage
+          run() { timeout 400 docker run --rm -v "$PWD:/w" "$1" bash /w/try.sh "$2" "$3" 2>&1 | tail -20; }
+          (run ubuntu:22.04 apt ubuntu2204; run debian:12 apt debian12; run fedora:latest dnf fedora
+          [ ${{ matrix.arch }} = x86_64 ] && { run fedora:37 dnf fedora37; run archlinux:latest pacman arch; run opensuse/tumbleweed zypper tumbleweed; run linuxmintd/mint21-amd64 apt mint21; run linuxmintd/mint22-amd64 apt mint22; }) | tee ~/try.log
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(grep -o 'kAppVersion = "v[0-9]*"' src/app.h | grep -o 'v[0-9]*')
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$VERSION" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            echo "::warning::Release $VERSION not found; files kept on linux-out"
+          fi
+      - name: Publish outputs
+        if: always()
+        continue-on-error: true
+        run: |
+          B=linux-out-${{ matrix.arch }}
+          mkdir -p /tmp/pub && cp -r out/* shots /tmp/pub/ 2>/dev/null || true
+          cp ~/engine.log ~/app.log ~/package.log ~/try.log /tmp/pub/ 2>/dev/null || true
+          cd /tmp/pub && git init -q -b $B && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A -f . && git commit -qm "Linux build outputs"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/$GITHUB_REPOSITORY" $B

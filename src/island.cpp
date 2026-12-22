@@ -14,9 +14,10 @@
 #include <windows.h>
 #else
 #include "linux_compat.h"
-#include <unistd.h>
-#define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "third_party/stb_image_write.h"
+#include "linux_desktop.h"
+#endif
+#if defined(__linux__)
+#include <GLFW/glfw3.h>
 #endif
 
 namespace
@@ -396,6 +397,8 @@ void bring_to_front()
             SetWindowPos(shadowHwnd, islandHwnd, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
         }
     }
+#elif defined(__linux__)
+    desktop_raise();
 #endif
 }
 
@@ -621,6 +624,54 @@ bool cursor_on_bubble(POINT cursor, const RECT& window)
     return cursor_bubble(cursor, window) >= 0;
 }
 
+#if defined(__linux__)
+// La zone cliquable de la fenêtre est exactement la forme de l'îlot : le
+// bureau (X11 ou Wayland) laisse passer la souris partout ailleurs.
+bool linux_input_region(const RECT& shape)
+{
+    std::vector<glm::ivec4> rects;
+    const int left = static_cast<int>(shape.left), top = static_cast<int>(shape.top);
+    const int width = static_cast<int>(shape.right - shape.left), height = static_cast<int>(shape.bottom - shape.top);
+    // Sous Wayland la souris n'est connue que dans cette zone : elle prend tout
+    // de suite la taille finale de l'îlot ouvert, marge tolérée comprise, et
+    // garde l'ancienne tant que la souris n'a pas bougé (changement d'onglet).
+    static glm::ivec4 kept { 0 };
+    if (desktop_wayland() && app.mode == IslandMode::eExpanded)
+    {
+        const glm::vec2 target = island_target_size();
+        const int w = std::max(width, px(target.x)) + 2 * px(24.0f), h = std::max(height, px(target.y)) + px(12.0f);
+        glm::ivec4 zone { (px(static_cast<float>(sizes::kWindowWidth)) - w) / 2, top, w, h };
+        if (waitForMove && kept.z > 0)
+            zone = { std::min(zone.x, kept.x), zone.y, std::max(zone.z, kept.z), std::max(zone.w, kept.w) };
+        if (zone != kept && app.scene) app.scene->mark_dirty(); // le bureau ne relit la zone qu'avec une nouvelle image
+        kept = zone;
+        rects.push_back(zone);
+        return desktop_input_region(rects);
+    }
+    if (kept.z > 0 && app.scene) app.scene->mark_dirty();
+    kept = { 0, 0, 0, 0 };
+    {
+        const IslandCorner corner = island_corner(true);
+        const int r = std::min(px(corner.radius), height / 2);
+        rects.push_back({ left, top + r, width, height - 2 * r });
+        for (int dy = 0; dy < r; dy += 2)
+        {
+            const float at = (static_cast<float>(dy) + 1.0f) / app.scale;
+            const int inset = px(corner.squircle > 0.5f ? squircle_inset(corner.radius, at) : circle_inset(corner.radius, at));
+            const int h = std::min(2, r - dy);
+            rects.push_back({ left + inset, top + dy, width - 2 * inset, h });
+            rects.push_back({ left + inset, top + height - dy - h, width - 2 * inset, h });
+        }
+    }
+    for (int i = 0; i < static_cast<int>(island_bubbles().size()) && app.mode == IslandMode::eCompact; ++i)
+    {
+        const glm::vec4 b = bubble_rect(i);
+        rects.push_back({ px(b.x), px(b.y), px(b.z), px(b.w) });
+    }
+    return desktop_input_region(rects);
+}
+#endif
+
 // Les clics traversent la fenêtre partout sauf sur l'îlot lui-même (la
 // fenêtre est plus grande que l'îlot pour l'ombre et l'animation).
 bool clickThrough = false;
@@ -628,6 +679,9 @@ void update_click_through(POINT cursor, const RECT& window)
 {
     if (!app.composition || !app.window) return;
     const RECT shape = shape_rect();
+#if defined(__linux__)
+    if (linux_input_region(shape)) return;
+#endif
     const float x = static_cast<float>(cursor.x - window.left - shape.left);
     const float y = static_cast<float>(cursor.y - window.top - shape.top);
     const float w = static_cast<float>(shape.right - shape.left);
@@ -654,6 +708,7 @@ void update_click_through(POINT cursor, const RECT& window)
     }
 }
 
+#if defined(_WIN32)
 // Floute la photo de l'écran (0x00RRGGBB, w x h) et la confie au moteur.
 void process_backdrop(std::uint32_t* pixels, int w, int h)
 {
@@ -744,44 +799,10 @@ void process_backdrop(std::uint32_t* pixels, int w, int h)
     }
     const double n = 255.0 * w * h;
     app.backdropColour = { static_cast<float>(r / n), static_cast<float>(g / n), static_cast<float>(b / n) };
-#if defined(_WIN32)
     app.backdropReady = engine->set_external_backdrop_rgba(static_cast<std::uint32_t>(w),
         static_cast<std::uint32_t>(h), rgba.data(), rgba.size());
-#else
-    // Linux : même fondu noir que l'îlot (noir en haut, verre en bas), cuit
-    // dans l'image, qui est ensuite dessinée sous l'îlot (voir build_scene).
-    {
-        const float top = island_top();
-        const float height = std::max(island_target_size().y, 1.0f);
-        const float bottomAlpha = glass_bottom_alpha();
-        const float toLogical = static_cast<float>(sizes::kWindowHeight) / static_cast<float>(h);
-        for (int y = 0; y < h; ++y)
-        {
-            const float t = std::clamp((static_cast<float>(y) * toLogical - top) / height, 0.0f, 1.0f);
-            const float keep = 1.0f - (1.0f + (bottomAlpha - 1.0f) * t);
-            for (int x = 0; x < w; ++x)
-            {
-                unsigned char* px4 = rgba.data() + (static_cast<std::size_t>(y) * static_cast<std::size_t>(w) + static_cast<std::size_t>(x)) * 4u;
-                for (int c = 0; c < 3; ++c) px4[c] = static_cast<unsigned char>(static_cast<float>(px4[c]) * keep);
-            }
-        }
-    }
-    static int serial = 0;
-    const std::filesystem::path file = std::filesystem::temp_directory_path() /
-        ("nookui-backdrop-" + std::to_string(::getpid()) + "-" + std::to_string(serial++ % 2) + ".png");
-    std::error_code ec;
-    std::filesystem::remove(file, ec);
-    if (stbi_write_png(file.string().c_str(), w, h, 4, rgba.data(), w * 4))
-    {
-        Media2DLoadOptions options {};
-        app.linuxBackdrop = engine->load_media_2d(file, options);
-        app.backdropReady = app.linuxBackdrop.valid();
-        app.rebuildRequested = true;
-    }
-#endif
 }
 
-#if defined(_WIN32)
 // Fond « acrylique » : une photo de l'écran sous la fenêtre, prise quand
 // l'îlot commence à s'ouvrir, que le moteur floute lui-même sous la forme.
 // Tout est donc dessiné dans la même image que l'îlot : le fond ne change
@@ -885,20 +906,25 @@ void island_capture_backdrop()
 {
 #if defined(_WIN32)
     sample_backdrop();
-#else
-    // Linux (X11) : photo de l'écran sous la fenêtre, floutée par le moteur.
+#elif defined(__linux__)
+    // Ce qui se trouve sous l'îlot, relu en continu tant qu'il est ouvert ; le
+    // moteur le floute ou le déforme (Liquid glass). Rien n'est envoyé si
+    // l'image n'a pas changé.
     if (!app.settings.glass || !app.window || !app.window->engine()) return;
+    if (desktop_kwin() && !app.settings.liquidGlass) return; // KDE : flou du compositeur
     Engine* engine = app.window->engine();
     const int w = static_cast<int>(engine->render_width());
     const int h = static_cast<int>(engine->render_height());
-    if (w <= 0 || h <= 0) return;
     RECT window {};
     GetWindowRect(islandHwnd, &window);
-    std::vector<std::uint32_t> pixels;
-    if (!linux_capture_screen(static_cast<int>(window.left), static_cast<int>(window.top),
-            static_cast<int>(window.right - window.left), static_cast<int>(window.bottom - window.top), w, h, pixels))
+    static std::vector<unsigned char> rgba;
+    bool changed = false;
+    if (!desktop_capture_below({ static_cast<int>(window.left), static_cast<int>(window.top),
+            static_cast<int>(window.right - window.left), static_cast<int>(window.bottom - window.top) }, w, h, rgba, changed))
         return;
-    process_backdrop(pixels.data(), w, h);
+    if (!changed) return;
+    app.backdropReady = engine->set_external_backdrop_rgba(static_cast<std::uint32_t>(w), static_cast<std::uint32_t>(h), rgba.data(), rgba.size());
+    if (app.scene) app.scene->mark_dirty();
 #endif
 }
 
@@ -909,6 +935,34 @@ void island_update(double dt)
     const double now = now_seconds();
 #if defined(_WIN32)
     if (update_fullscreen_hiding(now)) return;
+#elif defined(__linux__)
+    desktop_update();
+    {
+        // Film ou jeu en plein écran : l'îlot s'efface.
+        static double lastCheck = 0.0;
+        static bool hidden = false;
+        if (now - lastCheck > 0.5)
+        {
+            lastCheck = now;
+            const bool hide = app.settings.hideInFullscreen && app.mode == IslandMode::eCompact &&
+                desktop_fullscreen(linux_monitor(app.settings.screen).full);
+            if (hide != hidden)
+            {
+                hidden = hide;
+                GLFWwindow* native = app.window->native_window();
+                if (hide) glfwHideWindow(native);
+                else { glfwShowWindow(native); island_reposition(); }
+            }
+        }
+        if (hidden) return;
+        // Fond en direct : 30 images par seconde au plus.
+        static double lastBackdrop = 0.0;
+        if (island_progress() > 0.01f && now - lastBackdrop > 1.0 / 30.0)
+        {
+            lastBackdrop = now;
+            island_capture_backdrop();
+        }
+    }
 #endif
 
     // Nouveau placement (écart avec le haut, décalage, dock) : appliqué une
@@ -1002,6 +1056,9 @@ void island_update(double dt)
     {
         inside = false;
     }
+#if defined(__linux__)
+    if (desktop_dragging() && app.mode == IslandMode::eExpanded) inside = true; // l'îlot attend la fin du glissement
+#endif
     app.pillHovered = inside && app.mode == IslandMode::eCompact;
     if (inside || app.dialDragging || waitForMove || app.shelfDragOver)
     {
@@ -1122,6 +1179,9 @@ IntroFrame island_intro_enter()
     clickThrough = false;
     bring_to_front();
 #else
+#if defined(__linux__)
+    desktop_input_region({}); // toute la fenêtre reçoit la souris pendant l'accueil
+#endif
     RECT windowRect {};
     GetWindowRect(islandHwnd, &windowRect);
     const LinuxMonitor info = linux_monitor(app.settings.screen);

@@ -19,6 +19,8 @@
 #if defined(_WIN32)
 #include <windows.h>
 #include <shellapi.h>
+#elif defined(__linux__)
+#include "linux_desktop.h"
 #endif
 
 namespace
@@ -53,6 +55,24 @@ std::string json_string(const std::string& json, const std::string& key, std::si
     return end == std::string::npos ? std::string() : json.substr(at + 1, end - at - 1);
 }
 
+// Le fichier de la version qui convient à cette installation.
+bool is_installer(const std::string& url)
+{
+    const auto ends_with = [&](const std::string& tail) {
+        return url.size() > tail.size() && url.compare(url.size() - tail.size(), tail.size(), tail) == 0;
+    };
+#if defined(__linux__)
+#if defined(__aarch64__)
+    const std::string arch = "aarch64";
+#else
+    const std::string arch = "x86_64";
+#endif
+    return ends_with(desktop_appimage().empty() ? "linux-" + arch + ".tar.gz" : arch + ".AppImage");
+#else
+    return url.find("Setup") != std::string::npos && ends_with(".exe");
+#endif
+}
+
 void check()
 {
     std::this_thread::sleep_for(std::chrono::seconds(6));
@@ -65,8 +85,7 @@ void check()
          at = json.find("\"browser_download_url\"", at + 1))
     {
         const std::string candidate = json_string(json, "browser_download_url", at);
-        if (candidate.find("Setup") != std::string::npos && candidate.size() > 4 &&
-            candidate.substr(candidate.size() - 4) == ".exe")
+        if (is_installer(candidate))
         {
             url = candidate;
             break;
@@ -116,6 +135,38 @@ void download_and_install(std::string url)
     }
     // L'installeur ferme NookUI lui-même avant de remplacer les fichiers.
     ShellExecuteW(nullptr, L"open", file.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+#elif defined(__linux__)
+    // AppImage : le fichier est remplacé puis relancé. Archive : le script
+    // d'installation qu'elle contient ferme NookUI et le relance.
+    const std::string prefix = "https://";
+    const std::size_t slash = url.find('/', prefix.size());
+    std::string data;
+    if (url.rfind(prefix, 0) == 0 && slash != std::string::npos)
+        data = https_get(url.substr(prefix.size(), slash - prefix.size()), url.substr(slash), 200u * 1024u * 1024u);
+    const std::string appimage = desktop_appimage();
+    const std::filesystem::path file = appimage.empty() ? desktop_cache_dir() / "update.tar.gz" : std::filesystem::path(appimage + ".new");
+    bool ok = data.size() > 1024 * 1024;
+    if (ok)
+    {
+        std::ofstream out(file, std::ios::binary | std::ios::trunc);
+        out.write(data.data(), static_cast<std::streamsize>(data.size()));
+        out.close();
+        ok = !out.fail();
+    }
+    if (ok && !appimage.empty())
+    {
+        std::error_code ec;
+        std::filesystem::permissions(file, std::filesystem::perms::owner_exec | std::filesystem::perms::group_exec | std::filesystem::perms::others_exec,
+            std::filesystem::perm_options::add, ec);
+        std::filesystem::rename(file, appimage, ec);
+        ok = !ec && desktop_spawn_detached({ appimage }); // la nouvelle ferme l'ancienne
+    }
+    else if (ok)
+    {
+        ok = desktop_spawn_detached({ "sh", "-c",
+            "d=$(mktemp -d) && tar xzf \"$1\" -C \"$d\" && bash \"$d/NookUI-linux/install.sh\"; rm -rf \"$d\" \"$1\"", "sh", file.string() });
+    }
+    if (!ok) open_url(kReleasesUrl);
 #else
     (void)url;
 #endif
@@ -161,8 +212,6 @@ bool update_activate()
     // met à la place de l'ancienne et relance NookUI.
     if (std::system("curl -fsSL https://raw.githubusercontent.com/vicaud/NookUI/main/mac/install.sh | bash >/dev/null 2>&1 &") != 0) {}
     return true;
-#elif !defined(_WIN32)
-    url.clear(); // Linux : on ouvre la page de la version (pas d'installeur)
 #endif
     if (url.empty())
     {

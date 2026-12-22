@@ -12,6 +12,9 @@
 #include <functional>
 #include <utility>
 
+#if defined(__linux__)
+#include "linux_desktop.h"
+#endif
 #if defined(_WIN32)
 #include <windows.h>
 #endif
@@ -370,7 +373,6 @@ void build_island_shape(UiWindowContext& view)
         apply_island_primitive(*shape);
     }
     app.islandBody = body;
-    shelf_attach_drop(registry, body); // Linux : dépôt de fichiers
     if (dock_active()) dock_ears(view);
     island_refresh_style();
 }
@@ -408,6 +410,12 @@ void island_refresh_style()
             style->set_gradient(glm::vec4(base, 1.0f), glm::vec4(base, fillBottom),
                 { 0.5f, sizes::kGlassStart }, { 0.5f, 1.0f });
             style->backdropBlurRadius = 0.0f;
+#if defined(__linux__)
+            // Flou fait par le moteur à partir de l'image relue sous l'îlot
+            // (sous KDE, c'est le compositeur qui s'en charge).
+            if (!app.settings.liquidGlass && !desktop_kwin() && open > 0.01f)
+                style->set_backdrop_blur(scaled_scalar(sizes::kGlassBlur, app.layoutScale), 2u, 1.0f);
+#endif
         }
         else
         {
@@ -469,6 +477,9 @@ void island_refresh_style()
             region.liquidTint = SystemBackdropColor { 213.0f / 255.0f, 231.0f / 255.0f, 1.0f, 0.0f };
 #if defined(_WIN32)
             constexpr LiquidGlassBackend kLiquidBackend = LiquidGlassBackend::eWindowsCompositionShader;
+#elif defined(__linux__)
+            // Linux : verre calculé par le moteur, sur l'image relue sous l'îlot.
+            constexpr LiquidGlassBackend kLiquidBackend = LiquidGlassBackend::eEngineRenderer;
 #else
             // macOS : verre liquide natif d'Apple (NSGlassEffectView, macOS 26+).
             const LiquidGlassBackend kLiquidBackend = LiquidGlassBackend::eMacOSNative;
@@ -483,6 +494,9 @@ void island_refresh_style()
             // Indique au shader la teinte de la surface (noire) : c'est ce qui
             // donne les reflets de bord propres à Vibrance.
             ui_set_liquid_stroke_surface(*app.scene, body, glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
+#endif
+#if defined(__linux__)
+            liquid.sceneBackdrop = true;
 #endif
             liquid.refraction = refraction;
             liquid.blur = std::clamp(app.settings.liquidBlur, 0.0f, 1.0f); // défaut 0 : verre net comme Vibrance
@@ -503,7 +517,9 @@ void island_refresh_style()
             region.liquidRimAnimated = liquid.rimAnimated;
             region.liquidDispersion = liquid.dispersion;
         }
-#if defined(__APPLE__)
+#if defined(__linux__)
+        region.provider = !app.settings.liquidGlass && desktop_kwin() ? SystemBackdropProvider::eDesktopCompositor : SystemBackdropProvider::eEngine;
+#elif defined(__APPLE__)
         // macOS : flou du système (NSVisualEffectView) ou verre liquide natif.
         region.provider = SystemBackdropProvider::eDesktopCompositor;
 #else
@@ -529,6 +545,16 @@ void island_refresh_style()
             lastRegion.liquidBlur == region.liquidBlur && lastRegion.liquidDispersion == region.liquidDispersion &&
             lastRegion.liquidRimAnimated == region.liquidRimAnimated && lastRegion.tint.alpha == region.tint.alpha &&
             lastRegion.saturation == region.saturation;
+#if defined(__linux__)
+        // Le composant ne sert qu'au flou du compositeur (KDE) ; ailleurs le
+        // moteur lit directement l'image relue sous l'îlot.
+        if (region.provider != SystemBackdropProvider::eDesktopCompositor)
+        {
+            registry.remove<SystemBackdropComponent>(body);
+            haveLast = false;
+        }
+        else
+#endif
         if (!same)
         {
             registry.emplace_or_replace<SystemBackdropComponent>(body, SystemBackdropComponent { region });
@@ -874,24 +900,6 @@ void build_scene(UiWindowContext& view)
 
 #if defined(ISLAND_DEBUG_BG)
     view.block("#4A6FA5FF", 0.0f).fill().layer(0);
-#endif
-#if !defined(_WIN32)
-    // Linux : fond flouté = photo floutée de l'écran, découpée à la forme de
-    // l'îlot et dessinée sous lui (le fondu noir de l'îlot passe par-dessus).
-    if (app.settings.glass && !app.settings.liquidGlass && app.linuxBackdrop.valid() && island_progress() > 0.01f)
-    {
-        const IslandCorner c = island_corner(true);
-        const float e = dock_overflow();
-        const entt::entity backClip = view.block("#00000000", c.radius)
-            .at(UiAlignment::eTopCenter).offset(0.0f, island_top() - e)
-            .size(app.shapeWidth, app.shapeHeight + e).layer(-2).entity();
-        if (ShapeComponent* shape = view.ui.registry().try_get<ShapeComponent>(backClip)) apply_island_primitive(*shape);
-        view.ui.scene().enable_mask(backClip, false);
-        const entt::entity image = view.ui.media(app.linuxBackdrop,
-            { static_cast<float>(sizes::kWindowWidth), static_cast<float>(sizes::kWindowHeight) });
-        view.ui.place(image).inside(backClip).at(UiAlignment::eTopCenter).offset(0.0f, -(island_top() - e))
-            .size(static_cast<float>(sizes::kWindowWidth), static_cast<float>(sizes::kWindowHeight)).layer(-1);
-    }
 #endif
     build_island_shape(view);
 

@@ -15,7 +15,10 @@
 #include <shlobj.h>
 #include <shellapi.h>
 #else
+#include <GLFW/glfw3.h>
+#include <filesystem>
 #include "linux_compat.h"
+#include "linux_desktop.h"
 #endif
 
 namespace
@@ -246,6 +249,7 @@ void open_item(int index)
 
 // Glisser-déposer : le glissement est deviné (bouton appuyé hors de l'îlot,
 // puis curseur sur l'îlot) ; le dépôt arrive par le moteur (XDND).
+int draggedItem = -1;          // élément en train de sortir de l'étagère
 bool pressStartedOutside = false;
 bool wasDown = false;
 #endif
@@ -272,37 +276,41 @@ std::string extension(const std::string& name)
 }
 } // namespace
 
-void shelf_attach_drop(entt::registry& registry, entt::entity body)
+#if !defined(_WIN32)
+// Fichiers déposés sur la fenêtre. (Le composant de dépôt du moteur repeint la
+// forme qui le porte : on lit donc directement l'événement.)
+namespace
 {
-#if defined(_WIN32)
-    (void)registry;
-    (void)body;
-#else
-    DropTargetComponent drop {};
-    drop.onDrop = [](const FileDropInputEvent& event) {
-        for (const std::filesystem::path& path : event.paths)
-        {
-            App::ShelfItem item;
-            item.path = path.string();
-            item.name = path.filename().string();
-            const bool known = std::any_of(app.shelf.begin(), app.shelf.end(),
-                [&](const App::ShelfItem& existing) { return !existing.text && existing.path == item.path; });
-            if (!known && !item.name.empty()) app.shelf.push_back(item);
-        }
-        app.shelfDragOver = false;
-        app.tab = Tab::eShelf;
-        app.expandRequested = true;
-        app.rebuildRequested = true;
-    };
-    registry.emplace_or_replace<DropTargetComponent>(body, std::move(drop));
-#endif
+GLFWdropfun previousDrop = nullptr;
+
+void on_drop(GLFWwindow* window, int count, const char** paths)
+{
+    for (int i = 0; i < count; ++i)
+    {
+        const std::filesystem::path path(paths[i]);
+        App::ShelfItem item;
+        item.path = path.string();
+        item.name = path.filename().string();
+        const bool known = std::any_of(app.shelf.begin(), app.shelf.end(),
+            [&](const App::ShelfItem& existing) { return !existing.text && existing.path == item.path; });
+        if (!known && !item.name.empty()) app.shelf.push_back(item);
+    }
+    app.shelfDragOver = false;
+    app.tab = Tab::eShelf;
+    app.expandRequested = true;
+    app.rebuildRequested = true;
+    if (previousDrop) previousDrop(window, count, paths);
 }
+} // namespace
+#endif
 
 void shelf_initialise()
 {
 #if defined(_WIN32)
     islandWindow = static_cast<HWND>(glfw_native_window_handle(app.window->native_window()));
     if (islandWindow) RegisterDragDrop(islandWindow, &target);
+#else
+    previousDrop = glfwSetDropCallback(app.window->native_window(), on_drop);
 #endif
 }
 
@@ -335,6 +343,33 @@ void shelf_update()
         app.expandRequested = true;
         app.rebuildRequested = true;
     }
+#if defined(__linux__)
+    // Un élément est en train de sortir vers une autre application.
+    if (draggedItem >= 0)
+    {
+        const DragState state = desktop_drag_update();
+        if (state == DragState::eRunning) { wasDown = down; return; }
+        // Déposé ailleurs : il quitte l'étagère.
+        if (state == DragState::eDropped && draggedItem < static_cast<int>(app.shelf.size()))
+            app.shelf.erase(app.shelf.begin() + draggedItem);
+        draggedItem = -1;
+        pressedItem = -1;
+        pressStartedOutside = false;
+        wasDown = down;
+        app.rebuildRequested = true;
+        return;
+    }
+    if (down && pressedItem >= 0 && pressedItem < static_cast<int>(app.shelf.size()) &&
+        (std::abs(cursor.x - pressedAt.x) > 5 || std::abs(cursor.y - pressedAt.y) > 5))
+    {
+        const App::ShelfItem& item = app.shelf[static_cast<std::size_t>(pressedItem)];
+        const int index = pressedItem;
+        pressedItem = -1; // plus un clic : il ne s'ouvrira pas au relâchement
+        if (desktop_drag_begin(item.text, item.path)) draggedItem = index;
+        wasDown = down;
+        return;
+    }
+#endif
     if (!down && wasDown)
     {
         if (app.shelfDragOver) { app.shelfDragOver = false; app.rebuildRequested = true; }
@@ -415,9 +450,7 @@ void build_shelf(UiWindowContext& view)
         {
             input->onPress = [index](const PointerInputEvent&) {
                 pressedItem = index;
-#if defined(_WIN32)
                 GetCursorPos(&pressedAt);
-#endif
             };
         }
         view.ui.place(button.root).inside(app.island).at(UiAlignment::eTopLeft).offset(x, top).size(tile, zoneH).layer(2);
