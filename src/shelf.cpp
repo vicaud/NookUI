@@ -236,7 +236,11 @@ void open_item(int index)
     std::string quoted = "'";
     for (char c : item.path) quoted += c == '\'' ? std::string("'\\''") : std::string(1, c);
     quoted += "'";
+#if defined(__APPLE__)
+    const std::string command = "open " + quoted + " >/dev/null 2>&1 &";
+#else
     const std::string command = "xdg-open " + quoted + " >/dev/null 2>&1 &";
+#endif
     if (std::system(command.c_str()) != 0) {}
 }
 

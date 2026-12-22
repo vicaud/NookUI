@@ -56,7 +56,11 @@ void sfx_play(const char* name)
 #else
     // Linux : paplay (PulseAudio / PipeWire) en arrière-plan, à 65 % du volume.
     const auto file = current_executable_path().parent_path() / "assets" / "sounds" / (std::string(name) + ".wav");
+#if defined(__APPLE__)
+    const std::string command = "afplay -v 0.65 '" + file.string() + "' >/dev/null 2>&1 &";
+#else
     const std::string command = "paplay --volume=42600 '" + file.string() + "' >/dev/null 2>&1 &";
+#endif
     if (std::system(command.c_str()) != 0) {}
 #endif
 }

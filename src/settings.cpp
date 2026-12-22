@@ -37,10 +37,14 @@ std::filesystem::path settings_path()
         return file;
     }
 #else
-    // Linux : ~/.config/NookUI/reglages.ini
+    // Linux : ~/.config/NookUI/reglages.ini ; macOS : ~/Library/Application Support/NookUI
     std::filesystem::path base;
+#if defined(__APPLE__)
+    if (const char* home = std::getenv("HOME"); home && *home) base = std::filesystem::path(home) / "Library" / "Application Support";
+#else
     if (const char* xdg = std::getenv("XDG_CONFIG_HOME"); xdg && *xdg) base = xdg;
     else if (const char* home = std::getenv("HOME"); home && *home) base = std::filesystem::path(home) / ".config";
+#endif
     if (!base.empty())
     {
         std::error_code ec;

@@ -224,7 +224,9 @@ int run_app()
         fonts / "VibranceDigits.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-        "/usr/share/fonts/noto/NotoSans-Regular.ttf" };
+        "/usr/share/fonts/noto/NotoSans-Regular.ttf",
+        "/System/Library/Fonts/SFNS.ttf",
+        "/System/Library/Fonts/Apple Symbols.ttf" };
 #endif
     options.configurePanel = [](GlfwPanelWindowTemplateOptions& panel) {
         panel.panelStyle = make_solid_style("#00000000");

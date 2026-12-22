@@ -83,7 +83,11 @@ void open_url(const std::string& url)
 #if defined(_WIN32)
     ShellExecuteA(nullptr, "open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 #else
+#if defined(__APPLE__)
+    const std::string command = "open '" + url + "' >/dev/null 2>&1 &";
+#else
     const std::string command = "xdg-open '" + url + "' >/dev/null 2>&1 &";
+#endif
     if (std::system(command.c_str()) != 0) {}
 #endif
 }

@@ -1,0 +1,90 @@
+# Compile NookUI pour macOS (Apple Silicon) : moteur Vibrance (Metal) puis
+# l'app, crée NookUI.app, prend une capture d'écran de l'app lancée et
+# pousse le tout sur la branche « mac-out ».
+name: macOS build
+on:
+  push:
+    branches: ["mac-build"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          set -e
+          brew install ninja >/dev/null || true
+          mkdir -p ~/dev && cd ~/dev
+          git clone -q --depth 1 https://github.com/project-vibrance/engine.git engine
+          git -C engine fetch -q --depth 1 origin 3978307f67e00609f000791f2581943e11613305 && git -C engine checkout -q 3978307f67e00609f000791f2581943e11613305 || true
+          git clone -q --depth 1 --branch 3.4 https://github.com/glfw/glfw.git glfw-3.4
+          git clone -q --depth 1 --branch 1.0.1 https://github.com/g-truc/glm.git glm
+          git clone -q --depth 1 --branch 12.1.0 https://github.com/fmtlib/fmt.git fmt
+          git clone -q --depth 1 --branch v3.15.0 https://github.com/skypjack/entt.git entt
+          git clone -q https://github.com/nothings/stb.git stb
+          git clone -q https://github.com/memononen/nanosvg.git nanosvg
+          git clone -q --depth 1 --branch v4.2.4 https://github.com/simdjson/simdjson.git simdjson
+          git clone -q --depth 1 --branch v0.9.0 https://github.com/spnda/fastgltf.git fastgltf
+          git clone -q --depth 1 --branch VER-2-14-1 https://github.com/freetype/freetype.git freetype
+          curl -sSL -o metal-cpp.zip https://developer.apple.com/metal/cpp/files/metal-cpp_macOS15_iOS18.zip
+          unzip -q metal-cpp.zip
+          ls
+      - name: Engine
+        run: |
+          cd ~/dev/engine
+          cat > .env.cmake <<EOT
+          set(GLFW_PATH "$HOME/dev/glfw-3.4")
+          set(GLM_PATH "$HOME/dev/glm")
+          set(FMT_PATH "$HOME/dev/fmt")
+          set(ENTT_PATH "$HOME/dev/entt")
+          set(STB_PATH "$HOME/dev/stb")
+          set(NANOSVG_PATH "$HOME/dev/nanosvg")
+          set(SIMDJSON_PATH "$HOME/dev/simdjson/singleheader")
+          set(GLTF_PATH "$HOME/dev/fastgltf")
+          set(FREETYPE_PATH "$HOME/dev/freetype")
+          set(METAL_CPP_PATH "$HOME/dev/metal-cpp")
+          set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)
+          EOT
+          sed -i '' 's/^ *//' .env.cmake
+          ./unixBuild.sh Release '' silicon > ~/engine.log 2>&1 || { tail -60 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+          ls install
+      - name: App
+        run: |
+          set -o pipefail
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$HOME/dev/engine/install/macos-silicon > ~/app.log 2>&1 && cmake --build build >> ~/app.log 2>&1 || { grep -E "error|Error" ~/app.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -30 ~/app.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+          ls build
+      - name: Bundle
+        run: |
+          set -e
+          VERSION=$(grep -o 'kAppVersion = "v[0-9]*"' src/app.h | grep -o 'v[0-9]*')
+          APP=out/NookUI.app/Contents
+          mkdir -p $APP/MacOS $APP/Resources
+          cp build/NookUI $APP/MacOS/
+          cp -R build/*.dylib $APP/MacOS/ 2>/dev/null || cp -R $HOME/dev/engine/install/macos-silicon/lib/*.dylib $APP/MacOS/
+          cp -R assets $APP/MacOS/
+          sed "s/__VERSION__/${VERSION#v}/" mac/Info.plist > $APP/Info.plist
+          mkdir -p icon.iconset && sips -z 512 512 assets/app.png --out icon.iconset/icon_512x512.png >/dev/null && iconutil -c icns icon.iconset -o $APP/Resources/NookUI.icns || true
+          codesign --force --deep -s - out/NookUI.app
+          cd out && ditto -c -k --keepParent NookUI.app NookUI-macos.zip && ls -la
+      - name: Screenshot
+        run: |
+          out/NookUI.app/Contents/MacOS/NookUI > out/run.log 2>&1 &
+          sleep 20
+          screencapture -x out/shot1.png || true
+          sleep 5
+          screencapture -x out/shot2.png || true
+          kill %1 || true
+          tail -40 out/run.log
+      - name: Publish outputs
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cp out/*.zip out/*.png out/run.log /tmp/pub/ 2>/dev/null || true
+          cp ~/engine.log ~/app.log /tmp/pub/ 2>/dev/null || true
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git checkout --orphan mac-out
+          git rm -rq --cached . && rm -rf ./* .github 2>/dev/null || true
+          cp /tmp/pub/* . 2>/dev/null || true
+          git add -A && git commit -qm "macOS build outputs" && git push -f origin mac-out
