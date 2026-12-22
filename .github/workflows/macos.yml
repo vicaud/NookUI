@@ -24,7 +24,7 @@ jobs:
           git clone -q --depth 1 --branch 1.0.1 https://github.com/g-truc/glm.git glm
           git clone -q --depth 1 --branch 12.1.0 https://github.com/fmtlib/fmt.git fmt
           git clone -q --depth 1 --branch v3.15.0 https://github.com/skypjack/entt.git entt
-          git clone -q https://github.com/nothings/stb.git stb && git -C stb checkout -q 21866938dc8288aec83f31bb02e655a0d3847cd7
+          git clone -q https://github.com/nothings/stb.git stb && git -C stb checkout -q 21866938dc8288aec83f31bb02e655a0d3847cd7 && cp stb/deprecated/stb_image_resize2.h stb/
           git clone -q https://github.com/memononen/nanosvg.git nanosvg
           git clone -q --depth 1 --branch v4.2.4 https://github.com/simdjson/simdjson.git simdjson
           git clone -q --depth 1 --branch v0.9.0 https://github.com/spnda/fastgltf.git fastgltf
