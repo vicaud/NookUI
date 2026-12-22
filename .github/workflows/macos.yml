@@ -10,7 +10,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-13
     steps:
       - uses: actions/checkout@v4
       - name: Dependencies
@@ -50,21 +50,28 @@ jobs:
             echo 'set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)'
           } > .env.cmake
           { cat .env.cmake; ls -la $D/stb; git -C $D/stb log -1 --format=%H; } > ~/debug.log 2>&1
-          ./unixBuild.sh Release '' silicon > ~/engine.log 2>&1 || { tail -60 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+          ./unixBuild.sh Release '' all > ~/engine.log 2>&1 || { tail -60 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
           ls install
       - name: App
         run: |
           set -o pipefail
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$HOME/dev/engine/install/macos-silicon > ~/app.log 2>&1 && cmake --build build >> ~/app.log 2>&1 || { grep -E "error|Error" ~/app.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -30 ~/app.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
-          ls build
+          for ARCH in silicon intel; do
+            CA=arm64; [ $ARCH = intel ] && CA=x86_64
+            cmake -S . -B build-$ARCH -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=$CA -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_PREFIX_PATH=$HOME/dev/engine/install/macos-$ARCH >> ~/app.log 2>&1 && cmake --build build-$ARCH >> ~/app.log 2>&1 || { grep -E "error" ~/app.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -30 ~/app.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
+          done
+          ls build-silicon build-intel
       - name: Bundle
         run: |
           set -e
           VERSION=$(grep -o 'kAppVersion = "v[0-9]*"' src/app.h | grep -o 'v[0-9]*')
           APP=out/NookUI.app/Contents
           mkdir -p $APP/MacOS $APP/Resources
-          cp build/NookUI $APP/MacOS/
-          cp -R build/*.dylib $APP/MacOS/ 2>/dev/null || cp -R $HOME/dev/engine/install/macos-silicon/lib/*.dylib $APP/MacOS/
+          lipo -create build-silicon/NookUI build-intel/NookUI -output $APP/MacOS/NookUI
+          for LIB in $(cd $HOME/dev/engine/install/macos-silicon/lib && ls *.dylib); do
+            if [ -L $HOME/dev/engine/install/macos-silicon/lib/$LIB ]; then cp -P $HOME/dev/engine/install/macos-silicon/lib/$LIB $APP/MacOS/;
+            else lipo -create $HOME/dev/engine/install/macos-silicon/lib/$LIB $HOME/dev/engine/install/macos-intel/lib/$LIB -output $APP/MacOS/$LIB; fi
+          done
+          ls -la $APP/MacOS
           cp -R assets $APP/MacOS/
           sed "s/__VERSION__/${VERSION#v}/" mac/Info.plist > $APP/Info.plist
           mkdir -p icon.iconset && sips -z 512 512 assets/app.png --out icon.iconset/icon_512x512.png >/dev/null && iconutil -c icns icon.iconset -o $APP/Resources/NookUI.icns || true
