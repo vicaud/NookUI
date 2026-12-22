@@ -56,11 +56,13 @@ jobs:
             echo 'set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)'
           } > .env.cmake
           { cat .env.cmake; ls -la $D/stb; git -C $D/stb log -1 --format=%H; } > ~/debug.log 2>&1
+          export CXXFLAGS="-fexperimental-library" OBJCXXFLAGS="-fexperimental-library"
           ./unixBuild.sh Release '' all > ~/engine.log 2>&1 || { tail -60 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
           ls install
       - name: App
         run: |
           set -o pipefail
+          export CXXFLAGS="-fexperimental-library" OBJCXXFLAGS="-fexperimental-library"
           for ARCH in silicon intel; do
             CA=arm64; [ $ARCH = intel ] && CA=x86_64
             cmake -S . -B build-$ARCH -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=$CA -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DCMAKE_PREFIX_PATH=$HOME/dev/engine/install/macos-$ARCH >> ~/app.log 2>&1 && cmake --build build-$ARCH >> ~/app.log 2>&1 || { grep -E "error" ~/app.log | head -40 | tr '\n' '|' | sed 's/^/::error::/'; echo; tail -30 ~/app.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
