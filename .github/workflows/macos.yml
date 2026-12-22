@@ -113,8 +113,19 @@ jobs:
           screencapture -x out/shot2.png || true
           kill %1 || true
           tail -40 out/run.log
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(grep -o 'kAppVersion = "v[0-9]*"' src/app.h | grep -o 'v[0-9]*')
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$VERSION" out/NookUI-macos.zip --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            echo "::warning::Release $VERSION not found; zip not attached"
+          fi
       - name: Publish outputs
         if: always()
+        continue-on-error: true
         run: |
           mkdir -p /tmp/pub && cp out/*.zip out/*.png out/run.log /tmp/pub/ 2>/dev/null || true
           cp ~/engine.log ~/app.log ~/debug.log /tmp/pub/ 2>/dev/null || true
