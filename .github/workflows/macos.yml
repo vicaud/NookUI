@@ -24,7 +24,7 @@ jobs:
           git clone -q --depth 1 --branch 1.0.1 https://github.com/g-truc/glm.git glm
           git clone -q --depth 1 --branch 12.1.0 https://github.com/fmtlib/fmt.git fmt
           git clone -q --depth 1 --branch v3.15.0 https://github.com/skypjack/entt.git entt
-          git clone -q https://github.com/nothings/stb.git stb
+          git clone -q https://github.com/nothings/stb.git stb && git -C stb checkout -q 21866938dc8288aec83f31bb02e655a0d3847cd7
           git clone -q https://github.com/memononen/nanosvg.git nanosvg
           git clone -q --depth 1 --branch v4.2.4 https://github.com/simdjson/simdjson.git simdjson
           git clone -q --depth 1 --branch v0.9.0 https://github.com/spnda/fastgltf.git fastgltf
@@ -49,8 +49,7 @@ jobs:
             echo "set(METAL_CPP_PATH \"$D/metal-cpp\")"
             echo 'set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)'
           } > .env.cmake
-          cat .env.cmake
-          ls $D/stb | head -3
+          { cat .env.cmake; ls -la $D/stb; git -C $D/stb log -1 --format=%H; } > ~/debug.log 2>&1
           ./unixBuild.sh Release '' silicon > ~/engine.log 2>&1 || { tail -60 ~/engine.log | tr '\n' '|' | sed 's/^/::error::/'; echo; exit 1; }
           ls install
       - name: App
@@ -84,7 +83,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/pub && cp out/*.zip out/*.png out/run.log /tmp/pub/ 2>/dev/null || true
-          cp ~/engine.log ~/app.log /tmp/pub/ 2>/dev/null || true
+          cp ~/engine.log ~/app.log ~/debug.log /tmp/pub/ 2>/dev/null || true
           git config user.name ci && git config user.email ci@users.noreply.github.com
           git checkout --orphan mac-out
           git rm -rq --cached . && rm -rf ./* .github 2>/dev/null || true
