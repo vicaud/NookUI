@@ -28,6 +28,8 @@ jobs:
           git clone -q https://github.com/memononen/nanosvg.git nanosvg
           git clone -q --depth 1 --branch v4.2.4 https://github.com/simdjson/simdjson.git simdjson
           git clone -q --depth 1 --branch v0.9.0 https://github.com/spnda/fastgltf.git fastgltf
+          git clone -q --depth 1 --branch 11.4.5 https://github.com/harfbuzz/harfbuzz.git harfbuzz
+          git clone -q --depth 1 --branch v3.3.0 https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git vma
           git clone -q --depth 1 --branch VER-2-14-1 https://github.com/freetype/freetype.git freetype
           curl -sSL -o metal-cpp.zip https://developer.apple.com/metal/cpp/files/metal-cpp_macOS15_iOS18.zip
           unzip -q metal-cpp.zip
@@ -46,6 +48,8 @@ jobs:
             echo "set(SIMDJSON_PATH \"$D/simdjson/singleheader\")"
             echo "set(GLTF_PATH \"$D/fastgltf\")"
             echo "set(FREETYPE_PATH \"$D/freetype\")"
+            echo "set(HARFBUZZ_PATH \"$D/harfbuzz\")"
+            echo "set(VMA_PATH \"$D/vma\")"
             echo "set(METAL_CPP_PATH \"$D/metal-cpp\")"
             echo 'set(VIBRANCE_ENABLE_FFMPEG OFF CACHE BOOL "" FORCE)'
           } > .env.cmake
