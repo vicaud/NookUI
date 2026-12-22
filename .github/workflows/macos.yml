@@ -38,7 +38,14 @@ jobs:
           grep -rl "setDisplaySyncEnabled" metal-cpp >/dev/null || sed -i '' 's/\(layer->setDisplaySyncEnabled(.*);\)/(void)0; \/\/ \1/' engine/engine/src/renderer/metal/renderer.cpp
           grep -n "setDisplaySyncEnabled" engine/engine/src/renderer/metal/renderer.cpp || true
           ls
+      - name: Engine cache
+        id: enginecache
+        uses: actions/cache@v4
+        with:
+          path: ~/dev/engine/install
+          key: vibrance-engine-3978307-universal-v1
       - name: Engine
+        if: steps.enginecache.outputs.cache-hit != 'true'
         run: |
           cd ~/dev/engine
           D=$HOME/dev

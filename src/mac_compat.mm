@@ -4,6 +4,7 @@
 
 #import <AppKit/AppKit.h>
 #include <CoreAudio/CoreAudio.h>
+#include <AudioToolbox/AudioServices.h>
 #include <IOKit/ps/IOPowerSources.h>
 #include <IOKit/ps/IOPSKeys.h>
 #include <GLFW/glfw3.h>
