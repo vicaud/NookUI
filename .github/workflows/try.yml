@@ -1,0 +1,27 @@
+name: Linux try
+on:
+  push:
+    branches: ["linux-try"]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: |
+          git clone -q --depth 1 -b linux-out-x86_64 https://github.com/$GITHUB_REPOSITORY.git w; cd w; mkdir -p o
+          cat > t.sh <<'T'
+          cd /w; export DEBIAN_FRONTEND=noninteractive
+          if [ $1 = fedora ]; then dnf install -y -q xorg-x11-server-Xvfb ImageMagick xdotool mesa-vulkan-drivers vulkan-tools vulkan-loader pulseaudio-libs glib2 libwayland-client gdk-pixbuf2 freetype harfbuzz libX11 fontconfig dbus-daemon procps-ng tar xwininfo
+          else apt-get update -q; apt-get install -y -q xvfb x11-utils imagemagick xdotool mesa-vulkan-drivers vulkan-tools libpulse0 libglib2.0-0 libwayland-client0 libgdk-pixbuf-2.0-0 libfreetype6 libharfbuzz0b libx11-6 libfontconfig1 dbus xcompmgr procps; fi >/tmp/i.log 2>&1
+          tar xzf NookUI-linux-x86_64.tar.gz -C /; mkdir -p /run/x /root/.config/NookUI; export XDG_RUNTIME_DIR=/run/x HOME=/root DISPLAY=:7
+          Xvfb :7 -screen 0 1280x720x24 & sleep 2; (xcompmgr &) ; ls /usr/share/vulkan/icd.d; vulkaninfo --summary 2>&1 | tail -20
+          go() { printf "$2" > /root/.config/NookUI/reglages.ini; (cd /; $3 /NookUI-linux/NookUI > /tmp/run.log 2>&1 &); sleep 14; xdotool mousemove 640 500; sleep 1; xdotool mousemove 640 30; sleep 1; xdotool mousemove 641 40; sleep 8
+            import -window root o/$1.png || magick import -window root o/$1.png; W=$(xdotool search --name '^NookUI$' | tail -1); import -window $W o/$1-win.png; xwininfo -id $W -all | grep -E "Depth|Map|Override|geometry"; cp /tmp/run.log o/$1.log; pkill NookUI; sleep 1; }
+          go $1-liquid 'verre=1\nliquid_glass=1\nintro_version=9999\n'
+          go $1-solid 'verre=0\nliquid_glass=0\nintro_version=9999\n'
+          mkdir -p /NookUI-linux/off; mv /NookUI-linux/libvulkan* /NookUI-linux/off/
+          go $1-sysvk 'verre=1\nliquid_glass=1\nintro_version=9999\n'
+          T
+          for p in "ubuntu:22.04 u22" "debian:12 d12" "fedora:latest fedora"; do set -- $p; timeout 500 docker run --rm -v "$PWD:/w" $1 bash /w/t.sh $2 > o/$2.txt 2>&1 || true; done
+          cd o; git init -q -b linux-try-out; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm o; git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/$GITHUB_REPOSITORY" linux-try-out
