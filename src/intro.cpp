@@ -75,7 +75,7 @@ void choose(int index)
     if (choice >= 0) return;
     choice = index;
     choiceTime = now_seconds();
-#if defined(_WIN32)
+#if defined(_WIN32) || defined(__APPLE__)
     app.settings.liquidGlass = index == 0 && app.composition;
     app.settings.glass = app.composition;
 #else
@@ -325,7 +325,7 @@ void intro_build(UiWindowContext& view)
             .inside(body).at(UiAlignment::eTopLeft).offset(textLeft, pad + 40.0f).layer(11);
         if (phase != Phase::eFly)
         {
-#if defined(_WIN32)
+#if defined(_WIN32) || defined(__APPLE__)
             choice_row(view, body, 0, "Avec Liquid glass (b\xC3\xAAta)", { textLeft, pad + 76.0f }, content);
             choice_row(view, body, 1, "Sans Liquid glass", { textLeft, pad + 118.0f }, content);
 #else

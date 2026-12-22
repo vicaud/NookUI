@@ -467,8 +467,14 @@ void island_refresh_style()
             region.material = GlassMaterial::eLiquid;
             region.clipRawBackdropToShape = true;
             region.liquidTint = SystemBackdropColor { 213.0f / 255.0f, 231.0f / 255.0f, 1.0f, 0.0f };
-            region.liquidBackend = LiquidGlassBackend::eWindowsCompositionShader;
-            LiquidGlassComponent liquid { GlassMaterial::eLiquid, LiquidGlassBackend::eWindowsCompositionShader };
+#if defined(_WIN32)
+            constexpr LiquidGlassBackend kLiquidBackend = LiquidGlassBackend::eWindowsCompositionShader;
+#else
+            // macOS : verre liquide natif d'Apple (NSGlassEffectView, macOS 26+).
+            const LiquidGlassBackend kLiquidBackend = LiquidGlassBackend::eMacOSNative;
+#endif
+            region.liquidBackend = kLiquidBackend;
+            LiquidGlassComponent liquid { GlassMaterial::eLiquid, kLiquidBackend };
             // Mêmes valeurs que ui_liquid_glass_options() de Vibrance aux réglages
             // par défaut (réfraction 0,70, flou 0,15, reflets 0,60, dispersion 0,35).
             const float refraction = std::clamp(app.settings.liquidRefraction, 0.0f, 1.0f); // linéaire sur toute la course
@@ -497,7 +503,12 @@ void island_refresh_style()
             region.liquidRimAnimated = liquid.rimAnimated;
             region.liquidDispersion = liquid.dispersion;
         }
+#if defined(__APPLE__)
+        // macOS : flou du système (NSVisualEffectView) ou verre liquide natif.
+        region.provider = SystemBackdropProvider::eDesktopCompositor;
+#else
         region.provider = SystemBackdropProvider::eEngine;
+#endif
         region.deriveShapeFromEntity = true;
         region.blurRadius = sizes::kGlassBlur;
         region.saturation = 1.0f;

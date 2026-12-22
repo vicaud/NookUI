@@ -156,7 +156,12 @@ bool update_activate()
         std::lock_guard lock(mutex);
         url = installerUrl;
     }
-#if !defined(_WIN32)
+#if defined(__APPLE__)
+    // macOS : le script d'installation télécharge la nouvelle version, la
+    // met à la place de l'ancienne et relance NookUI.
+    if (std::system("curl -fsSL https://raw.githubusercontent.com/vicaud/NookUI/main/mac/install.sh | bash >/dev/null 2>&1 &") != 0) {}
+    return true;
+#elif !defined(_WIN32)
     url.clear(); // Linux : on ouvre la page de la version (pas d'installeur)
 #endif
     if (url.empty())

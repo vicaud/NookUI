@@ -28,7 +28,12 @@ int page_rows(int page)
 {
     switch (page)
     {
-    case eAppearance: return app.settings.liquidGlass && app.composition ? 14 : 6;
+    case eAppearance:
+#if defined(_WIN32)
+        return app.settings.liquidGlass && app.composition ? 14 : 6;
+#else
+        return app.settings.liquidGlass && app.composition ? 7 : 6;
+#endif
     case eDisplay: return app.settings.displayMode == 2 ? 4 : 3;
     case ePlacement: return 8;
     case eAlerts: return app.settings.autoStandby ? 8 : 7;
@@ -653,7 +658,12 @@ void build_appearance(UiWindowContext& view)
         app.rebuildRequested = true;
     });
     const int background = !app.composition ? 0 : (s.liquidGlass ? 2 : (s.glass ? 1 : 0));
-    segmented_row(view, 3, "Fond", { "Solide", "Acrylic / Blur", "Liquid (b\xC3\xAAta)" }, background, [](int value) {
+#if defined(_WIN32) || defined(__APPLE__)
+    const std::vector<std::string> backgrounds { "Solide", "Acrylic / Blur", "Liquid (b\xC3\xAAta)" };
+#else
+    const std::vector<std::string> backgrounds { "Solide", "Flou" }; // Linux : pas de verre liquide
+#endif
+    segmented_row(view, 3, "Fond", backgrounds, background, [](int value) {
         app.settings.glass = value >= 1;
         app.settings.liquidGlass = value == 2;
         island_refresh_style(); // changement immédiat, sans tout redessiner
@@ -666,12 +676,21 @@ void build_appearance(UiWindowContext& view)
         // Les risques, en bref, en petit et en rouge.
         separator(view, row);
         const float top = row_top(row) + 4.0f;
+#if defined(__APPLE__)
+        itext(view, tr("B\xC3\xAAta : verre liquide natif d'Apple, disponible \xC3\xA0 partir de macOS 26 (Tahoe)."),
+            10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top - 2.0f).layer(2);
+        itext(view, tr("Sur les versions plus anciennes, un flou classique est utilis\xC3\xA9 \xC3\xA0 la place."),
+            10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top + 9.5f).layer(2);
+        itext(view, tr("Les r\xC3\xA9glages fins du verre sont g\xC3\xA9r\xC3\xA9s par macOS."),
+            10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top + 21.0f).layer(2);
+#else
         itext(view, tr("B\xC3\xAAta : demande les droits administrateur et modifie l'affichage de Windows (DWM)."),
             10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top - 2.0f).layer(2);
         itext(view, tr("Peut g\xC3\xAAner certains anti-triche de jeux ou cesser apr\xC3\xA8s une mise \xC3\xA0 jour de Windows."),
             10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top + 9.5f).layer(2);
         itext(view, tr("En cas de probl\xC3\xA8me, repasse simplement sur Acrylic / Blur."),
             10.5f, colours::red()).at(UiAlignment::eTopLeft).offset(kSideInset, top + 21.0f).layer(2);
+#endif
         ++row;
     }
     slider_row(view, row, "Transparence", s.glassStrength, 0.0f, 1.0f, [](float value) {
@@ -683,7 +702,11 @@ void build_appearance(UiWindowContext& view)
         island_refresh_style();
         redraw_soon();
     });
+#if defined(_WIN32)
     if (background == 2)
+#else
+    if (false) // macOS : réglages fins gérés par le système
+#endif
     {
         default_slider_row(view, row + 2, "R\xC3\xA9" "flexion", s.liquidRefraction, 0.0f, 1.0f, 0.7f, [](float value) {
             app.settings.liquidRefraction = value;

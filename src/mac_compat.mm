@@ -3,6 +3,9 @@
 #include "linux_compat.h"
 
 #import <AppKit/AppKit.h>
+#include <CoreAudio/CoreAudio.h>
+#include <IOKit/ps/IOPowerSources.h>
+#include <IOKit/ps/IOPSKeys.h>
 #include <GLFW/glfw3.h>
 
 #include <algorithm>
@@ -53,6 +56,67 @@ bool GetWindowRect(HWND, RECT* rect)
 bool linux_capture_screen(int, int, int, int, int, int, std::vector<std::uint32_t>&)
 {
     return false; // macOS : flou natif du système
+}
+
+float platform_volume()
+{
+    AudioObjectPropertyAddress address { kAudioHardwarePropertyDefaultOutputDevice,
+        kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyElementMain };
+    AudioDeviceID device = 0;
+    UInt32 size = sizeof(device);
+    if (AudioObjectGetPropertyData(kAudioObjectSystemObject, &address, 0, nullptr, &size, &device) != noErr) return -1.0f;
+    address = { kAudioHardwareServiceDeviceProperty_VirtualMainVolume, kAudioDevicePropertyScopeOutput, kAudioObjectPropertyElementMain };
+    Float32 volume = 0.0f;
+    size = sizeof(volume);
+    if (!AudioObjectHasProperty(device, &address) ||
+        AudioObjectGetPropertyData(device, &address, 0, nullptr, &size, &volume) != noErr)
+    {
+        address.mSelector = kAudioDevicePropertyVolumeScalar;
+        address.mElement = 1; // canal gauche
+        size = sizeof(volume);
+        if (AudioObjectGetPropertyData(device, &address, 0, nullptr, &size, &volume) != noErr) return -1.0f;
+    }
+    UInt32 muted = 0;
+    address = { kAudioDevicePropertyMute, kAudioDevicePropertyScopeOutput, kAudioObjectPropertyElementMain };
+    size = sizeof(muted);
+    if (AudioObjectGetPropertyData(device, &address, 0, nullptr, &size, &muted) == noErr && muted) return 0.0f;
+    return std::clamp(static_cast<float>(volume), 0.0f, 1.0f);
+}
+
+bool platform_volume_cheap() { return true; }
+
+bool platform_power(int& percent, bool& ac)
+{
+    CFTypeRef info = IOPSCopyPowerSourcesInfo();
+    if (!info) return false;
+    CFArrayRef list = IOPSCopyPowerSourcesList(info);
+    bool found = false;
+    if (list)
+    {
+        for (CFIndex i = 0; i < CFArrayGetCount(list) && !found; ++i)
+        {
+            CFDictionaryRef source = IOPSGetPowerSourceDescription(info, CFArrayGetValueAtIndex(list, i));
+            if (!source) continue;
+            CFNumberRef current = static_cast<CFNumberRef>(CFDictionaryGetValue(source, CFSTR(kIOPSCurrentCapacityKey)));
+            CFNumberRef maximum = static_cast<CFNumberRef>(CFDictionaryGetValue(source, CFSTR(kIOPSMaxCapacityKey)));
+            CFStringRef state = static_cast<CFStringRef>(CFDictionaryGetValue(source, CFSTR(kIOPSPowerSourceStateKey)));
+            int cur = 0, max = 100;
+            if (current && maximum && CFNumberGetValue(current, kCFNumberIntType, &cur) && CFNumberGetValue(maximum, kCFNumberIntType, &max) && max > 0)
+            {
+                percent = cur * 100 / max;
+                ac = state && CFStringCompare(state, CFSTR(kIOPSACPowerValue), 0) == kCFCompareEqualTo;
+                found = true;
+            }
+        }
+        CFRelease(list);
+    }
+    CFRelease(info);
+    return found;
+}
+
+double platform_idle_seconds()
+{
+    return CGEventSourceSecondsSinceLastEventType(kCGEventSourceStateCombinedSessionState, kCGAnyInputEventType);
 }
 
 int linux_monitor_count()

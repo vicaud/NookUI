@@ -6,6 +6,12 @@
 #include <X11/Xutil.h>
 
 #include <algorithm>
+#include <cctype>
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <string>
 
 namespace
 {
@@ -116,6 +122,52 @@ bool linux_capture_screen(int x, int y, int w, int h, int outW, int outH, std::v
     XDestroyImage(image);
     return true;
 }
+
+float platform_volume()
+{
+    // PulseAudio / PipeWire : « Volume: front-left: 32768 /  50% ... »
+    FILE* pipe = popen("pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null", "r");
+    if (!pipe) return -1.0f;
+    char buffer[256] {};
+    std::string out;
+    while (fgets(buffer, sizeof(buffer), pipe)) out += buffer;
+    pclose(pipe);
+    const std::size_t percent = out.find('%');
+    if (percent == std::string::npos) return -1.0f;
+    std::size_t start = percent;
+    while (start > 0 && (std::isdigit(static_cast<unsigned char>(out[start - 1])) != 0)) --start;
+    if (start == percent) return -1.0f;
+    return std::clamp(std::stof(out.substr(start, percent - start)) / 100.0f, 0.0f, 1.0f);
+}
+
+bool platform_volume_cheap() { return false; }
+
+bool platform_power(int& percent, bool& ac)
+{
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    bool found = false;
+    ac = false;
+    for (const fs::directory_entry& entry : fs::directory_iterator("/sys/class/power_supply", ec))
+    {
+        const auto read = [&](const char* name) {
+            std::ifstream in(entry.path() / name);
+            std::string value;
+            std::getline(in, value);
+            return value;
+        };
+        const std::string type = read("type");
+        if (type == "Battery" && !found)
+        {
+            const std::string capacity = read("capacity");
+            if (!capacity.empty()) { percent = std::atoi(capacity.c_str()); found = true; }
+        }
+        else if (type == "Mains" && read("online") == "1") ac = true;
+    }
+    return found;
+}
+
+double platform_idle_seconds() { return -1.0; } // (pas de mesure fiable sous Wayland)
 
 int linux_monitor_count()
 {

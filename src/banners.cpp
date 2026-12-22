@@ -26,6 +26,8 @@
 #include <wbemidl.h>
 #include <oleauto.h>
 #include <mmsystem.h>
+#else
+#include "linux_compat.h"
 #endif
 
 namespace
@@ -420,6 +422,25 @@ void build_banner(UiWindowContext& view)
 }
 
 // Appelé à chaque image.
+#if defined(_WIN32)
+float platform_volume() { return system_volume(); }
+bool platform_volume_cheap() { return true; }
+bool platform_power(int& percent, bool& ac)
+{
+    SYSTEM_POWER_STATUS power {};
+    if (!GetSystemPowerStatus(&power) || power.BatteryFlag == 128 || power.BatteryLifePercent > 100) return false;
+    percent = power.BatteryLifePercent;
+    ac = power.ACLineStatus == 1;
+    return true;
+}
+double platform_idle_seconds()
+{
+    LASTINPUTINFO input { sizeof(LASTINPUTINFO), 0 };
+    GetLastInputInfo(&input);
+    return static_cast<double>(GetTickCount() - input.dwTime) / 1000.0;
+}
+#endif
+
 void banners_update()
 {
     const double now = now_seconds();
@@ -452,12 +473,11 @@ void banners_update()
         }
     }
 
-#if defined(_WIN32)
     // Volume.
-    if (s.levelHud && now - lastVolumePoll > 0.12)
+    if (s.levelHud && now - lastVolumePoll > (platform_volume_cheap() ? 0.12 : 0.5))
     {
         lastVolumePoll = now;
-        const float volume = system_volume();
+        const float volume = platform_volume();
         if (volume >= 0.0f && lastVolume > -1.5f && std::abs(volume - lastVolume) > 0.004f &&
             !(app.mode == IslandMode::eExpanded && app.tab == Tab::eMedia))
         {
@@ -473,6 +493,7 @@ void banners_update()
             else if (volume <= 0.005f && lastVolume > 0.005f) sfx_play("volume_min");
         }
         lastVolume = volume;
+#if defined(_WIN32)
         // Luminosité (fil WMI).
         if (!brightnessThread.joinable()) brightnessThread = std::thread(brightness_loop);
         const int level = brightness.load();
@@ -484,17 +505,18 @@ void banners_update()
             banner_show(b);
         }
         if (level >= 0) lastBrightness = level;
+#endif
     }
 
     // Batterie : branchement du chargeur, batterie faible (20 % et 10 %).
     if (s.batteryAlerts && now - lastPowerPoll > 1.0)
     {
         lastPowerPoll = now;
-        SYSTEM_POWER_STATUS power {};
-        if (GetSystemPowerStatus(&power) && power.BatteryFlag != 128 && power.BatteryLifePercent <= 100)
+        int percent = 0;
+        bool onAc = false;
+        if (platform_power(percent, onAc))
         {
-            const int ac = power.ACLineStatus == 1 ? 1 : 0;
-            const int percent = power.BatteryLifePercent;
+            const int ac = onAc ? 1 : 0;
             if (lastAc == 0 && ac == 1)
             {
                 App::Banner b;
@@ -515,6 +537,7 @@ void banners_update()
         }
     }
 
+#if defined(_WIN32)
     // Presse-papiers.
     if (s.clipboardPreview && now - lastClipboardPoll > 0.3)
     {
@@ -533,17 +556,19 @@ void banners_update()
         }
         lastClipboard = sequence;
     }
+#endif
 
     // Veille automatique : branché et inactif depuis le délai choisi.
     {
-        SYSTEM_POWER_STATUS power {};
-        const bool plugged = GetSystemPowerStatus(&power) && power.ACLineStatus == 1;
-        LASTINPUTINFO input { sizeof(LASTINPUTINFO), 0 };
-        GetLastInputInfo(&input);
-        const double idle = static_cast<double>(GetTickCount() - input.dwTime) / 1000.0;
+        int percent = 0;
+        bool onAc = false;
+        const bool hasBattery = platform_power(percent, onAc);
+        const bool plugged = !hasBattery || onAc; // ordinateur fixe : toujours branché
+        const double idle = platform_idle_seconds();
         const double delays[] = { 60.0, 300.0, 600.0 };
         const double delay = delays[std::clamp(s.autoStandbyDelay, 0, 2)];
-        if (!app.autoStandby && s.autoStandby && plugged && idle >= delay && app.mode == IslandMode::eCompact && !app.doNotDisturb)
+        if (idle < 0.0) {}
+        else if (!app.autoStandby && s.autoStandby && plugged && idle >= delay && app.mode == IslandMode::eCompact && !app.doNotDisturb)
         {
             app.autoStandby = true;
             if (app.tab == Tab::eSettings || app.tab == Tab::eShelf) app.tab = Tab::eMedia;
@@ -557,7 +582,6 @@ void banners_update()
             app.rebuildRequested = true;
         }
     }
-#endif
 
     // Notifications Windows (pont Vibrance).
     if (s.notifications && now - lastNotifierPoll > 1.0)

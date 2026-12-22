@@ -63,13 +63,13 @@ Uninstall from Windows Settings → Apps, like any other app.
 
 ## Linux (first version)
 
-Download `NookUI-linux-x86_64.tar.gz` from [Releases](https://github.com/vicaud/NookUI/releases/latest), then:
+Open a terminal and paste:
 
 ```
-tar xzf NookUI-linux-x86_64.tar.gz
-cd NookUI-linux
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/vicaud/NookUI/main/linux/get.sh | bash
 ```
+
+Or download `NookUI-linux-x86_64.tar.gz` from [Releases](https://github.com/vicaud/NookUI/releases/latest), extract it and run `./install.sh`.
 
 No sudo needed: NookUI is installed in `~/.local/share/NookUI`, added to your app menu and started with your session. Uninstall with `~/.local/share/NookUI/uninstall.sh`.
 
@@ -77,9 +77,18 @@ Requires a desktop with a compositor (GNOME, KDE Plasma...), Vulkan drivers and 
 
 ## macOS (first version)
 
-Download `NookUI-macos.zip` from [Releases](https://github.com/vicaud/NookUI/releases/latest), unzip it and move **NookUI.app** to your Applications folder. Universal app (Apple Silicon and Intel), macOS 13 or later.
+Open **Terminal** and paste:
 
-The app isn't notarized yet, so the first time macOS may refuse to open it: right-click NookUI.app → **Open**, then confirm. If macOS says the app is damaged, run `xattr -cr /Applications/NookUI.app` in Terminal.
+```
+curl -fsSL https://raw.githubusercontent.com/vicaud/NookUI/main/mac/install.sh | bash
+```
+
+This downloads the latest version, puts NookUI in Applications, starts it and launches it at login, with no security warning. Universal app (Apple Silicon and Intel), macOS 13 or later. Liquid glass uses Apple's native Liquid Glass on macOS 26 (Tahoe); older versions get a classic blur.
+
+<details><summary>Manual install</summary>
+
+Download `NookUI-macos.zip` from [Releases](https://github.com/vicaud/NookUI/releases/latest), unzip it and move **NookUI.app** to Applications. The app isn't notarized yet, so macOS may refuse to open it: right-click NookUI.app → **Open**, then confirm. If macOS says the app is damaged, run `xattr -cr /Applications/NookUI.app` in Terminal.
+</details>
 
 ## Platforms
 
