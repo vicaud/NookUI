@@ -115,4 +115,5 @@ jobs:
           git checkout --orphan mac-out
           git rm -rq --cached . && rm -rf ./* .github 2>/dev/null || true
           cp /tmp/pub/* . 2>/dev/null || true
-          git add -A && git commit -qm "macOS build outputs" && git push -f origin mac-out
+          rm -f .gitignore
+          git add -A -f . && git commit -qm "macOS build outputs" && git push -f origin mac-out
