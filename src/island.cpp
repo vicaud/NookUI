@@ -575,6 +575,16 @@ void island_reposition()
     if (GlfwPanelWindow* panel = app.window->panel())
     {
         panel->set_size(width, height);
+#if !defined(__APPLE__)
+        // Écran à 125 %, 150 %, 200 %... : le moteur dessine à l'échelle
+        // pixels / taille de fenêtre, toujours 1 sous X11 et Windows. On lui
+        // donne celle de l'écran, sinon le contenu ne suit pas la fenêtre.
+        int w = 0, h = 0, fw = 0, fh = 0;
+        glfw_window_size(window, w, h);
+        glfw_framebuffer_size(window, fw, fh);
+        const float ratio = w > 0 && fw > 0 ? static_cast<float>(fw) / static_cast<float>(w) : 1.0f;
+        panel->set_ui_scale(app.scale / ratio);
+#endif
     }
     set_glfw_window_position(window, x, y);
     bring_to_front();
