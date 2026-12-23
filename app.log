@@ -1,0 +1,164 @@
+-- The CXX compiler identification is AppleClang 17.0.0.17000604
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The OBJCXX compiler identification is AppleClang 17.0.0.17000604
+-- Detecting OBJCXX compiler ABI info
+-- Detecting OBJCXX compiler ABI info - done
+-- Check for working OBJCXX compiler: /usr/bin/clang++ - skipped
+-- Found CURL: /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd (found version "8.7.1")
+-- Configuring done (11.0s)
+-- Generating done (1.4s)
+-- Build files have been written to: /Users/runner/work/NookUI/NookUI/build-silicon
+[1/42] cd /Users/runner/work/NookUI/NookUI/build-silicon && /usr/local/bin/cmake -DVIBRANCE_RUNTIME_DIRECTORY=/Users/runner/work/NookUI/NookUI/build-silicon -DVIBRANCE_RUNTIME_LOCK_ROOT=/Users/runner/work/NookUI/NookUI/build-silicon/CMakeFiles/vibrance-runtime -DVIBRANCE_ENGINE_FILE=/Users/runner/dev/engine/install/macos-silicon/lib/libvibrance_engine.0.1.0.dylib "-DVIBRANCE_RUNTIME_FILES=/Users/runner/dev/engine/install/macos-silicon/lib/libvibrance_engine.0.1.0.dylib;/Users/runner/dev/engine/install/macos-silicon/lib/mediaremote-adapter.pl" -DVIBRANCE_ENGINE_SONAME=libvibrance_engine.0.dylib -DVIBRANCE_MEDIAREMOTE_FRAMEWORK=/Users/runner/dev/engine/install/macos-silicon/lib/VibranceMediaRemoteAdapter.framework -P /Users/runner/dev/engine/install/macos-silicon/lib/cmake/vibrance_engine/VibranceRuntimeCompanions.cmake
+[2/42] Running utility command for NookUI-diagnostic_vibrance_runtime_companions
+[3/42] cd /Users/runner/work/NookUI/NookUI/build-silicon && /usr/local/bin/cmake -DVIBRANCE_RUNTIME_DIRECTORY=/Users/runner/work/NookUI/NookUI/build-silicon -DVIBRANCE_RUNTIME_LOCK_ROOT=/Users/runner/work/NookUI/NookUI/build-silicon/CMakeFiles/vibrance-runtime -DVIBRANCE_ENGINE_FILE=/Users/runner/dev/engine/install/macos-silicon/lib/libvibrance_engine.0.1.0.dylib "-DVIBRANCE_RUNTIME_FILES=/Users/runner/dev/engine/install/macos-silicon/lib/libvibrance_engine.0.1.0.dylib;/Users/runner/dev/engine/install/macos-silicon/lib/mediaremote-adapter.pl" -DVIBRANCE_ENGINE_SONAME=libvibrance_engine.0.dylib -DVIBRANCE_MEDIAREMOTE_FRAMEWORK=/Users/runner/dev/engine/install/macos-silicon/lib/VibranceMediaRemoteAdapter.framework -P /Users/runner/dev/engine/install/macos-silicon/lib/cmake/vibrance_engine/VibranceRuntimeCompanions.cmake
+[4/42] Running utility command for NookUI_vibrance_runtime_companions
+[5/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/theme.cpp.o
+[6/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/island.cpp.o
+[7/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/settings.cpp.o
+[8/42] Building CXX object CMakeFiles/NookUI.dir/src/main.cpp.o
+[9/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/main.cpp.o
+[10/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/pages.cpp.o
+/Users/runner/work/NookUI/NookUI/src/pages.cpp:970:17: warning: enumeration value 'eShelf' not handled in switch [-Wswitch]
+  970 |         switch (app.tab)
+      |                 ^~~~~~~
+/Users/runner/work/NookUI/NookUI/src/pages.cpp:970:17: note: add missing switch cases
+  970 |         switch (app.tab)
+      |                 ^
+  971 |         {
+  972 |         case Tab::eMedia: build_media(view); break;
+  973 |         case Tab::eTimer: build_timer(view); break;
+  974 |         case Tab::eStopwatch: build_stopwatch(view); break;
+  975 |         case Tab::eSettings: build_settings(view); break;
+  976 |         }
+1 warning generated.
+[11/42] Building CXX object CMakeFiles/NookUI.dir/src/island.cpp.o
+[12/42] Building CXX object CMakeFiles/NookUI.dir/src/settings.cpp.o
+[13/42] Building CXX object CMakeFiles/NookUI.dir/src/i18n.cpp.o
+[14/42] Building CXX object CMakeFiles/NookUI.dir/src/theme.cpp.o
+[15/42] Building CXX object CMakeFiles/NookUI.dir/src/system_volume.cpp.o
+[16/42] Building CXX object CMakeFiles/NookUI.dir/src/pages.cpp.o
+/Users/runner/work/NookUI/NookUI/src/pages.cpp:970:17: warning: enumeration value 'eShelf' not handled in switch [-Wswitch]
+  970 |         switch (app.tab)
+      |                 ^~~~~~~
+/Users/runner/work/NookUI/NookUI/src/pages.cpp:970:17: note: add missing switch cases
+  970 |         switch (app.tab)
+      |                 ^
+  971 |         {
+  972 |         case Tab::eMedia: build_media(view); break;
+  973 |         case Tab::eTimer: build_timer(view); break;
+  974 |         case Tab::eStopwatch: build_stopwatch(view); break;
+  975 |         case Tab::eSettings: build_settings(view); break;
+  976 |         }
+1 warning generated.
+[17/42] Building CXX object CMakeFiles/NookUI.dir/src/weather.cpp.o
+[18/42] Building CXX object CMakeFiles/NookUI.dir/src/timer_page.cpp.o
+[19/42] Building CXX object CMakeFiles/NookUI.dir/src/media_page.cpp.o
+[20/42] Building CXX object CMakeFiles/NookUI.dir/src/modes.cpp.o
+[21/42] Building CXX object CMakeFiles/NookUI.dir/src/bluetooth.cpp.o
+[22/42] Building CXX object CMakeFiles/NookUI.dir/src/settings_page.cpp.o
+[23/42] Building CXX object CMakeFiles/NookUI.dir/src/banners.cpp.o
+[24/42] Building OBJCXX object CMakeFiles/NookUI.dir/src/mac_compat.mm.o
+[25/42] Building CXX object CMakeFiles/NookUI.dir/src/shelf.cpp.o
+[26/42] Building CXX object CMakeFiles/NookUI.dir/src/update.cpp.o
+[27/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/i18n.cpp.o
+[28/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/system_volume.cpp.o
+[29/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/weather.cpp.o
+[30/42] Building CXX object CMakeFiles/NookUI.dir/src/intro.cpp.o
+[31/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/timer_page.cpp.o
+[32/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/settings_page.cpp.o
+[33/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/media_page.cpp.o
+[34/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/bluetooth.cpp.o
+[35/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/banners.cpp.o
+[36/42] Linking CXX executable NookUI
+[37/42] Building OBJCXX object CMakeFiles/NookUI-diagnostic.dir/src/mac_compat.mm.o
+[38/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/modes.cpp.o
+[39/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/update.cpp.o
+[40/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/shelf.cpp.o
+[41/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/intro.cpp.o
+[42/42] Linking CXX executable NookUI-diagnostic
+-- The CXX compiler identification is AppleClang 17.0.0.17000604
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The OBJCXX compiler identification is AppleClang 17.0.0.17000604
+-- Detecting OBJCXX compiler ABI info
+-- Detecting OBJCXX compiler ABI info - done
+-- Check for working OBJCXX compiler: /usr/bin/clang++ - skipped
+-- Found CURL: /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libcurl.tbd (found version "8.7.1")
+-- Configuring done (2.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/runner/work/NookUI/NookUI/build-intel
+[1/42] cd /Users/runner/work/NookUI/NookUI/build-intel && /usr/local/bin/cmake -DVIBRANCE_RUNTIME_DIRECTORY=/Users/runner/work/NookUI/NookUI/build-intel -DVIBRANCE_RUNTIME_LOCK_ROOT=/Users/runner/work/NookUI/NookUI/build-intel/CMakeFiles/vibrance-runtime -DVIBRANCE_ENGINE_FILE=/Users/runner/dev/engine/install/macos-intel/lib/libvibrance_engine.0.1.0.dylib "-DVIBRANCE_RUNTIME_FILES=/Users/runner/dev/engine/install/macos-intel/lib/libvibrance_engine.0.1.0.dylib;/Users/runner/dev/engine/install/macos-intel/lib/mediaremote-adapter.pl" -DVIBRANCE_ENGINE_SONAME=libvibrance_engine.0.dylib -DVIBRANCE_MEDIAREMOTE_FRAMEWORK=/Users/runner/dev/engine/install/macos-intel/lib/VibranceMediaRemoteAdapter.framework -P /Users/runner/dev/engine/install/macos-intel/lib/cmake/vibrance_engine/VibranceRuntimeCompanions.cmake
+[2/42] Running utility command for NookUI_vibrance_runtime_companions
+[3/42] cd /Users/runner/work/NookUI/NookUI/build-intel && /usr/local/bin/cmake -DVIBRANCE_RUNTIME_DIRECTORY=/Users/runner/work/NookUI/NookUI/build-intel -DVIBRANCE_RUNTIME_LOCK_ROOT=/Users/runner/work/NookUI/NookUI/build-intel/CMakeFiles/vibrance-runtime -DVIBRANCE_ENGINE_FILE=/Users/runner/dev/engine/install/macos-intel/lib/libvibrance_engine.0.1.0.dylib "-DVIBRANCE_RUNTIME_FILES=/Users/runner/dev/engine/install/macos-intel/lib/libvibrance_engine.0.1.0.dylib;/Users/runner/dev/engine/install/macos-intel/lib/mediaremote-adapter.pl" -DVIBRANCE_ENGINE_SONAME=libvibrance_engine.0.dylib -DVIBRANCE_MEDIAREMOTE_FRAMEWORK=/Users/runner/dev/engine/install/macos-intel/lib/VibranceMediaRemoteAdapter.framework -P /Users/runner/dev/engine/install/macos-intel/lib/cmake/vibrance_engine/VibranceRuntimeCompanions.cmake
+[4/42] Running utility command for NookUI-diagnostic_vibrance_runtime_companions
+[5/42] Building CXX object CMakeFiles/NookUI.dir/src/theme.cpp.o
+[6/42] Building CXX object CMakeFiles/NookUI.dir/src/island.cpp.o
+[7/42] Building CXX object CMakeFiles/NookUI.dir/src/i18n.cpp.o
+[8/42] Building CXX object CMakeFiles/NookUI.dir/src/settings.cpp.o
+[9/42] Building CXX object CMakeFiles/NookUI.dir/src/main.cpp.o
+[10/42] Building CXX object CMakeFiles/NookUI.dir/src/pages.cpp.o
+/Users/runner/work/NookUI/NookUI/src/pages.cpp:970:17: warning: enumeration value 'eShelf' not handled in switch [-Wswitch]
+  970 |         switch (app.tab)
+      |                 ^~~~~~~
+/Users/runner/work/NookUI/NookUI/src/pages.cpp:970:17: note: add missing switch cases
+  970 |         switch (app.tab)
+      |                 ^
+  971 |         {
+  972 |         case Tab::eMedia: build_media(view); break;
+  973 |         case Tab::eTimer: build_timer(view); break;
+  974 |         case Tab::eStopwatch: build_stopwatch(view); break;
+  975 |         case Tab::eSettings: build_settings(view); break;
+  976 |         }
+1 warning generated.
+[11/42] Building CXX object CMakeFiles/NookUI.dir/src/system_volume.cpp.o
+[12/42] Building CXX object CMakeFiles/NookUI.dir/src/weather.cpp.o
+[13/42] Building CXX object CMakeFiles/NookUI.dir/src/timer_page.cpp.o
+[14/42] Building CXX object CMakeFiles/NookUI.dir/src/media_page.cpp.o
+[15/42] Building CXX object CMakeFiles/NookUI.dir/src/modes.cpp.o
+[16/42] Building CXX object CMakeFiles/NookUI.dir/src/settings_page.cpp.o
+[17/42] Building CXX object CMakeFiles/NookUI.dir/src/bluetooth.cpp.o
+[18/42] Building CXX object CMakeFiles/NookUI.dir/src/banners.cpp.o
+[19/42] Building OBJCXX object CMakeFiles/NookUI.dir/src/mac_compat.mm.o
+[20/42] Building CXX object CMakeFiles/NookUI.dir/src/update.cpp.o
+[21/42] Building CXX object CMakeFiles/NookUI.dir/src/shelf.cpp.o
+[22/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/island.cpp.o
+[23/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/main.cpp.o
+[24/42] Building CXX object CMakeFiles/NookUI.dir/src/intro.cpp.o
+[25/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/theme.cpp.o
+[26/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/settings.cpp.o
+[27/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/pages.cpp.o
+/Users/runner/work/NookUI/NookUI/src/pages.cpp:970:17: warning: enumeration value 'eShelf' not handled in switch [-Wswitch]
+  970 |         switch (app.tab)
+      |                 ^~~~~~~
+/Users/runner/work/NookUI/NookUI/src/pages.cpp:970:17: note: add missing switch cases
+  970 |         switch (app.tab)
+      |                 ^
+  971 |         {
+  972 |         case Tab::eMedia: build_media(view); break;
+  973 |         case Tab::eTimer: build_timer(view); break;
+  974 |         case Tab::eStopwatch: build_stopwatch(view); break;
+  975 |         case Tab::eSettings: build_settings(view); break;
+  976 |         }
+1 warning generated.
+[28/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/i18n.cpp.o
+[29/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/system_volume.cpp.o
+[30/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/weather.cpp.o
+[31/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/timer_page.cpp.o
+[32/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/media_page.cpp.o
+[33/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/bluetooth.cpp.o
+[34/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/settings_page.cpp.o
+[35/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/banners.cpp.o
+[36/42] Linking CXX executable NookUI
+[37/42] Building OBJCXX object CMakeFiles/NookUI-diagnostic.dir/src/mac_compat.mm.o
+[38/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/modes.cpp.o
+[39/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/update.cpp.o
+[40/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/shelf.cpp.o
+[41/42] Building CXX object CMakeFiles/NookUI-diagnostic.dir/src/intro.cpp.o
+[42/42] Linking CXX executable NookUI-diagnostic

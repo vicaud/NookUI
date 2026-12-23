@@ -1,0 +1,10 @@
+[2026-12-23T13:44:35Z] [00:00:00.001295437] [DEBUG] [thread 0x7ff857ba31c0] BEGIN window: UiWindow::open
+[2026-12-23T13:44:35Z] [00:00:00.244400258] [INFO ] [thread 0x7ff857ba31c0] GLFW transparent framebuffer attribute is enabled.
+[2026-12-23T13:44:35Z] [00:00:00.244465099] [INFO ] [thread 0x7ff857ba31c0] GLFW window for "NookUI" initialised successfully with dimensions 780x620.
+[2026-12-23T13:44:35Z] [00:00:00.245026159] [ERROR] [thread 0x7ff857ba31c0] Panel window host could not initialise: No Metal 3-capable GPU is available
+[2026-12-23T13:44:35Z] [00:00:00.251557967] [ERROR] [thread 0x7ff857ba31c0] UI window could not be opened.
+[2026-12-23T13:44:35Z] [00:00:00.251619824] [DEBUG] [thread 0x7ff857ba31c0] END window: UiWindow::open (251 ms)
+La fenêtre n'a pas pu s'ouvrir.
+Le journal se trouve dans le dossier "logs" à côté de l'application.
+[2026-12-23T13:44:35Z] [00:00:00.251653893] [DEBUG] [thread 0x7ff857ba31c0] BEGIN window: UiWindow::close
+[2026-12-23T13:44:35Z] [00:00:00.251679433] [DEBUG] [thread 0x7ff857ba31c0] END window: UiWindow::close (0 ms)
