@@ -1,0 +1,111 @@
+Unable to find image 'ubuntu:22.04' locally
+22.04: Pulling from library/ubuntu
+c9d5474fbbdf: Pulling fs layer
+c9d5474fbbdf: Download complete
+c9d5474fbbdf: Pull complete
+Digest: sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
+Status: Downloaded newer image for ubuntu:22.04
+== ubuntu2204: missing: 
+== ubuntu2204: RUNNING
+Unable to find image 'debian:12' locally
+12: Pulling from library/debian
+7a0f09ed50fc: Pulling fs layer
+7a0f09ed50fc: Verifying Checksum
+7a0f09ed50fc: Download complete
+7a0f09ed50fc: Pull complete
+Digest: sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
+Status: Downloaded newer image for debian:12
+== debian12: missing: 
+== debian12: RUNNING
+Unable to find image 'fedora:latest' locally
+latest: Pulling from library/fedora
+8e1cce5a4d4b: Pulling fs layer
+8e1cce5a4d4b: Verifying Checksum
+8e1cce5a4d4b: Download complete
+8e1cce5a4d4b: Pull complete
+Digest: sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+Status: Downloaded newer image for fedora:latest
+== fedora: missing: 
+== fedora: RUNNING
+Unable to find image 'fedora:37' locally
+37: Pulling from library/fedora
+70ffab5718fe: Pulling fs layer
+70ffab5718fe: Verifying Checksum
+70ffab5718fe: Download complete
+70ffab5718fe: Pull complete
+Digest: sha256:de153a3928b8901ad05d8d3314a1f7680570979bd2c04c4562b817daa8358a33
+Status: Downloaded newer image for fedora:37
+== fedora37: missing: 
+== fedora37: RUNNING
+Unable to find image 'archlinux:latest' locally
+latest: Pulling from library/archlinux
+ad824bf90649: Pulling fs layer
+844c1e93f594: Pulling fs layer
+844c1e93f594: Verifying Checksum
+844c1e93f594: Download complete
+ad824bf90649: Verifying Checksum
+ad824bf90649: Download complete
+ad824bf90649: Pull complete
+844c1e93f594: Pull complete
+Digest: sha256:ff915a70e9b20e35d4bd0b596df4d5955ad252c3df03b9fcc8f71890ea5ae334
+Status: Downloaded newer image for archlinux:latest
+== arch: missing: 	libX11-xcb.so.1 => not found 	libX11.so.6 => not found 	libfreetype.so.6 => not found 	libharfbuzz.so.0 => not found 	libvulkan.so.1 => not found 	libwayland-client.so.0 => not found 	libxcb.so.1 => not found 
+/w/try.sh: line 15: xdotool: command not found
+/w/try.sh: line 15: xdotool: command not found
+/w/try.sh: line 16: magick: command not found
+== arch: STOPPED
+/tmp/appimage_extracted_a18ac00ef48f722802fe6e56c24c9252/AppRun: error while loading shared libraries: libX11.so.6: cannot open shared object file: No such file or directory
+Unable to find image 'opensuse/tumbleweed:latest' locally
+latest: Pulling from opensuse/tumbleweed
+77dac5ce9e7c: Pulling fs layer
+77dac5ce9e7c: Verifying Checksum
+77dac5ce9e7c: Download complete
+77dac5ce9e7c: Pull complete
+Digest: sha256:9cdb4eee08cefedac105795d49f7f274fe75cb93b67fa95652571640469ed283
+Status: Downloaded newer image for opensuse/tumbleweed:latest
+== tumbleweed: missing: 	libX11-xcb.so.1 => not found 	libX11.so.6 => not found 	libcom_err.so.2 => not found 	libdbus-1.so.3 => not found 	libfreetype.so.6 => not found 	libgio-2.0.so.0 => not found 	libgobject-2.0.so.0 => not found 	libharfbuzz.so.0 => not found 	libvulkan.so.1 => not found 	libwayland-client.so.0 => not found 	libxcb.so.1 => not found 
+/w/try.sh: line 15: xdotool: command not found
+/w/try.sh: line 15: xdotool: command not found
+/w/try.sh: line 16: magick: command not found
+== tumbleweed: STOPPED
+/tmp/appimage_extracted_a18ac00ef48f722802fe6e56c24c9252/AppRun: error while loading shared libraries: libX11.so.6: cannot open shared object file: No such file or directory
+36a96beaeab9: Download complete
+405f018f9d1d: Pull complete
+7899ddf6e42c: Verifying Checksum
+7899ddf6e42c: Download complete
+56f0ffc666f4: Pull complete
+74983ae674d5: Download complete
+956c6b191150: Pull complete
+9911ec0d556b: Pull complete
+429ad805a49f: Pull complete
+4ffe74d8fc5a: Pull complete
+4407215ef4b1: Pull complete
+eb354821bea8: Pull complete
+f1c796cce72a: Pull complete
+36a96beaeab9: Pull complete
+7899ddf6e42c: Pull complete
+74983ae674d5: Pull complete
+Digest: sha256:374ac3b6535d0568db5717f930ed6a8ee76b0f919d4a45d9093ccbfc13335384
+Status: Downloaded newer image for linuxmintd/mint21-amd64:latest
+== mint21: missing: 
+== mint21: RUNNING
+7f55620c853e: Download complete
+e51aee9c82ec: Pull complete
+f910a7495ed5: Verifying Checksum
+f910a7495ed5: Download complete
+23eb03fb0b7b: Pull complete
+1572ca39484c: Pull complete
+c2d16347258d: Pull complete
+62564d2edf5c: Pull complete
+5061c8340a99: Pull complete
+d3fc8dae556f: Pull complete
+327f4a9c7368: Pull complete
+ddb47720889e: Pull complete
+30cf5f4c4ed2: Pull complete
+7f55620c853e: Pull complete
+05166ffb010c: Pull complete
+f910a7495ed5: Pull complete
+Digest: sha256:34ff53d1dca48a73486c3051425306421278225ae02b6d5066a3c940183cae1f
+Status: Downloaded newer image for linuxmintd/mint22-amd64:latest
+== mint22: missing: 
+== mint22: RUNNING

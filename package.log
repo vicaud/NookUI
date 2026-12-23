@@ -1,0 +1,897 @@
+linuxdeploy version 1-alpha (git commit ID 07333c6), GitHub actions build 375 built on 2026-12-01 14:36:14 UTC
+
+-- Creating basic AppDir structure -- 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/pixmaps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/16x16/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/32x32/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/64x64/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/128x128/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/256x256/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/scalable/apps/ 
+
+-- Deploying dependencies for existing files in AppDir -- 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI 
+Deploying shared library /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_engine.so.0
+WARNING: Could not find copyright files for file /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_engine.so.0 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libX11.so.6 
+Deploying shared library /lib/x86_64-linux-gnu/libXext.so.6
+Deploying copyright files for file /lib/x86_64-linux-gnu/libXext.so.6 
+Deploying shared library /lib/x86_64-linux-gnu/libXrender.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libXrender.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libXfixes.so.3
+Deploying copyright files for file /lib/x86_64-linux-gnu/libXfixes.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libcurl.so.4
+Deploying copyright files for file /lib/x86_64-linux-gnu/libcurl.so.4 
+Deploying shared library /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_glfw.so.3
+WARNING: Could not find copyright files for file /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_glfw.so.3 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libm.so.6 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libc.so.6 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libharfbuzz.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libvulkan.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libfreetype.so.6 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libwayland-client.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libpulse.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libpulse.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libsecret-1.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libsecret-1.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgio-2.0.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgobject-2.0.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libglib-2.0.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libxcb.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libnghttp2.so.14
+Deploying copyright files for file /lib/x86_64-linux-gnu/libnghttp2.so.14 
+Deploying shared library /lib/x86_64-linux-gnu/libidn2.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libidn2.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/librtmp.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/librtmp.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libssh.so.4
+Deploying copyright files for file /lib/x86_64-linux-gnu/libssh.so.4 
+Deploying shared library /lib/x86_64-linux-gnu/libpsl.so.5
+Deploying copyright files for file /lib/x86_64-linux-gnu/libpsl.so.5 
+Deploying shared library /lib/x86_64-linux-gnu/libssl.so.3
+Deploying copyright files for file /lib/x86_64-linux-gnu/libssl.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libcrypto.so.3
+Deploying copyright files for file /lib/x86_64-linux-gnu/libcrypto.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libgssapi_krb5.so.2
+Deploying copyright files for file /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 
+Deploying shared library /lib/x86_64-linux-gnu/libldap-2.5.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libldap-2.5.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/liblber-2.5.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/liblber-2.5.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libzstd.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libzstd.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libbrotlidec.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libbrotlidec.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libz.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libgraphite2.so.3
+Deploying copyright files for file /lib/x86_64-linux-gnu/libgraphite2.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libpng16.so.16
+Deploying copyright files for file /lib/x86_64-linux-gnu/libpng16.so.16 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libffi.so.8 
+Deploying shared library /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-15.99.so
+Deploying copyright files for file /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-15.99.so 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libdbus-1.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libgcrypt.so.20
+Deploying copyright files for file /lib/x86_64-linux-gnu/libgcrypt.so.20 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgmodule-2.0.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libmount.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libselinux.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libpcre.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libXau.so.6
+Deploying copyright files for file /lib/x86_64-linux-gnu/libXau.so.6 
+Deploying shared library /lib/x86_64-linux-gnu/libXdmcp.so.6
+Deploying copyright files for file /lib/x86_64-linux-gnu/libXdmcp.so.6 
+Deploying shared library /lib/x86_64-linux-gnu/libunistring.so.2
+Deploying copyright files for file /lib/x86_64-linux-gnu/libunistring.so.2 
+Deploying shared library /lib/x86_64-linux-gnu/libgnutls.so.30
+Deploying copyright files for file /lib/x86_64-linux-gnu/libgnutls.so.30 
+Deploying shared library /lib/x86_64-linux-gnu/libhogweed.so.6
+Deploying copyright files for file /lib/x86_64-linux-gnu/libhogweed.so.6 
+Deploying shared library /lib/x86_64-linux-gnu/libnettle.so.8
+Deploying copyright files for file /lib/x86_64-linux-gnu/libnettle.so.8 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgmp.so.10 
+Deploying shared library /lib/x86_64-linux-gnu/libkrb5.so.3
+Deploying copyright files for file /lib/x86_64-linux-gnu/libkrb5.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libk5crypto.so.3
+Deploying copyright files for file /lib/x86_64-linux-gnu/libk5crypto.so.3 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libcom_err.so.2 
+Deploying shared library /lib/x86_64-linux-gnu/libkrb5support.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libkrb5support.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libsasl2.so.2
+Deploying copyright files for file /lib/x86_64-linux-gnu/libsasl2.so.2 
+Deploying shared library /lib/x86_64-linux-gnu/libbrotlicommon.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libbrotlicommon.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libsndfile.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libsndfile.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libX11-xcb.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libsystemd.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libasyncns.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libasyncns.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libapparmor.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libapparmor.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgpg-error.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libblkid.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libpcre2-8.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libbsd.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libbsd.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libp11-kit.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libp11-kit.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libtasn1.so.6
+Deploying copyright files for file /lib/x86_64-linux-gnu/libtasn1.so.6 
+Deploying shared library /lib/x86_64-linux-gnu/libkeyutils.so.1
+WARNING: Could not find copyright files for file /lib/x86_64-linux-gnu/libkeyutils.so.1 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libresolv.so.2 
+Deploying shared library /lib/x86_64-linux-gnu/libFLAC.so.8
+Deploying copyright files for file /lib/x86_64-linux-gnu/libFLAC.so.8 
+Deploying shared library /lib/x86_64-linux-gnu/libvorbis.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libvorbis.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libvorbisenc.so.2
+Deploying copyright files for file /lib/x86_64-linux-gnu/libvorbisenc.so.2 
+Deploying shared library /lib/x86_64-linux-gnu/libopus.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libopus.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libogg.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libogg.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/liblzma.so.5
+WARNING: Could not find copyright files for file /lib/x86_64-linux-gnu/liblzma.so.5 using dpkg-query 
+Deploying shared library /lib/x86_64-linux-gnu/liblz4.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/liblz4.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libcap.so.2
+WARNING: Could not find copyright files for file /lib/x86_64-linux-gnu/libcap.so.2 using dpkg-query 
+Deploying shared library /lib/x86_64-linux-gnu/libmd.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libmd.so.0 
+
+-- Deploying executables -- 
+Deploying executable /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI 
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI 
+
+-- Copying files into AppDir -- 
+Copying file /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_engine.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_engine.so.0 
+Copying file /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_glfw.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_glfw.so.3 
+Copying file /lib/x86_64-linux-gnu/libFLAC.so.8 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8 
+Copying file /lib/x86_64-linux-gnu/libXau.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXau.so.6 
+Copying file /lib/x86_64-linux-gnu/libXdmcp.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXdmcp.so.6 
+Copying file /lib/x86_64-linux-gnu/libXext.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6 
+Copying file /lib/x86_64-linux-gnu/libXfixes.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXfixes.so.3 
+Copying file /lib/x86_64-linux-gnu/libXrender.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXrender.so.1 
+Copying file /lib/x86_64-linux-gnu/libapparmor.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1 
+Copying file /lib/x86_64-linux-gnu/libasyncns.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0 
+Copying file /lib/x86_64-linux-gnu/libbrotlicommon.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 
+Copying file /lib/x86_64-linux-gnu/libbrotlidec.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 
+Copying file /lib/x86_64-linux-gnu/libbsd.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0 
+Copying file /lib/x86_64-linux-gnu/libcap.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcap.so.2 
+Copying file /lib/x86_64-linux-gnu/libcrypto.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3 
+Copying file /lib/x86_64-linux-gnu/libcurl.so.4 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4 
+Copying file /lib/x86_64-linux-gnu/libgcrypt.so.20 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20 
+Copying file /lib/x86_64-linux-gnu/libgnutls.so.30 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30 
+Copying file /lib/x86_64-linux-gnu/libgraphite2.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgraphite2.so.3 
+Copying file /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2 
+Copying file /lib/x86_64-linux-gnu/libhogweed.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6 
+Copying file /lib/x86_64-linux-gnu/libidn2.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0 
+Copying file /lib/x86_64-linux-gnu/libk5crypto.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3 
+Copying file /lib/x86_64-linux-gnu/libkeyutils.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1 
+Copying file /lib/x86_64-linux-gnu/libkrb5.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3 
+Copying file /lib/x86_64-linux-gnu/libkrb5support.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0 
+Copying file /lib/x86_64-linux-gnu/liblber-2.5.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0 
+Copying file /lib/x86_64-linux-gnu/libldap-2.5.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0 
+Copying file /lib/x86_64-linux-gnu/liblz4.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblz4.so.1 
+Copying file /lib/x86_64-linux-gnu/liblzma.so.5 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblzma.so.5 
+Copying file /lib/x86_64-linux-gnu/libmd.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0 
+Copying file /lib/x86_64-linux-gnu/libnettle.so.8 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8 
+Copying file /lib/x86_64-linux-gnu/libnghttp2.so.14 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14 
+Copying file /lib/x86_64-linux-gnu/libogg.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0 
+Copying file /lib/x86_64-linux-gnu/libopus.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0 
+Copying file /lib/x86_64-linux-gnu/libp11-kit.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0 
+Copying file /lib/x86_64-linux-gnu/libpng16.so.16 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpng16.so.16 
+Copying file /lib/x86_64-linux-gnu/libpsl.so.5 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5 
+Copying file /lib/x86_64-linux-gnu/libpulse.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0 
+Copying file /lib/x86_64-linux-gnu/librtmp.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1 
+Copying file /lib/x86_64-linux-gnu/libsasl2.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2 
+Copying file /lib/x86_64-linux-gnu/libsecret-1.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0 
+Copying file /lib/x86_64-linux-gnu/libsndfile.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1 
+Copying file /lib/x86_64-linux-gnu/libssh.so.4 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4 
+Copying file /lib/x86_64-linux-gnu/libssl.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3 
+Copying file /lib/x86_64-linux-gnu/libtasn1.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6 
+Copying file /lib/x86_64-linux-gnu/libunistring.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2 
+Copying file /lib/x86_64-linux-gnu/libvorbis.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0 
+Copying file /lib/x86_64-linux-gnu/libvorbisenc.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2 
+Copying file /lib/x86_64-linux-gnu/libzstd.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI to /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI 
+Copying file /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-15.99.so to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so 
+Copying file /usr/share/doc/libapparmor1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libapparmor1/copyright 
+Copying file /usr/share/doc/libasyncns0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libasyncns0/copyright 
+Copying file /usr/share/doc/libbrotli1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libbrotli1/copyright 
+Copying file /usr/share/doc/libbsd0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libbsd0/copyright 
+Copying file /usr/share/doc/libcurl4/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libcurl4/copyright 
+Copying file /usr/share/doc/libflac8/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libflac8/copyright 
+Copying file /usr/share/doc/libgcrypt20/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libgcrypt20/copyright 
+Copying file /usr/share/doc/libgnutls30/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libgnutls30/copyright 
+Copying file /usr/share/doc/libgraphite2-3/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libgraphite2-3/copyright 
+Copying file /usr/share/doc/libgssapi-krb5-2/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libgssapi-krb5-2/copyright 
+Copying file /usr/share/doc/libhogweed6/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libhogweed6/copyright 
+Copying file /usr/share/doc/libidn2-0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libidn2-0/copyright 
+Copying file /usr/share/doc/libk5crypto3/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libk5crypto3/copyright 
+Copying file /usr/share/doc/libkrb5-3/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libkrb5-3/copyright 
+Copying file /usr/share/doc/libkrb5support0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libkrb5support0/copyright 
+Copying file /usr/share/doc/libldap-2.5-0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libldap-2.5-0/copyright 
+Copying file /usr/share/doc/liblz4-1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/liblz4-1/copyright 
+Copying file /usr/share/doc/libmd0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libmd0/copyright 
+Copying file /usr/share/doc/libnettle8/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libnettle8/copyright 
+Copying file /usr/share/doc/libnghttp2-14/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libnghttp2-14/copyright 
+Copying file /usr/share/doc/libogg0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libogg0/copyright 
+Copying file /usr/share/doc/libopus0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libopus0/copyright 
+Copying file /usr/share/doc/libp11-kit0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libp11-kit0/copyright 
+Copying file /usr/share/doc/libpng16-16/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libpng16-16/copyright 
+Copying file /usr/share/doc/libpsl5/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libpsl5/copyright 
+Copying file /usr/share/doc/libpulse0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libpulse0/copyright 
+Copying file /usr/share/doc/librtmp1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/librtmp1/copyright 
+Copying file /usr/share/doc/libsasl2-2/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libsasl2-2/copyright 
+Copying file /usr/share/doc/libsecret-1-0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libsecret-1-0/copyright 
+Copying file /usr/share/doc/libsndfile1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libsndfile1/copyright 
+Copying file /usr/share/doc/libssh-4/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libssh-4/copyright 
+Copying file /usr/share/doc/libssl3/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libssl3/copyright 
+Copying file /usr/share/doc/libtasn1-6/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libtasn1-6/copyright 
+Copying file /usr/share/doc/libunistring2/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libunistring2/copyright 
+Copying file /usr/share/doc/libvorbis0a/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libvorbis0a/copyright 
+Copying file /usr/share/doc/libvorbisenc2/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libvorbisenc2/copyright 
+Copying file /usr/share/doc/libxau6/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libxau6/copyright 
+Copying file /usr/share/doc/libxdmcp6/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libxdmcp6/copyright 
+Copying file /usr/share/doc/libxext6/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libxext6/copyright 
+Copying file /usr/share/doc/libxfixes3/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libxfixes3/copyright 
+Copying file /usr/share/doc/libxrender1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libxrender1/copyright 
+Copying file /usr/share/doc/libzstd1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libzstd1/copyright 
+WARNING: $NO_STRIP environment variable detected, not stripping binaries 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI to $ORIGIN/../lib 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXau.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXdmcp.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXfixes.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXrender.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcap.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgraphite2.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblz4.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblzma.so.5 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpng16.so.16 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_engine.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_glfw.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 to $ORIGIN 
+
+-- Deploying icons -- 
+Deploying icon /tmp/tmp.uVotsB3lnP/nookui.png 
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/nookui.png using dpkg-query 
+
+-- Deploying desktop files -- 
+Deploying desktop file /tmp/tmp.uVotsB3lnP/nookui.desktop 
+
+-- Copying files into AppDir -- 
+Copying file /tmp/tmp.uVotsB3lnP/nookui.desktop to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/nookui.desktop 
+Copying file /tmp/tmp.uVotsB3lnP/nookui.png to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/256x256/apps/nookui.png 
+WARNING: $NO_STRIP environment variable detected, not stripping binaries 
+
+-- Deploying files into AppDir root directory -- 
+Deploying files to AppDir root using desktop file: /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/nookui.desktop 
+Deploying desktop file to AppDir root: /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/nookui.desktop 
+Creating symlink for file /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/nookui.desktop in/as /tmp/tmp.uVotsB3lnP/AppDir 
+Deploying icon to AppDir root: /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/256x256/apps/nookui.png 
+Creating symlink for file /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/256x256/apps/nookui.png in/as /tmp/tmp.uVotsB3lnP/AppDir 
+Deploying AppRun symlink for executable in AppDir root: /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI 
+Creating symlink for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI in/as /tmp/tmp.uVotsB3lnP/AppDir/AppRun 
+linuxdeploy version 1-alpha (git commit ID 07333c6), GitHub actions build 375 built on 2026-12-01 14:36:14 UTC
+
+-- Creating basic AppDir structure -- 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/pixmaps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/16x16/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/32x32/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/64x64/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/128x128/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/256x256/apps/ 
+Creating directory /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/scalable/apps/ 
+
+-- Deploying dependencies for existing files in AppDir -- 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI 
+Deploying shared library /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_engine.so.0
+WARNING: Could not find copyright files for file /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_engine.so.0 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libX11.so.6 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXext.so.6
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXext.so.6 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXrender.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXrender.so.1 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXfixes.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXfixes.so.3 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libcurl.so.4
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libcurl.so.4 using dpkg-query 
+Deploying shared library /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_glfw.so.3
+WARNING: Could not find copyright files for file /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_glfw.so.3 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libm.so.6 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libc.so.6 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libharfbuzz.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libvulkan.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libfreetype.so.6 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libwayland-client.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libpulse.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libpulse.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libsecret-1.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libsecret-1.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgio-2.0.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgobject-2.0.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libglib-2.0.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libxcb.so.1 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libnghttp2.so.14
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libnghttp2.so.14 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libidn2.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libidn2.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/librtmp.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/librtmp.so.1 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libssh.so.4
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libssh.so.4 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libpsl.so.5
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libpsl.so.5 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libssl.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libssl.so.3 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libcrypto.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libcrypto.so.3 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libgssapi_krb5.so.2
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libgssapi_krb5.so.2 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libldap-2.5.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libldap-2.5.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/liblber-2.5.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/liblber-2.5.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libzstd.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libzstd.so.1 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libbrotlidec.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libbrotlidec.so.1 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libz.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libgraphite2.so.3
+Deploying copyright files for file /lib/x86_64-linux-gnu/libgraphite2.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libpng16.so.16
+Deploying copyright files for file /lib/x86_64-linux-gnu/libpng16.so.16 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libffi.so.8 
+Deploying shared library /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-15.99.so
+Deploying copyright files for file /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-15.99.so 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libdbus-1.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libgcrypt.so.20
+Deploying copyright files for file /lib/x86_64-linux-gnu/libgcrypt.so.20 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgmodule-2.0.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libmount.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libselinux.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libpcre.so.3 
+Deploying shared library /lib/x86_64-linux-gnu/libXau.so.6
+Deploying copyright files for file /lib/x86_64-linux-gnu/libXau.so.6 
+Deploying shared library /lib/x86_64-linux-gnu/libXdmcp.so.6
+Deploying copyright files for file /lib/x86_64-linux-gnu/libXdmcp.so.6 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libunistring.so.2
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libunistring.so.2 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libgnutls.so.30
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libgnutls.so.30 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libhogweed.so.6
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libhogweed.so.6 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libnettle.so.8
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libnettle.so.8 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgmp.so.10 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkrb5.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkrb5.so.3 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libk5crypto.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libk5crypto.so.3 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libcom_err.so.2 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkrb5support.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkrb5support.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libsasl2.so.2
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libsasl2.so.2 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libbrotlicommon.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libbrotlicommon.so.1 using dpkg-query 
+Deploying shared library /lib/x86_64-linux-gnu/libsndfile.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libsndfile.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libX11-xcb.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libsystemd.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libasyncns.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libasyncns.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libapparmor.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libapparmor.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libgpg-error.so.0 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libblkid.so.1 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libpcre2-8.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libbsd.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libbsd.so.0 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libp11-kit.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libp11-kit.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libtasn1.so.6
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libtasn1.so.6 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkeyutils.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkeyutils.so.1 using dpkg-query 
+Skipping deployment of blacklisted library /lib/x86_64-linux-gnu/libresolv.so.2 
+Deploying shared library /lib/x86_64-linux-gnu/libFLAC.so.8
+Deploying copyright files for file /lib/x86_64-linux-gnu/libFLAC.so.8 
+Deploying shared library /lib/x86_64-linux-gnu/libvorbis.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libvorbis.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libvorbisenc.so.2
+Deploying copyright files for file /lib/x86_64-linux-gnu/libvorbisenc.so.2 
+Deploying shared library /lib/x86_64-linux-gnu/libopus.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libopus.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libogg.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libogg.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/liblzma.so.5
+WARNING: Could not find copyright files for file /lib/x86_64-linux-gnu/liblzma.so.5 using dpkg-query 
+Deploying shared library /lib/x86_64-linux-gnu/liblz4.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/liblz4.so.1 
+Deploying shared library /lib/x86_64-linux-gnu/libcap.so.2
+WARNING: Could not find copyright files for file /lib/x86_64-linux-gnu/libcap.so.2 using dpkg-query 
+Deploying shared library /lib/x86_64-linux-gnu/libmd.so.0
+Deploying copyright files for file /lib/x86_64-linux-gnu/libmd.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpng16.so.16 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgraphite2.so.3 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_glfw.so.3 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXfixes.so.3 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXau.so.6 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcap.so.2 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblz4.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_engine.so.0 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0 using dpkg-query 
+Deploying shared library /lib/x86_64-linux-gnu/libbrotlidec.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libbrotlidec.so.1 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20 using dpkg-query 
+Deploying shared library /lib/x86_64-linux-gnu/libbrotlicommon.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libbrotlicommon.so.1 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2 using dpkg-query 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblzma.so.5 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0 
+Deploying shared library /lib/x86_64-linux-gnu/libzstd.so.1
+Deploying copyright files for file /lib/x86_64-linux-gnu/libzstd.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXrender.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXdmcp.so.6 
+Deploying shared library /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0
+WARNING: Could not find copyright files for file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0 using dpkg-query 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0 
+Deploying dependencies for ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3 
+
+-- Copying files into AppDir -- 
+Copying file /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_engine.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_engine.so.0 
+Copying file /home/runner/dev/engine/install/linux-x86_64/lib/libvibrance_glfw.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_glfw.so.3 
+Copying file /lib/x86_64-linux-gnu/libFLAC.so.8 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8 
+Copying file /lib/x86_64-linux-gnu/libXau.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXau.so.6 
+Copying file /lib/x86_64-linux-gnu/libXdmcp.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXdmcp.so.6 
+Copying file /lib/x86_64-linux-gnu/libapparmor.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1 
+Copying file /lib/x86_64-linux-gnu/libasyncns.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0 
+Copying file /lib/x86_64-linux-gnu/libbrotlicommon.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 
+Copying file /lib/x86_64-linux-gnu/libbrotlidec.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 
+Copying file /lib/x86_64-linux-gnu/libbsd.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0 
+Copying file /lib/x86_64-linux-gnu/libcap.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcap.so.2 
+Copying file /lib/x86_64-linux-gnu/libgcrypt.so.20 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20 
+Copying file /lib/x86_64-linux-gnu/libgraphite2.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgraphite2.so.3 
+Copying file /lib/x86_64-linux-gnu/liblz4.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblz4.so.1 
+Copying file /lib/x86_64-linux-gnu/liblzma.so.5 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblzma.so.5 
+Copying file /lib/x86_64-linux-gnu/libmd.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0 
+Copying file /lib/x86_64-linux-gnu/libogg.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0 
+Copying file /lib/x86_64-linux-gnu/libopus.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0 
+Copying file /lib/x86_64-linux-gnu/libpng16.so.16 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpng16.so.16 
+Copying file /lib/x86_64-linux-gnu/libpulse.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0 
+Copying file /lib/x86_64-linux-gnu/libsecret-1.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0 
+Copying file /lib/x86_64-linux-gnu/libsndfile.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1 
+Copying file /lib/x86_64-linux-gnu/libvorbis.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0 
+Copying file /lib/x86_64-linux-gnu/libvorbisenc.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2 
+Copying file /lib/x86_64-linux-gnu/libzstd.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXext.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXfixes.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXfixes.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libXrender.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXrender.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libbrotlicommon.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libbrotlidec.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libcrypto.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libcurl.so.4 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libgnutls.so.30 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libgssapi_krb5.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libhogweed.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libidn2.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libk5crypto.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkeyutils.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkrb5.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libkrb5support.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/liblber-2.5.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libldap-2.5.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libnettle.so.8 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libnghttp2.so.14 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libp11-kit.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libpsl.so.5 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/librtmp.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libsasl2.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libssh.so.4 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libssl.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libtasn1.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libunistring.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/../lib/libzstd.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2 
+Copying file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 
+Copying file /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-15.99.so to /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so 
+Copying file /usr/share/doc/libapparmor1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libapparmor1/copyright 
+Copying file /usr/share/doc/libasyncns0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libasyncns0/copyright 
+Copying file /usr/share/doc/libbrotli1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libbrotli1/copyright 
+Copying file /usr/share/doc/libbsd0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libbsd0/copyright 
+Copying file /usr/share/doc/libflac8/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libflac8/copyright 
+Copying file /usr/share/doc/libgcrypt20/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libgcrypt20/copyright 
+Copying file /usr/share/doc/libgraphite2-3/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libgraphite2-3/copyright 
+Copying file /usr/share/doc/liblz4-1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/liblz4-1/copyright 
+Copying file /usr/share/doc/libmd0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libmd0/copyright 
+Copying file /usr/share/doc/libogg0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libogg0/copyright 
+Copying file /usr/share/doc/libopus0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libopus0/copyright 
+Copying file /usr/share/doc/libpng16-16/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libpng16-16/copyright 
+Copying file /usr/share/doc/libpulse0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libpulse0/copyright 
+Copying file /usr/share/doc/libsecret-1-0/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libsecret-1-0/copyright 
+Copying file /usr/share/doc/libsndfile1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libsndfile1/copyright 
+Copying file /usr/share/doc/libvorbis0a/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libvorbis0a/copyright 
+Copying file /usr/share/doc/libvorbisenc2/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libvorbisenc2/copyright 
+Copying file /usr/share/doc/libxau6/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libxau6/copyright 
+Copying file /usr/share/doc/libxdmcp6/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libxdmcp6/copyright 
+Copying file /usr/share/doc/libzstd1/copyright to /tmp/tmp.uVotsB3lnP/AppDir/usr/share/doc/libzstd1/copyright 
+WARNING: $NO_STRIP environment variable detected, not stripping binaries 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/bin/NookUI to $ORIGIN/../lib 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libFLAC.so.8 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXau.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXdmcp.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXext.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXfixes.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libXrender.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libapparmor.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libasyncns.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlicommon.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbrotlidec.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libbsd.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcap.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcrypto.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libcurl.so.4 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgcrypt.so.20 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgnutls.so.30 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgraphite2.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libgssapi_krb5.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libhogweed.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libidn2.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libk5crypto.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkeyutils.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libkrb5support.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblber-2.5.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libldap-2.5.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblz4.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/liblzma.so.5 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libmd.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnettle.so.8 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libnghttp2.so.14 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libogg.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libopus.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libp11-kit.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpng16.so.16 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpsl.so.5 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulse.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libpulsecommon-15.99.so to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/librtmp.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsasl2.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsecret-1.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libsndfile.so.1 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssh.so.4 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libssl.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libtasn1.so.6 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libunistring.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_engine.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvibrance_glfw.so.3 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbis.so.0 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libvorbisenc.so.2 to $ORIGIN 
+Setting rpath in ELF file /tmp/tmp.uVotsB3lnP/AppDir/usr/lib/libzstd.so.1 to $ORIGIN 
+
+-- Copying files into AppDir -- 
+WARNING: $NO_STRIP environment variable detected, not stripping binaries 
+
+-- Deploying files into AppDir root directory -- 
+WARNING: No desktop file specified, using first desktop file found: /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/nookui.desktop 
+Deploying files to AppDir root using desktop file: /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/nookui.desktop 
+Deploying desktop file to AppDir root: /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/nookui.desktop 
+Creating symlink for file /tmp/tmp.uVotsB3lnP/AppDir/usr/share/applications/nookui.desktop in/as /tmp/tmp.uVotsB3lnP/AppDir 
+Deploying icon to AppDir root: /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/256x256/apps/nookui.png 
+Creating symlink for file /tmp/tmp.uVotsB3lnP/AppDir/usr/share/icons/hicolor/256x256/apps/nookui.png in/as /tmp/tmp.uVotsB3lnP/AppDir 
+WARNING: Existing AppRun detected, skipping deployment of symlink 
+
+-- Running output plugin: appimage -- 
+[appimage/stdout] Found appimagetool: /tmp/appimage_extracted_c1833f3adb130e8b725e7d8b5a7e07a5/plugins/linuxdeploy-plugin-appimage/usr/bin/appimagetool
+[appimage/stderr] Running command: /tmp/appimage_extracted_c1833f3adb130e8b725e7d8b5a7e07a5/plugins/linuxdeploy-plugin-appimage/usr/bin/appimagetool "/tmp/tmp.uVotsB3lnP/AppDir" "NookUI-x86_64.AppImage"
+[appimage/stdout] 
+[appimage/stderr] 
+[appimage/stdout] /tmp/tmp.uVotsB3lnP/AppDir should be packaged as NookUI-x86_64.AppImage
+[appimage/stderr] appimagetool, continuous build (git version 11d54c9), build 370 built on 2026-11-06 00:47:16 UTC
+[appimage/stderr] ::warning::appstreamcli command is missing, please install it if you want to use AppStream metadata
+[appimage/stderr] 
+[appimage/stderr] Using architecture x86_64
+[appimage/stderr] Creating .DirIcon symlink based on information from desktop file
+[appimage/stderr] ::warning::AppStream upstream metadata is missing, please consider creating it in usr/share/metainfo/nookui.appdata.xml.Please see https://www.freedesktop.org/software/appstream/docs/chap-Quickstart.html#sect-Quickstart-DesktopAppsfor more information or use the generator athttps://docs.appimage.org/packaging-guide/optional/appstream.html#using-the-appstream-generator
+[appimage/stderr] Generating squashfs...
+[appimage/stderr] Downloading runtime file from https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64
+[appimage/stdout] Parallel mksquashfs: Using 4 processors
+[appimage/stderr] Downloaded runtime binary of size 944632
+[appimage/stdout] Creating 4.0 filesystem on NookUI-x86_64.AppImage, block size 131072.
+[appimage/stdout] [appimage/stdout] [===============================================================|] 498/498 100%
+[appimage/stdout] 
+[appimage/stdout] Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+[appimage/stdout] 	compressed data, compressed metadata, compressed fragments,
+[appimage/stdout] 	compressed xattrs, compressed ids
+[appimage/stdout] 	duplicates are removed
+[appimage/stdout] Filesystem size 14620.54 Kbytes (14.28 Mbytes)
+[appimage/stdout] 	36.00% of uncompressed filesystem size (40610.65 Kbytes)
+[appimage/stdout] Inode table size 3279 bytes (3.20 Kbytes)
+[appimage/stdout] 	30.03% of uncompressed inode table size (10920 bytes)
+[appimage/stdout] Directory table size 2559 bytes (2.50 Kbytes)
+[appimage/stdout] 	38.00% of uncompressed directory table size (6735 bytes)
+[appimage/stdout] Number of duplicate files found 6
+[appimage/stdout] Number of inodes 300
+[appimage/stdout] Number of files 225
+[appimage/stdout] Number of fragments 30
+[appimage/stdout] Number of symbolic links 4
+[appimage/stdout] Number of device nodes 0
+[appimage/stdout] Number of fifo nodes 0
+[appimage/stdout] Number of socket nodes 0
+[appimage/stdout] Number of directories 71
+[appimage/stdout] Number of hard-links 0
+[appimage/stdout] Number of ids (unique uids + gids) 1
+[appimage/stdout] Number of uids 1
+[appimage/stdout] 	root (0)
+[appimage/stdout] Number of gids 1
+[appimage/stdout] 	root (0)
+[appimage/stderr] Embedding ELF...
+[appimage/stderr] Marking the AppImage as executable...
+[appimage/stderr] Embedding MD5 digest
+[appimage/stderr] Success
+[appimage/stderr] 
+[appimage/stderr] Please consider submitting your AppImage to appimage.github.io, the crowd-sourced
+[appimage/stderr] central directory of available AppImages, by opening a pull request
+[appimage/stderr] at https://github.com/AppImage/appimage.github.io
+NookUI
+README.txt
+assets
+install.sh
+libFLAC.so.8
+libXau.so.6
+libXdmcp.so.6
+libXext.so.6
+libXfixes.so.3
+libXrender.so.1
+libapparmor.so.1
+libasyncns.so.0
+libbrotlicommon.so.1
+libbrotlidec.so.1
+libbsd.so.0
+libcap.so.2
+libcrypto.so.3
+libcurl.so.4
+libgcrypt.so.20
+libgnutls.so.30
+libgraphite2.so.3
+libgssapi_krb5.so.2
+libhogweed.so.6
+libidn2.so.0
+libk5crypto.so.3
+libkeyutils.so.1
+libkrb5.so.3
+libkrb5support.so.0
+liblber-2.5.so.0
+libldap-2.5.so.0
+liblz4.so.1
+liblzma.so.5
+libmd.so.0
+libnettle.so.8
+libnghttp2.so.14
+libogg.so.0
+libopus.so.0
+libp11-kit.so.0
+libpng16.so.16
+libpsl.so.5
+libpulse.so.0
+libpulsecommon-15.99.so
+librtmp.so.1
+libsasl2.so.2
+libsecret-1.so.0
+libsndfile.so.1
+libssh.so.4
+libssl.so.3
+libtasn1.so.6
+libunistring.so.2
+libvibrance_engine.so.0
+libvibrance_glfw.so.3
+libvorbis.so.0
+libvorbisenc.so.2
+libzstd.so.1
+uninstall.sh
+total 31476
+drwxr-xr-x  2 runner runner     4096 Dec 23 13:38 .
+drwxr-xr-x 12 runner runner     4096 Dec 23 13:38 ..
+-rw-r--r--  1 runner runner 16300157 Dec 23 13:38 NookUI-linux-x86_64.tar.gz
+-rwxr-xr-x  1 runner runner 15919608 Dec 23 13:38 NookUI-x86_64.AppImage
